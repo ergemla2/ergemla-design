@@ -10,6 +10,9 @@ sed -i 's/const st = worksScene\.style;/const st = worksSticky.style;/; s/worksS
 grep -q 'const st = worksSticky.style;' v3.js
 grep -q 'worksSticky.style.setProperty("--cover"' v3.js
 
+# 2026-11-30 · hero belt: upper end blurs like the lower end (node script, idempotent)
+(cd .. && node patches/belt-blur.js)
+
 # 2026-11-30 · Playground link becomes iGaming (side nav + burger menu)
 for h in *.html; do
   sed -i -E \
