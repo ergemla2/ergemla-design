@@ -19,21 +19,36 @@
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const rnd = (a) => a[(Math.random() * a.length) | 0];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const visible = new WeakMap();
-  const watch = (el, cb) => new IntersectionObserver(([e]) => { visible.set(el, e.isIntersecting); cb && cb(e.isIntersecting); }, { threshold: 0.15 }).observe(el);
+  const lerp = (a, b, t) => a + (b - a) * t;
   const root = document.documentElement;
+  const DPR = () => Math.min(devicePixelRatio || 1, 2);
+  const onScreen = new WeakMap();
+  const watch = (el) => new IntersectionObserver(([e]) => onScreen.set(el, e.isIntersecting), { threshold: 0.05 }).observe(el);
 
-  /* ---------- smooth scroll (same feel as the home page) ---------- */
+  /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (!reduce && window.Lenis) {
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
     document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
       const t = document.querySelector(a.getAttribute("href")); if (!t) return; e.preventDefault(); lenis.scrollTo(t, { duration: 1.4 });
     }));
   }
 
-  /* ---------- title: each letter is a slot reel that lands on its letter ---------- */
+  /* ---------- custom cursor: a dot that turns into a label over things you can play with ---------- */
+  const cur = document.querySelector(".cur"), curB = cur.querySelector("b");
+  let cx = -100, cy = -100, kx = -100, ky = -100;
+  if (fine && !reduce) {
+    root.classList.add("has-cur");
+    addEventListener("pointermove", (e) => { kx = e.clientX; ky = e.clientY; });
+    document.addEventListener("pointerover", (e) => {
+      const lab = e.target.closest("[data-cursor]"), link = e.target.closest("a, button, .lob");
+      if (lab) { curB.textContent = lab.dataset.cursor; cur.classList.add("is-label"); cur.classList.remove("is-link"); }
+      else { cur.classList.remove("is-label"); cur.classList.toggle("is-link", !!link); }
+    });
+    document.addEventListener("pointerleave", () => { kx = ky = -100; });
+  }
+
+  /* ---------- title: each letter is a reel that lands on its letter ---------- */
   const word = document.querySelector(".reel__w");
   const POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ7$★";
   [...word.dataset.word].forEach((ch, i) => {
@@ -50,7 +65,6 @@
         .finished.then(() => rc.classList.add("is-hit"));
     }
   });
-  // hovering a letter gives it a quick re-spin
   if (!reduce) word.addEventListener("pointerover", (e) => {
     const rc = e.target.closest(".rc"); if (!rc || rc.dataset.busy) return;
     rc.dataset.busy = 1; rc.classList.add("is-spin"); const s = rc.lastChild, n = s.children.length - 1;
@@ -58,163 +72,212 @@
       { duration: 650, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)" }).finished.then(() => { delete rc.dataset.busy; rc.classList.remove("is-spin"); });
   });
 
+  /* ---------- hero: a wall of reels, lit where the cursor is ---------- */
+  const hero = document.querySelector(".hero"), wall = hero.querySelector(".hero__wall"), wx = wall.getContext("2d");
+  const GLYPHS = ["7", "◆", "★", "$", "♣", "♥", "BAR", "7", "◆", "★"];
+  let cols = [], cw = 110, chh = 120, mx = -1, my = -1, smx = 0.7, smy = 0.35;
+  const buildWall = () => {
+    const r = hero.getBoundingClientRect(), d = DPR();
+    wall.width = r.width * d; wall.height = r.height * d;
+    cw = (r.width < 700 ? 74 : 118) * d; chh = cw * 1.08;
+    const n = Math.ceil(wall.width / cw) + 1, rows = Math.ceil(wall.height / chh) + 2;
+    cols = Array.from({ length: n }, (_, i) => ({ o: Math.random() * chh * rows, v: (14 + Math.random() * 34) * d * (i % 2 ? 1 : -1), g: Array.from({ length: rows }, () => rnd(GLYPHS)) }));
+  };
+  buildWall(); addEventListener("resize", buildWall);
+  hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; });
+  hero.addEventListener("pointerleave", () => { mx = my = -1; });
+  watch(hero);
+  let boost = 0;
+  const drawWall = (dt, t) => {
+    const W = wall.width, H = wall.height, d = DPR();
+    // the light follows the cursor; with no cursor it wanders slowly
+    const tx = mx >= 0 ? mx : 0.62 + 0.22 * Math.sin(t * 0.00027), ty = my >= 0 ? my : 0.38 + 0.18 * Math.cos(t * 0.00033);
+    smx = lerp(smx, tx, 0.06); smy = lerp(smy, ty, 0.06);
+    const lx = smx * W, ly = smy * H, R = Math.max(W, H) * 0.28;
+    wx.clearRect(0, 0, W, H);
+    wx.textAlign = "center"; wx.textBaseline = "middle";
+    cols.forEach((c, i) => {
+      c.o += c.v * dt * (1 + boost * 6);
+      const rows = c.g.length, span = rows * chh, x = i * cw + cw / 2;
+      for (let k = 0; k < rows; k++) {
+        let y = ((k * chh + c.o) % span + span) % span - chh;
+        const dd = Math.hypot(x - lx, y - ly), lit = Math.exp(-(dd * dd) / (R * R));
+        const g = c.g[k], size = (g === "BAR" ? 0.26 : 0.46) * cw;
+        wx.font = `700 ${size}px "Stack Sans Headline", Sora, system-ui, sans-serif`;
+        wx.fillStyle = lit > 0.35 && (g === "7" || g === "$") ? `rgba(233, 99, 26, ${0.15 + lit * 0.75})` : `rgba(235, 235, 223, ${0.05 + lit * 0.5})`;
+        wx.fillText(g, x, y);
+      }
+    });
+  };
+
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
   const observe = () => document.querySelectorAll(".rv:not(.is-in), .end__t:not(.is-in), .ch:not(.is-in)").forEach((el) => io.observe(el));
   observe();
-  // hero: the statement lines rise right after the title lands
   const say = document.querySelector(".hero__say");
   setTimeout(() => say.classList.add("is-in"), reduce ? 0 : 1500);
   document.querySelectorAll(".hero .rv").forEach((el, i) => setTimeout(() => el.classList.add("is-in"), reduce ? 0 : 1700 + i * 160));
 
-  /* ---------- hero glow follows the pointer ---------- */
-  const hero = document.querySelector(".hero");
-  if (fine && !reduce) hero.addEventListener("pointermove", (e) => {
-    const r = hero.getBoundingClientRect();
-    hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
-    hero.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
-  });
-
-  /* ---------- manifesto: words light up with scroll ---------- */
+  /* ---------- manifesto ---------- */
   const mani = document.querySelector("[data-words]");
   const HL = /^(players\.|invisible:|earned\.)$/i;
   mani.innerHTML = mani.textContent.trim().split(/\s+/).map((w) => `<span class="w${HL.test(w) ? " hl" : ""}">${w}</span>`).join(" ");
   const words = [...mani.querySelectorAll(".w")];
 
-  /* ---------- the floor: chapters stack; the covered one sinks back ---------- */
-  const chs = [...document.querySelectorAll(".ch")];
+  /* ---------- casino: an endless, tilted lobby ---------- */
+  const wallIn = document.querySelector(".wall__in");
+  const GAMES = [["Mega Fruits", "#e9631a", "🍒"], ["Neon Crash", "#bb483a", "↗"], ["Gold Rush", "#b8892a", "$"], ["Roulette", "#2f6b4f", "◎"], ["Blackjack", "#1f3d6b", "21"], ["Mines", "#6b2f5c", "◆"],
+    ["Plinko", "#4a3a8c", "∴"], ["Lucky 7", "#a33a5c", "7"], ["Dice", "#3a6b8c", "⚄"], ["Baccarat", "#5c6b2e", "♠"], ["Jackpot", "#8c5a1f", "★"], ["Wild West", "#7a3b24", "✦"],
+    ["Aztec Gold", "#2e5c4a", "◈"], ["Crash X", "#99322b", "×"], ["Keno", "#3d3d8c", "80"], ["Hold & Win", "#6e5a1a", "♣"], ["Live Poker", "#2b4f6e", "♥"], ["Sweet Spin", "#a3466e", "✿"]];
+  const TAGS = ["New", "Hot", "Live", "", "", "Top", "", ""];
+  const NCOL = 6, wcols = [];
+  for (let c = 0; c < NCOL; c++) {
+    const col = document.createElement("div"); col.className = "wcol";
+    const list = [...GAMES].sort(() => Math.random() - 0.5).slice(0, 8);
+    const html = list.map(([n, color, ic]) => { const tag = rnd(TAGS); return `<div class="wt" style="--c:${color}"><i>${ic}</i>${tag ? `<u>${tag}</u>` : ""}<b>${n}</b></div>`; }).join("");
+    col.innerHTML = html + html; // doubled for a seamless loop
+    wallIn.appendChild(col);
+    wcols.push({ el: col, o: Math.random() * 400, v: (c % 2 ? 1 : -1) * (26 + c * 4) });
+  }
+  const casino = document.querySelector(".ch--casino"); watch(casino);
+  const drawLobby = (dt) => {
+    wcols.forEach((w) => {
+      const half = w.el.scrollHeight / 2 || 1;
+      w.o = ((w.o + w.v * dt * (1 + boost * 5)) % half + half) % half;
+      w.el.style.transform = `translate3d(0, ${(-w.o).toFixed(1)}px, 0)`;
+    });
+  };
 
+  /* ---------- originals: a crash round fills the screen ---------- */
+  const orig = document.querySelector(".ch--orig"), cv = orig.querySelector(".crash__c"), ctx = cv.getContext("2d"), xb = orig.querySelector(".crash__x b"), hist = orig.querySelector(".crash__hist");
+  let t0 = 0, bust = 2, state = "run", pause = 0;
+  const sizeCrash = () => { const r = cv.getBoundingClientRect(), d = DPR(); cv.width = r.width * d; cv.height = r.height * d; };
+  sizeCrash(); addEventListener("resize", sizeCrash);
+  const newRound = (now) => { t0 = now; bust = Math.max(1.05, Math.min(14, 0.99 / (1 - Math.random() * 0.94))); state = "run"; orig.classList.remove("is-bust"); };
+  const addHist = (m) => { const s = document.createElement("span"); s.textContent = m.toFixed(2) + "×"; if (m >= 2) s.className = "hi"; hist.prepend(s); while (hist.children.length > 7) hist.lastChild.remove(); };
+  ["1.42", "3.10", "1.08", "2.56", "1.91", "5.20"].forEach((m) => addHist(+m));
+  watch(orig);
+  const G = 0.16 * 1.6;
+  const drawCrash = (now) => {
+    if (!t0) newRound(now);
+    const W = cv.width, H = cv.height, d = DPR(), el = (now - t0) / 1000;
+    let m = state === "run" ? Math.exp(G * el) : bust;
+    if (state === "run" && m >= bust) { m = bust; state = "bust"; pause = now; orig.classList.add("is-bust"); addHist(bust); }
+    if (state === "bust" && now - pause > 1800) { newRound(now); m = 1; }
+    xb.textContent = m.toFixed(2);
+    ctx.clearRect(0, 0, W, H);
+    const tEnd = state === "run" ? el : Math.log(bust) / G, span = Math.max(5, tEnd * 1.12), top = Math.max(2, m * 1.2);
+    // chart box: right of the copy on wide screens, a band under the number on phones
+    const narrow = W / d < 900;
+    const L = W * (narrow ? 0.04 : 0.36), Rr = W * 0.97, B = H * (narrow ? 0.76 : 0.84), T = H * (narrow ? 0.56 : 0.16);
+    const px = (t) => L + (t / span) * (Rr - L), py = (v) => B - ((v - 1) / (top - 1)) * (B - T);
+    // axis grid
+    ctx.strokeStyle = "rgba(235,235,223,0.06)"; ctx.lineWidth = 1 * d; ctx.font = `600 ${11 * d}px Sora, system-ui, sans-serif`; ctx.fillStyle = "rgba(235,235,223,0.3)";
+    const stepV = top > 6 ? 2 : top > 3 ? 1 : 0.5;
+    for (let v = 1; v <= top; v += stepV) { const y = py(v); ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(Rr, y); ctx.stroke(); ctx.fillText(v.toFixed(1) + "×", L + 6 * d, y - 6 * d); }
+    // curve + fill
+    ctx.beginPath(); ctx.moveTo(px(0), py(1));
+    for (let k = 1; k <= 90; k++) { const t = (tEnd * k) / 90; ctx.lineTo(px(t), py(Math.exp(G * t))); }
+    const g = ctx.createLinearGradient(0, H, W, 0); g.addColorStop(0, "#e9631a"); g.addColorStop(1, state === "run" ? "#f9ae8e" : "#ff5a4a");
+    ctx.lineWidth = 5 * d; ctx.strokeStyle = g; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.shadowColor = "rgba(233,99,26,0.6)"; ctx.shadowBlur = 30 * d; ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.lineTo(px(tEnd), B); ctx.lineTo(px(0), B); ctx.closePath();
+    const f = ctx.createLinearGradient(0, 0, 0, H); f.addColorStop(0, "rgba(233,99,26,0.28)"); f.addColorStop(1, "rgba(233,99,26,0)"); ctx.fillStyle = f; ctx.fill();
+    const dx = px(tEnd), dy = py(m);
+    ctx.beginPath(); ctx.arc(dx, dy, 10 * d, 0, 7); ctx.fillStyle = state === "run" ? "#f9ae8e" : "#ff5a4a"; ctx.fill();
+    ctx.beginPath(); ctx.arc(dx, dy, (18 + 6 * Math.sin(now / 160)) * d, 0, 7); ctx.strokeStyle = state === "run" ? "rgba(249,174,142,0.4)" : "rgba(255,90,74,0.5)"; ctx.lineWidth = 2 * d; ctx.stroke();
+  };
+
+  /* ---------- slots: giant reels, click anywhere (or Space) to spin ---------- */
+  const slotsCh = document.querySelector(".ch--slots"), slot = slotsCh.querySelector(".slot");
+  const SYM = [["7", "s7"], ["◆", "sd"], ["★", ""], ["BAR", "sb"], ["♣", ""], ["$", "s7"]];
+  const reels = [...slot.querySelectorAll(".strip")], btn = document.getElementById("spin");
+  const symEl = ([t, c]) => { const d = document.createElement("div"); d.className = "sym " + c; d.textContent = t; return d; };
+  const cur3 = reels.map(() => rnd(SYM));
+  reels.forEach((s, i) => s.appendChild(symEl(cur3[i])));
+  let spins = 0;
+  const spin = () => {
+    if (btn.disabled) return; btn.disabled = true; spins++;
+    slotsCh.classList.remove("is-win"); slotsCh.classList.add("is-spinning");
+    const win = spins % 3 === 1 || Math.random() < 0.15; // the first spin lands, so the moment gets seen
+    const res = win ? Array(3).fill(rnd(SYM)) : reels.map(() => rnd(SYM));
+    if (!win && res[0] === res[1] && res[1] === res[2]) res[2] = SYM[(SYM.indexOf(res[2]) + 1) % SYM.length];
+    const done = reels.map((s, i) => {
+      const n = reduce ? 1 : 16 + i * 7;
+      s.replaceChildren(symEl(cur3[i]));
+      for (let k = 1; k < n; k++) s.appendChild(symEl(rnd(SYM)));
+      s.appendChild(symEl(res[i])); cur3[i] = res[i];
+      const h = s.firstChild.getBoundingClientRect().height;
+      return s.animate([{ transform: "translateY(0)", filter: "blur(0)" }, { filter: "blur(3px)", offset: 0.25 }, { filter: "blur(2px)", offset: 0.75 }, { transform: `translateY(-${n * h}px)`, filter: "blur(0)" }],
+        { duration: reduce ? 1 : 1000 + i * 420, easing: "cubic-bezier(0.25, 0.9, 0.2, 1.05)", fill: "forwards" }).finished
+        .then(() => { s.getAnimations().forEach((a) => a.cancel()); s.replaceChildren(symEl(res[i])); });
+    });
+    Promise.all(done).then(() => {
+      btn.disabled = false; slotsCh.classList.remove("is-spinning");
+      if (res[0] === res[1] && res[1] === res[2]) {
+        slotsCh.querySelector(".bigwin span").textContent = res[0][0] === "7" ? "Jackpot" : "Big win";
+        void slotsCh.offsetWidth; slotsCh.classList.add("is-win"); burst();
+      }
+    });
+  };
+  slotsCh.addEventListener("click", (e) => { if (!e.target.closest(".ch__ui a")) spin(); });
+  watch(slotsCh);
+  addEventListener("keydown", (e) => {
+    if (e.code !== "Space" || !onScreen.get(slotsCh) || e.target.closest("input, textarea, button, a")) return;
+    const r = slotsCh.getBoundingClientRect(); if (r.top > innerHeight * 0.3 || r.bottom < innerHeight * 0.7) return;
+    e.preventDefault(); spin();
+  });
+  // confetti across the whole chapter
+  const cc = slotsCh.querySelector(".confetti"), cx2 = cc.getContext("2d"); let parts = [], live = false;
+  function burst() {
+    if (reduce) return;
+    const r = slotsCh.getBoundingClientRect(), d = DPR(); cc.width = r.width * d; cc.height = r.height * d;
+    const sr = slot.getBoundingClientRect(), ox = (sr.left - r.left + sr.width / 2) * d, oy = (sr.top - r.top + sr.height / 2) * d;
+    const C = ["#e9631a", "#f9ae8e", "#ffb15c", "#ebebdf", "#d9b45a"];
+    for (let i = 0; i < 180; i++) { const a = Math.random() * Math.PI * 2, v = (8 + Math.random() * 18) * d;
+      parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 8 * d, r: (4 + Math.random() * 6) * d, c: rnd(C), s: Math.random() * 6, life: 1, circ: Math.random() < 0.3 }); }
+    if (!live) { live = true; requestAnimationFrame(step); }
+  }
+  function step() {
+    const d = DPR();
+    cx2.clearRect(0, 0, cc.width, cc.height);
+    parts = parts.filter((p) => p.life > 0);
+    parts.forEach((p) => { p.vy += 0.42 * d; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.s += 0.18; p.life -= 0.009;
+      cx2.globalAlpha = Math.max(0, p.life); cx2.fillStyle = p.c; cx2.save(); cx2.translate(p.x, p.y); cx2.rotate(p.s);
+      if (p.circ) { cx2.beginPath(); cx2.arc(0, 0, p.r * 0.7, 0, 7); cx2.fill(); } else cx2.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+      cx2.restore(); });
+    if (parts.length) requestAnimationFrame(step); else { live = false; cx2.clearRect(0, 0, cc.width, cc.height); }
+  }
+
+  /* ---------- scroll-linked: hero parallax, manifesto words, stacked chapters ---------- */
+  const heroMid = hero.querySelector(".hero__mid");
+  const chs = [...document.querySelectorAll(".ch")];
+  let lastY = scrollY;
   const onScroll = () => {
-    const H = innerHeight;
-    // manifesto
+    const H = innerHeight, y = scrollY;
+    boost = Math.min(1.5, boost + Math.abs(y - lastY) / H); lastY = y;
+    const hp = clamp(y / H);
+    heroMid.style.setProperty("--hy", (-hp * H * 0.25).toFixed(1) + "px");
+    heroMid.style.setProperty("--hs", (1 - hp * 0.08).toFixed(4));
     const r = mani.getBoundingClientRect();
     const p = reduce ? 1 : clamp((H * 0.85 - r.top) / (r.height + H * 0.35));
     const n = Math.round(p * words.length);
     words.forEach((w, i) => w.classList.toggle("on", i < n));
-    // chapters
     chs.forEach((c, i) => {
       const next = chs[i + 1];
-      const d = next ? clamp(1 - next.getBoundingClientRect().top / H) : 0;
-      c.style.setProperty("--dim", d.toFixed(3));
+      c.style.setProperty("--dim", (next ? clamp(1 - next.getBoundingClientRect().top / H) : 0).toFixed(3));
     });
-    const f = chs[0].getBoundingClientRect().top <= 1 && chs[chs.length - 1].getBoundingClientRect().bottom > 60;
-    root.classList.toggle("on-floor", f);
+    root.classList.toggle("on-floor", chs[0].getBoundingClientRect().top <= 1 && chs[chs.length - 1].getBoundingClientRect().bottom > 60);
   };
   if (lenis) lenis.on("scroll", onScroll); else addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll); onScroll();
 
-  /* ---------- demo A: a lobby that reshuffles by tab ---------- */
-  const lob = document.querySelector(".demo-lobby"), grid = lob.querySelector(".lob__grid"), tabs = [...lob.querySelectorAll(".lob__tabs u")];
-  const GAMES = [["Mega Fruits", "#e9631a"], ["Neon Crash", "#bb483a"], ["Gold Rush", "#c99a2e"], ["Roulette", "#2f6b4f"], ["Blackjack", "#1f3d6b"], ["Mines", "#6b2f5c"], ["Plinko", "#4a3a8c"], ["Lucky 7", "#a33a5c"],
-    ["Dice", "#3a6b8c"], ["Baccarat", "#5c6b2e"], ["Jackpot", "#8c5a1f"], ["Wild West", "#7a3b24"], ["Aztec", "#2e5c4a"], ["Crash X", "#99322b"], ["Keno", "#3d3d8c"], ["Hold & Win", "#6e5a1a"]];
-  const tiles = [];
-  for (let i = 0; i < 8; i++) { const t = document.createElement("div"); t.className = "lob__t"; t.innerHTML = "<b></b>"; grid.appendChild(t); tiles.push(t); }
-  const fill = () => { const pick = [...GAMES].sort(() => Math.random() - 0.5); tiles.forEach((t, i) => { t.style.setProperty("--c", pick[i][1]); t.firstChild.textContent = pick[i][0]; }); };
-  fill();
-  let tab = 0;
-  const nextTab = (to) => {
-    tab = to ?? (tab + 1) % tabs.length; tabs.forEach((u, i) => u.classList.toggle("on", i === tab));
-    tiles.forEach((t, i) => setTimeout(() => t.classList.add("is-out"), i * 40));
-    setTimeout(() => { fill(); tiles.forEach((t, i) => setTimeout(() => t.classList.remove("is-out"), i * 50)); }, 420);
-  };
-  tabs.forEach((u, i) => u.addEventListener("click", () => nextTab(i)));
-  watch(lob);
-  if (!reduce) setInterval(() => { if (visible.get(lob) && !document.hidden) nextTab(); }, 2600);
-
-  /* ---------- demo B: crash curve climbs until it busts ---------- */
-  const cr = document.querySelector(".demo-crash"), cv = cr.querySelector("canvas"), ctx = cv.getContext("2d"), xl = cr.querySelector(".crash__x"), xb = xl.querySelector("b"), hist = cr.querySelector(".crash__hist");
-  let t0 = 0, bust = 2, state = "run", pause = 0;
-  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; };
-  size(); addEventListener("resize", size);
-  const newRound = (now) => { t0 = now; bust = Math.max(1.05, Math.min(12, 0.99 / (1 - Math.random() * 0.93))); state = "run"; xl.classList.remove("is-bust"); };
-  const addHist = (m) => { const s = document.createElement("span"); s.textContent = m.toFixed(2) + "×"; if (m >= 2) s.className = "hi"; hist.prepend(s); while (hist.children.length > 8) hist.lastChild.remove(); };
-  ["1.42", "3.10", "1.08", "2.56", "1.91"].forEach((m) => addHist(+m));
-  watch(cr);
-  const draw = (now) => {
-    requestAnimationFrame(draw);
-    if (!visible.get(cr) || document.hidden) return;
-    if (!t0) newRound(now);
-    const W = cv.width, H = cv.height, el = (now - t0) / 1000;
-    let m = state === "run" ? Math.pow(Math.E, 0.16 * el * 1.6) : bust;
-    if (state === "run" && m >= bust) { m = bust; state = "bust"; pause = now; xl.classList.add("is-bust"); addHist(bust); }
-    if (state === "bust" && now - pause > 1600) { newRound(now); m = 1; }
-    xb.textContent = m.toFixed(2);
-    ctx.clearRect(0, 0, W, H);
-    // grid
-    ctx.strokeStyle = "rgba(235,235,223,0.06)"; ctx.lineWidth = 1;
-    for (let i = 1; i < 5; i++) { const y = (H * i) / 5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-    // curve
-    const tEnd = state === "run" ? el : Math.log(bust) / (0.16 * 1.6), span = Math.max(4, tEnd * 1.15), top = Math.max(2, m * 1.25);
-    const px = (t) => W * 0.06 + (t / span) * W * 0.88, py = (v) => H * 0.92 - ((v - 1) / (top - 1)) * H * 0.75;
-    const g = ctx.createLinearGradient(0, H, W, 0); g.addColorStop(0, "#e9631a"); g.addColorStop(1, state === "run" ? "#f9ae8e" : "#ff5a4a");
-    ctx.beginPath(); ctx.moveTo(px(0), py(1));
-    for (let k = 1; k <= 60; k++) { const t = (tEnd * k) / 60; ctx.lineTo(px(t), py(Math.pow(Math.E, 0.16 * t * 1.6))); }
-    ctx.lineWidth = 3 * (devicePixelRatio || 1); ctx.strokeStyle = g; ctx.lineCap = "round"; ctx.stroke();
-    ctx.lineTo(px(tEnd), H); ctx.lineTo(px(0), H); ctx.closePath();
-    const f = ctx.createLinearGradient(0, 0, 0, H); f.addColorStop(0, "rgba(233,99,26,0.22)"); f.addColorStop(1, "rgba(233,99,26,0)"); ctx.fillStyle = f; ctx.fill();
-    // rocket dot
-    const dx = px(tEnd), dy = py(m); ctx.beginPath(); ctx.arc(dx, dy, 6 * (devicePixelRatio || 1), 0, 7); ctx.fillStyle = state === "run" ? "#f9ae8e" : "#ff5a4a"; ctx.fill();
-  };
-  if (reduce) { xb.textContent = "2.48"; } else requestAnimationFrame(draw);
-
-  /* ---------- demo C: a three-reel slot you can spin ---------- */
-  const SYM = [["7", "s7"], ["◆", "sd"], ["★", ""], ["BAR", "sb"], ["♣", ""], ["$", "s7"]];
-  const slot = document.querySelector(".slot"), reels = [...slot.querySelectorAll(".strip")], btn = document.getElementById("spin"), winEl = document.getElementById("slotWin");
-  const symEl = ([t, c]) => { const d = document.createElement("div"); d.className = "sym " + c; d.textContent = t; return d; };
-  const cur = reels.map(() => rnd(SYM));
-  reels.forEach((s, i) => s.appendChild(symEl(cur[i])));
-  let spins = 0;
-  const spin = () => {
-    if (btn.disabled) return; btn.disabled = true; slot.classList.remove("is-win"); spins++;
-    // every few spins lands a win, so the celebration gets seen
-    const win = spins % 3 === 0 || Math.random() < 0.15;
-    const res = win ? Array(3).fill(rnd(SYM)) : reels.map(() => rnd(SYM));
-    if (!win && res[0] === res[1] && res[1] === res[2]) res[2] = SYM[(SYM.indexOf(res[2]) + 1) % SYM.length];
-    const done = reels.map((s, i) => {
-      const n = reduce ? 1 : 14 + i * 6;
-      s.replaceChildren(symEl(cur[i]));
-      for (let k = 1; k < n; k++) s.appendChild(symEl(rnd(SYM)));
-      s.appendChild(symEl(res[i])); cur[i] = res[i];
-      const h = s.firstChild.getBoundingClientRect().height;
-      return s.animate([{ transform: "translateY(0)", filter: "blur(0)" }, { filter: "blur(1.5px)", offset: 0.25 }, { transform: `translateY(-${n * h}px)`, filter: "blur(0)" }],
-        { duration: reduce ? 1 : 900 + i * 380, easing: "cubic-bezier(0.25, 0.9, 0.2, 1.06)", fill: "forwards" }).finished
-        .then(() => { s.getAnimations().forEach((a) => a.cancel()); s.replaceChildren(symEl(res[i])); });
-    });
-    Promise.all(done).then(() => {
-      btn.disabled = false;
-      if (res[0] === res[1] && res[1] === res[2]) { winEl.textContent = res[0][0] === "7" ? "Jackpot!" : "Big win!"; slot.classList.add("is-win"); burst(); }
-    });
-  };
-  btn.addEventListener("click", spin);
-  slot.addEventListener("click", spin);
-
-  // a small burst of chips when the reels line up
-  const demo = slot.parentElement, cc = document.createElement("canvas"); cc.className = "confetti"; demo.appendChild(cc);
-  const cx = cc.getContext("2d"); let parts = [], live = false;
-  function burst() {
-    if (reduce) return;
-    const r = demo.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cc.width = r.width * d; cc.height = r.height * d;
-    const sr = slot.getBoundingClientRect(), ox = (sr.left - r.left + sr.width / 2) * d, oy = (sr.top - r.top) * d;
-    const C = ["#e9631a", "#f9ae8e", "#ffb15c", "#ebebdf", "#d9b45a"];
-    for (let i = 0; i < 90; i++) { const a = Math.PI * (1.1 + Math.random() * 0.8), v = (6 + Math.random() * 10) * d;
-      parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: (3 + Math.random() * 4) * d, c: rnd(C), s: Math.random() * 6, life: 1 }); }
-    if (!live) { live = true; requestAnimationFrame(step); }
-  }
-  function step() {
-    cx.clearRect(0, 0, cc.width, cc.height);
-    parts = parts.filter((p) => p.life > 0);
-    parts.forEach((p) => { p.vy += 0.35 * (devicePixelRatio || 1); p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.s += 0.2; p.life -= 0.012;
-      cx.globalAlpha = Math.max(0, p.life); cx.fillStyle = p.c; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.s); cx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); cx.restore(); });
-    if (parts.length) requestAnimationFrame(step); else { live = false; cx.clearRect(0, 0, cc.width, cc.height); }
-  }
-
-  /* ---------- projects: rows from igaming.json, a preview follows the cursor ---------- */
+  /* ---------- projects ---------- */
   const rows = document.getElementById("rows"), sub = document.getElementById("projSub"), peek = document.getElementById("peek");
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const SOON = [
-    { title: "Casino platform", type: "Platform", bg: "linear-gradient(135deg, #0f231b, #2f6b4f)" },
-    { title: "Original game", type: "Originals", bg: "linear-gradient(135deg, #17122b, #4a3a8c)" },
-    { title: "Slot", type: "Slots", bg: "linear-gradient(135deg, #2a110b, #e9631a)" },
+    { title: "Casino platform", type: "Platform", bg: "linear-gradient(135deg, #0d1f18, #2f6b4f)" },
+    { title: "Original game", type: "Originals", bg: "linear-gradient(135deg, #120e22, #4a3a8c)" },
+    { title: "Slot", type: "Slots", bg: "linear-gradient(135deg, #220d08, #e9631a)" },
   ];
   const render = (items) => {
     const soon = !items.length, list = soon ? SOON : items;
@@ -222,30 +285,22 @@
     rows.innerHTML = list.map((p, i) => {
       const inner = `<span class="row__n">${String(i + 1).padStart(2, "0")}</span><span class="row__t">${esc(p.title)}</span><span class="row__k">${esc([p.type, p.year].filter(Boolean).join(" · "))}</span>` +
         `<span class="row__s">${soon ? "Coming soon" : "View"}</span>`;
-      const data = ` data-bg="${esc(p.cover ? `url('${p.cover}')` : p.bg || "")}" data-t="${esc(p.title)}" data-s="${soon ? "Soon" : ""}"`;
+      const data = ` data-bg="${esc(p.cover ? `url('${p.cover}')` : p.bg || "")}" data-t="${esc(p.title)}" data-s="${soon ? "Soon" : ""}"${p.href ? ' data-cursor="View"' : ""}`;
       const body = p.href ? `<a href="${esc(p.href)}"${/^https?:/.test(p.href) ? ' target="_blank" rel="noopener"' : ""}>${inner}</a>` : `<div>${inner}</div>`;
       return `<li class="row rv${soon ? " is-soon" : ""}"${data}>${body}</li>`;
     }).join("");
     observe();
   };
   fetch("igaming.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((d) => render(Array.isArray(d) ? d : d.projects || []));
+  let px = -999, py = -999, vx = 0;
+  const pin = peek.querySelector(".peek__in");
   if (fine) {
-    let tx = -999, ty = -999, x = -999, y = -999, vx = 0;
-    const pin = peek.querySelector(".peek__in");
     rows.addEventListener("pointerover", (e) => {
       const row = e.target.closest(".row"); if (!row) return;
       pin.style.setProperty("--pb", row.dataset.bg); pin.querySelector("b").textContent = row.dataset.t; pin.querySelector("span").textContent = row.dataset.s;
       peek.classList.add("is-on");
     });
     rows.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
-    addEventListener("pointermove", (e) => { tx = e.clientX; ty = e.clientY; });
-    const loop = () => {
-      const nx = x + (tx - x) * 0.14; vx = nx - x; x = nx; y += (ty - y) * 0.14;
-      peek.style.setProperty("--px", x.toFixed(1) + "px"); peek.style.setProperty("--py", y.toFixed(1) + "px");
-      pin.style.setProperty("--pr", clamp(vx * 0.4, -10, 10).toFixed(2) + "deg");
-      requestAnimationFrame(loop);
-    };
-    requestAnimationFrame(loop);
   }
 
   /* ---------- closing: magnetic button ---------- */
@@ -258,4 +313,27 @@
     mag.addEventListener("pointerleave", () => { mag.style.transform = ""; mag.firstChild.style.transform = ""; });
     mag.style.transition = "transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), background 0.4s ease";
   }
+
+  /* ---------- one frame loop for everything that moves ---------- */
+  let last = performance.now();
+  const frame = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (lenis) lenis.raf(now);
+    boost = lerp(boost, 0, 0.06);
+    if (!document.hidden) {
+      if (!reduce && onScreen.get(hero)) drawWall(dt, now);
+      if (!reduce && onScreen.get(casino)) drawLobby(dt);
+      if (!reduce && onScreen.get(orig)) drawCrash(now);
+    }
+    if (fine) {
+      cx = lerp(cx, kx, 0.22); cy = lerp(cy, ky, 0.22);
+      cur.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      const nx = lerp(px, kx, 0.14); vx = nx - px; px = nx; py = lerp(py, ky, 0.14);
+      peek.style.setProperty("--px", px.toFixed(1) + "px"); peek.style.setProperty("--py", py.toFixed(1) + "px");
+      pin.style.setProperty("--pr", clamp(vx * 0.4, -10, 10).toFixed(2) + "deg");
+    }
+    requestAnimationFrame(frame);
+  };
+  if (reduce) { drawWall(0, 0); xb.textContent = "2.48"; }
+  requestAnimationFrame(frame);
 })();
