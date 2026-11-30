@@ -10,4 +10,12 @@ sed -i 's/const st = worksScene\.style;/const st = worksSticky.style;/; s/worksS
 grep -q 'const st = worksSticky.style;' v3.js
 grep -q 'worksSticky.style.setProperty("--cover"' v3.js
 
+
+# Cache-busting: every build stamps local css/js links with a fresh version,
+# so phones never keep an old stylesheet or script after a deploy.
+V="${VERCEL_GIT_COMMIT_SHA:-$(date +%s)}"; V="${V:0:8}"
+for h in *.html; do
+  sed -i -E "s#((href|src)=\"[A-Za-z0-9_./-]+\\.(css|js))(\\?v=[A-Za-z0-9]*)?\"#\\1?v=${V}\"#g" "$h"
+done
+echo "Stamped assets with v=${V}"
 echo "Patches applied"
