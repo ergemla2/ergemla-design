@@ -1,0 +1,11 @@
+
+/* works-lvh-fix: on phones the toolbar collapses and the viewport grows from
+   svh to lvh; the Works stage paints its colour over the full large viewport
+   while the scene keeps its small-viewport layout. */
+.works__sticky {
+  height: 100vh; height: 100lvh;
+  background: var(--w-bg);
+  transition: --w-bg 0.9s var(--ease-out), --w-ink 0.9s var(--ease-out), --w-hi 0.9s var(--ease-out), --w-disc 0.9s var(--ease-out);
+}
+.works__scene { inset: 0 0 auto 0; height: 100vh; height: 100svh; transition: none; }
+.works__sticky::after { content: ""; position: absolute; inset: 0; background: var(--black-base); opacity: calc(var(--cover, 0) * 0.55); pointer-events: none; z-index: -1; }
