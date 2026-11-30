@@ -13,6 +13,12 @@ grep -q 'worksSticky.style.setProperty("--cover"' v3.js
 # 2026-11-30 · hero belt: upper end blurs like the lower end (node script, idempotent)
 (cd .. && node patches/belt-blur.js)
 
+# 2026-12-01 · footer palette (appended once to v3.css)
+grep -q 'footer-v2' v3.css || cat ../patches/footer2.css >> v3.css
+
+# 2026-12-01 · loader v2 markup + stylesheet in index.html (node, idempotent)
+(cd .. && node patches/loader-v2.js)
+
 # 2026-11-30 · Playground link becomes iGaming (side nav + burger menu)
 for h in *.html; do
   sed -i -E \
