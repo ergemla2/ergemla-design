@@ -31,16 +31,20 @@
   </div>
 </div>
 
+<div class="cur" aria-hidden="true"><i></i><b></b></div>
+
 <main id="top">
 
-<!-- ===== 0 · Hero ===== -->
+<!-- ===== 0 · Hero: a wall of reels behind the title ===== -->
 <section class="hero" aria-labelledby="h1">
-  <div class="hero__glow" aria-hidden="true"></div>
+  <canvas class="hero__wall" aria-hidden="true"></canvas>
   <div class="hero__top rv">
     <span>(03) iGaming</span>
     <span>Casino · Originals · Slots</span>
   </div>
-  <h1 id="h1" class="reel" aria-label="iGaming"><span class="reel__w" data-word="IGAMING"></span></h1>
+  <div class="hero__mid">
+    <h1 id="h1" class="reel" aria-label="iGaming"><span class="reel__w" data-word="IGAMING"></span></h1>
+  </div>
   <div class="hero__row">
     <p class="hero__say">
       <span class="ln"><span>Lobbies you can find your way around.</span></span>
@@ -49,30 +53,30 @@
     </p>
     <div class="hero__note rv">
       <p>Product design for casino platforms, original games and slots — from the first screen a player opens to the last frame of a big win.</p>
-      <a href="#floor">Step onto the floor <i aria-hidden="true">↓</i></a>
+      <a href="#floor" data-cursor="Go">Step onto the floor <i aria-hidden="true">↓</i></a>
     </div>
   </div>
 </section>
 
-<!-- ===== 1 · Manifesto: words light up as you scroll ===== -->
+<!-- ===== 1 · Manifesto ===== -->
 <section class="mani" aria-label="Approach">
   <p class="mani__k">Approach</p>
   <p class="mani__t" data-words>I design for players. The lobby they land in, the game they can’t look away from, the reels that stop one by one. Good iGaming design is mostly invisible: clear balances, honest rules, and wins that feel earned.</p>
 </section>
 
-<!-- ===== 2 · The floor: three pinned chapters that stack ===== -->
+<!-- ===== 2 · The floor: three full-screen chapters that stack ===== -->
 <section class="floor" id="floor" aria-label="What I design">
 
-  <article class="ch ch--casino" style="--ch:0">
-    <div class="ch__in">
+  <!-- Casino: an endless, tilted lobby -->
+  <article class="ch ch--casino">
+    <div class="ch__stage">
+      <div class="wall" aria-hidden="true"><div class="wall__in"></div></div>
+    </div>
+    <div class="ch__ui">
       <header class="ch__head">
         <span class="ch__n">01 <i>/ 03</i></span>
         <h2><span class="ln"><span>Casino</span></span><span class="ln"><span>platforms</span></span></h2>
       </header>
-      <div class="ch__demo demo-lobby" aria-hidden="true">
-        <div class="lob__bar"><i></i><b>Lobby</b><span class="lob__tabs"><u class="on">Top</u><u>New</u><u>Live</u><u>Slots</u></span></div>
-        <div class="lob__grid"></div>
-      </div>
       <div class="ch__txt">
         <p>Everything around the games: the lobby, search, cashier, promotions and VIP. Hundreds of screens that should still feel like one place.</p>
         <p class="ch__tags">Lobby / Cashier / Promotions / VIP</p>
@@ -80,17 +84,18 @@
     </div>
   </article>
 
-  <article class="ch ch--orig" style="--ch:1">
-    <div class="ch__in">
+  <!-- Originals: the crash chart takes the whole screen -->
+  <article class="ch ch--orig">
+    <div class="ch__stage">
+      <canvas class="crash__c" aria-hidden="true"></canvas>
+      <div class="crash__x" aria-hidden="true"><b>1.00</b><span>×</span></div>
+      <div class="crash__hist" aria-hidden="true"></div>
+    </div>
+    <div class="ch__ui">
       <header class="ch__head">
         <span class="ch__n">02 <i>/ 03</i></span>
         <h2><span class="ln"><span>Original</span></span><span class="ln"><span>games</span></span></h2>
       </header>
-      <div class="ch__demo demo-crash" aria-hidden="true">
-        <canvas class="crash__c"></canvas>
-        <div class="crash__x"><b>1.00</b>×</div>
-        <div class="crash__hist"></div>
-      </div>
       <div class="ch__txt">
         <p>Crash, mines, plinko, dice. Small games where the numbers move every second, so the interface has to stay calm while the round doesn’t.</p>
         <p class="ch__tags">Game UI / Bet controls / Live states</p>
@@ -98,30 +103,32 @@
     </div>
   </article>
 
-  <article class="ch ch--slots" style="--ch:2">
-    <div class="ch__in">
+  <!-- Slots: giant reels, click anywhere to spin -->
+  <article class="ch ch--slots" data-cursor="Spin">
+    <div class="ch__stage">
+      <div class="slot" aria-hidden="true">
+        <div class="slot__reels"><div class="reelc"><div class="strip"></div></div><div class="reelc"><div class="strip"></div></div><div class="reelc"><div class="strip"></div></div></div>
+        <div class="slot__line"></div>
+      </div>
+      <div class="bigwin" aria-hidden="true"><span>Big win</span></div>
+      <canvas class="confetti" aria-hidden="true"></canvas>
+    </div>
+    <div class="ch__ui">
       <header class="ch__head">
         <span class="ch__n">03 <i>/ 03</i></span>
         <h2><span class="ln"><span>Slots</span></span></h2>
       </header>
-      <div class="ch__demo demo-slot">
-        <div class="slot" aria-hidden="true">
-          <div class="slot__win" id="slotWin"></div>
-          <div class="slot__reels"><div class="reelc"><div class="strip"></div></div><div class="reelc"><div class="strip"></div></div><div class="reelc"><div class="strip"></div></div></div>
-          <div class="slot__line"></div>
-        </div>
-        <button class="spin" type="button" id="spin"><span>Spin</span></button>
-      </div>
       <div class="ch__txt">
         <p>Reels, symbols, paytables and bonus rounds — and the few seconds after a big win, the part people actually remember.</p>
         <p class="ch__tags">Reels / Paytables / Bonus rounds</p>
       </div>
+      <button class="spin" type="button" id="spin"><span>Spin</span><small>or press space</small></button>
     </div>
   </article>
 
 </section>
 
-<!-- ===== 3 · Projects: hover a row, a preview follows ===== -->
+<!-- ===== 3 · Projects ===== -->
 <section class="proj" id="projects" aria-labelledby="projT">
   <header class="proj__head">
     <h2 id="projT" class="proj__t"><span>Selected</span><span>projects</span></h2>
@@ -133,13 +140,14 @@
 
 <!-- ===== 4 · Closing ===== -->
 <section class="end" aria-labelledby="endT">
+  <div class="end__marq" aria-hidden="true"><div class="end__track"><span>Casino</span><i>✦</i><span>Originals</span><i>✦</i><span>Slots</span><i>✦</i><span>Casino</span><i>✦</i><span>Originals</span><i>✦</i><span>Slots</span><i>✦</i></div></div>
   <h2 id="endT" class="end__t">
     <span class="ln"><span>Let’s make</span></span>
     <span class="ln"><span>something worth</span></span>
     <span class="ln"><span><em>playing.</em></span></span>
   </h2>
   <div class="end__row">
-    <a class="mag" href="mailto:nicholasui.design@gmail.com"><span>Write to me</span></a>
+    <a class="mag" href="mailto:nicholasui.design@gmail.com" data-cursor="Write"><span>Write to me</span></a>
     <div class="end__meta">
       <a href="mailto:nicholasui.design@gmail.com">nicholasui.design@gmail.com</a>
       <a href="index.html#works">See all work</a>
