@@ -10,6 +10,15 @@ sed -i 's/const st = worksScene\.style;/const st = worksSticky.style;/; s/worksS
 grep -q 'const st = worksSticky.style;' v3.js
 grep -q 'worksSticky.style.setProperty("--cover"' v3.js
 
+# 2026-11-30 · Playground link becomes iGaming (side nav + burger menu)
+for h in *.html; do
+  sed -i -E \
+    -e 's#href="playground.html" data-sec="playground"><span>PLAYGROUND</span>#href="igaming.html" data-sec="igaming"><span>IGAMING</span>#g' \
+    -e 's#href="playground.html"([^>]*)><span class="mrow__n">03</span><span class="mrow__w"><span>Playground</span>#href="igaming.html"\1><span class="mrow__n">03</span><span class="mrow__w"><span>iGaming</span>#g' \
+    -e 's#href="igaming.html" aria-current="page"#href="igaming.html"#g' "$h"
+done
+sed -i 's#href="igaming.html" style="--i:2"#href="igaming.html" aria-current="page" style="--i:2"#' igaming.html
+grep -q 'href="igaming.html"' index.html
 
 # Cache-busting: every build stamps local css/js links with a fresh version,
 # so phones never keep an old stylesheet or script after a deploy.

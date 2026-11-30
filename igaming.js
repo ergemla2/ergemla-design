@@ -1,0 +1,177 @@
+(() => {
+  const burger = document.querySelector(".burger"), menu = document.getElementById("menu"), root = document.documentElement;
+  function setMenu(open) {
+    menu.classList.toggle("is-open", open); root.classList.toggle("menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.querySelector(".sr-only").textContent = open ? "Close menu" : "Open menu";
+    menu.toggleAttribute("inert", !open);
+  }
+  menu.setAttribute("inert", "");
+  burger.addEventListener("click", () => setMenu(!menu.classList.contains("is-open")));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) { e.stopImmediatePropagation(); setMenu(false); burger.focus(); } }, true);
+  const clock = menu.querySelector(".menu__clock b");
+  const tick = () => { clock.textContent = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Tbilisi" }).format(new Date()); };
+  tick(); setInterval(tick, 15000);
+})();
+
+
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const rnd = (a) => a[(Math.random() * a.length) | 0];
+  const visible = new WeakMap();
+  const watch = (el, cb) => new IntersectionObserver(([e]) => { visible.set(el, e.isIntersecting); cb && cb(e.isIntersecting); }, { threshold: 0.15 }).observe(el);
+
+  /* ---------- title: each letter is a slot reel that lands on its letter ---------- */
+  const word = document.querySelector(".reel__w");
+  const POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ7$★";
+  [...word.dataset.word].forEach((ch, i) => {
+    const rc = document.createElement("span"); rc.className = "rc"; rc.setAttribute("aria-hidden", "true");
+    const s = document.createElement("span"); s.className = "rc__s";
+    const n = reduce ? 0 : 10 + i * 3;
+    for (let k = 0; k < n; k++) { const t = document.createElement("span"); t.textContent = rnd(POOL); s.appendChild(t); }
+    const last = document.createElement("span"); last.textContent = ch; s.appendChild(last);
+    const z = document.createElement("span"); z.className = "rc__z"; z.textContent = ch;
+    rc.append(z, s); word.appendChild(rc);
+    if (!reduce) {
+      s.animate([{ transform: "translateY(0)" }, { transform: `translateY(-${n * 0.8}em)` }],
+        { duration: 1300 + i * 170, delay: 250, easing: "cubic-bezier(0.2, 0.8, 0.15, 1.04)", fill: "both" })
+        .finished.then(() => rc.classList.add("is-hit"));
+    }
+  });
+  // hovering a letter gives it a quick re-spin
+  if (!reduce) word.addEventListener("pointerover", (e) => {
+    const rc = e.target.closest(".rc"); if (!rc || rc.dataset.busy) return;
+    rc.dataset.busy = 1; rc.classList.add("is-spin"); const s = rc.lastChild, n = s.children.length - 1;
+    s.animate([{ transform: `translateY(-${n * 0.8}em)` }, { transform: `translateY(-${(n - 4) * 0.8}em)` }, { transform: `translateY(-${n * 0.8}em)` }],
+      { duration: 650, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)" }).finished.then(() => { delete rc.dataset.busy; rc.classList.remove("is-spin"); });
+  });
+
+  /* ---------- reveals ---------- */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  const observeRv = () => document.querySelectorAll(".rv:not(.is-in)").forEach((el) => io.observe(el));
+  observeRv();
+  // the hero is on screen from the start: reveal it in a short cascade
+  document.querySelectorAll(".hero .rv").forEach((el, i) => setTimeout(() => el.classList.add("is-in"), 500 + i * 140));
+
+  /* ---------- hero glow follows the pointer ---------- */
+  const hero = document.querySelector(".hero");
+  if (fine && !reduce) hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+    hero.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+  });
+
+  /* ---------- cards tilt toward the pointer ---------- */
+  if (fine && !reduce) document.querySelectorAll("[data-tilt]").forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--ry", ((x - 0.5) * 6).toFixed(2) + "deg"); c.style.setProperty("--rx", ((0.5 - y) * 6).toFixed(2) + "deg");
+      c.style.setProperty("--px", (x * 100).toFixed(1) + "%"); c.style.setProperty("--py", (y * 100).toFixed(1) + "%");
+    });
+    c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+  });
+
+  /* ---------- demo A: a lobby that reshuffles by tab ---------- */
+  const lob = document.querySelector(".demo-lobby"), grid = lob.querySelector(".lob__grid"), tabs = [...lob.querySelectorAll(".lob__tabs u")];
+  const GAMES = [["Mega Fruits", "#e9631a"], ["Neon Crash", "#bb483a"], ["Gold Rush", "#c99a2e"], ["Roulette", "#2f6b4f"], ["Blackjack", "#1f3d6b"], ["Mines", "#6b2f5c"], ["Plinko", "#4a3a8c"], ["Lucky 7", "#a33a5c"],
+    ["Dice", "#3a6b8c"], ["Baccarat", "#5c6b2e"], ["Jackpot", "#8c5a1f"], ["Wild West", "#7a3b24"], ["Aztec", "#2e5c4a"], ["Crash X", "#99322b"], ["Keno", "#3d3d8c"], ["Hold & Win", "#6e5a1a"]];
+  const tiles = [];
+  for (let i = 0; i < 8; i++) { const t = document.createElement("div"); t.className = "lob__t"; t.innerHTML = "<b></b>"; grid.appendChild(t); tiles.push(t); }
+  const fill = () => { const pick = [...GAMES].sort(() => Math.random() - 0.5); tiles.forEach((t, i) => { t.style.setProperty("--c", pick[i][1]); t.firstChild.textContent = pick[i][0]; }); };
+  fill();
+  let tab = 0;
+  const nextTab = (to) => {
+    tab = to ?? (tab + 1) % tabs.length; tabs.forEach((u, i) => u.classList.toggle("on", i === tab));
+    tiles.forEach((t, i) => setTimeout(() => t.classList.add("is-out"), i * 40));
+    setTimeout(() => { fill(); tiles.forEach((t, i) => setTimeout(() => t.classList.remove("is-out"), i * 50)); }, 420);
+  };
+  tabs.forEach((u, i) => u.addEventListener("click", () => nextTab(i)));
+  watch(lob);
+  if (!reduce) setInterval(() => { if (visible.get(lob) && !document.hidden) nextTab(); }, 2600);
+
+  /* ---------- demo B: crash curve climbs until it busts ---------- */
+  const cr = document.querySelector(".demo-crash"), cv = cr.querySelector("canvas"), ctx = cv.getContext("2d"), xl = cr.querySelector(".crash__x"), xb = xl.querySelector("b"), hist = cr.querySelector(".crash__hist");
+  let t0 = 0, bust = 2, state = "run", pause = 0;
+  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; };
+  size(); addEventListener("resize", size);
+  const newRound = (now) => { t0 = now; bust = Math.max(1.05, Math.min(12, 0.99 / (1 - Math.random() * 0.93))); state = "run"; xl.classList.remove("is-bust"); };
+  const addHist = (m) => { const s = document.createElement("span"); s.textContent = m.toFixed(2) + "×"; if (m >= 2) s.className = "hi"; hist.prepend(s); while (hist.children.length > 8) hist.lastChild.remove(); };
+  ["1.42", "3.10", "1.08", "2.56", "1.91"].forEach((m) => addHist(+m));
+  watch(cr);
+  const draw = (now) => {
+    requestAnimationFrame(draw);
+    if (!visible.get(cr) || document.hidden) return;
+    if (!t0) newRound(now);
+    const W = cv.width, H = cv.height, el = (now - t0) / 1000;
+    let m = state === "run" ? Math.pow(Math.E, 0.16 * el * 1.6) : bust;
+    if (state === "run" && m >= bust) { m = bust; state = "bust"; pause = now; xl.classList.add("is-bust"); addHist(bust); }
+    if (state === "bust" && now - pause > 1600) { newRound(now); m = 1; }
+    xb.textContent = m.toFixed(2);
+    ctx.clearRect(0, 0, W, H);
+    // grid
+    ctx.strokeStyle = "rgba(235,235,223,0.06)"; ctx.lineWidth = 1;
+    for (let i = 1; i < 5; i++) { const y = (H * i) / 5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    // curve
+    const tEnd = state === "run" ? el : Math.log(bust) / (0.16 * 1.6), span = Math.max(4, tEnd * 1.15), top = Math.max(2, m * 1.25);
+    const px = (t) => W * 0.06 + (t / span) * W * 0.88, py = (v) => H * 0.92 - ((v - 1) / (top - 1)) * H * 0.75;
+    const g = ctx.createLinearGradient(0, H, W, 0); g.addColorStop(0, "#e9631a"); g.addColorStop(1, state === "run" ? "#f9ae8e" : "#ff5a4a");
+    ctx.beginPath(); ctx.moveTo(px(0), py(1));
+    for (let k = 1; k <= 60; k++) { const t = (tEnd * k) / 60; ctx.lineTo(px(t), py(Math.pow(Math.E, 0.16 * t * 1.6))); }
+    ctx.lineWidth = 3 * (devicePixelRatio || 1); ctx.strokeStyle = g; ctx.lineCap = "round"; ctx.stroke();
+    ctx.lineTo(px(tEnd), H); ctx.lineTo(px(0), H); ctx.closePath();
+    const f = ctx.createLinearGradient(0, 0, 0, H); f.addColorStop(0, "rgba(233,99,26,0.22)"); f.addColorStop(1, "rgba(233,99,26,0)"); ctx.fillStyle = f; ctx.fill();
+    // rocket dot
+    const dx = px(tEnd), dy = py(m); ctx.beginPath(); ctx.arc(dx, dy, 6 * (devicePixelRatio || 1), 0, 7); ctx.fillStyle = state === "run" ? "#f9ae8e" : "#ff5a4a"; ctx.fill();
+  };
+  if (reduce) { xb.textContent = "2.48"; } else requestAnimationFrame(draw);
+
+  /* ---------- demo C: a three-reel slot you can spin ---------- */
+  const SYM = [["7", "s7"], ["◆", "sd"], ["★", ""], ["BAR", "sb"], ["♣", ""], ["$", "s7"]];
+  const slot = document.querySelector(".slot"), reels = [...slot.querySelectorAll(".strip")], btn = document.getElementById("spin"), winEl = document.getElementById("slotWin");
+  const symEl = ([t, c]) => { const d = document.createElement("div"); d.className = "sym " + c; d.textContent = t; return d; };
+  const cur = reels.map(() => rnd(SYM));
+  reels.forEach((s, i) => s.appendChild(symEl(cur[i])));
+  let spins = 0;
+  const spin = () => {
+    if (btn.disabled) return; btn.disabled = true; slot.classList.remove("is-win"); spins++;
+    // every few spins lands a win, so the celebration gets seen
+    const win = spins % 3 === 0 || Math.random() < 0.15;
+    const res = win ? Array(3).fill(rnd(SYM)) : reels.map(() => rnd(SYM));
+    if (!win && res[0] === res[1] && res[1] === res[2]) res[2] = SYM[(SYM.indexOf(res[2]) + 1) % SYM.length];
+    const done = reels.map((s, i) => {
+      const n = reduce ? 1 : 14 + i * 6;
+      s.replaceChildren(symEl(cur[i]));
+      for (let k = 1; k < n; k++) s.appendChild(symEl(rnd(SYM)));
+      s.appendChild(symEl(res[i])); cur[i] = res[i];
+      const h = s.firstChild.getBoundingClientRect().height;
+      return s.animate([{ transform: "translateY(0)", filter: "blur(0)" }, { filter: "blur(1.5px)", offset: 0.25 }, { transform: `translateY(-${n * h}px)`, filter: "blur(0)" }],
+        { duration: reduce ? 1 : 900 + i * 380, easing: "cubic-bezier(0.25, 0.9, 0.2, 1.06)", fill: "forwards" }).finished
+        .then(() => { s.getAnimations().forEach((a) => a.cancel()); s.replaceChildren(symEl(res[i])); });
+    });
+    Promise.all(done).then(() => {
+      btn.disabled = false;
+      if (res[0] === res[1] && res[1] === res[2]) { winEl.textContent = res[0][0] === "7" ? "Jackpot!" : "Big win!"; slot.classList.add("is-win"); }
+    });
+  };
+  btn.addEventListener("click", spin);
+  slot.addEventListener("click", spin);
+
+  /* ---------- projects: rendered from igaming.json ---------- */
+  const list = document.getElementById("plist"), sub = document.getElementById("projSub");
+  const ARROW = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg>';
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const soon = (labels) => labels.map((l, i) => `<div class="pc pc--soon rv"><div class="pc__img"><b>0${i + 1}</b><em>Coming soon</em></div><div class="pc__meta"><h3>${l}</h3></div></div>`).join("");
+  const render = (items) => {
+    if (!items.length) { list.innerHTML = soon(["Casino platform", "Original game", "Slot"]); observeRv(); return; }
+    sub.textContent = items.length === 1 ? "One project, start to finish." : `${items.length} projects, start to finish.`;
+    list.innerHTML = items.map((p) => {
+      const tag = p.href ? "a" : "div", attrs = p.href ? ` href="${esc(p.href)}"${/^https?:/.test(p.href) ? ' target="_blank" rel="noopener"' : ""}` : "";
+      return `<${tag} class="pc rv"${attrs}><div class="pc__img">${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy">` : ""}${p.href ? `<span class="pc__go">${ARROW}</span>` : ""}</div>` +
+        `<div class="pc__meta"><h3>${esc(p.title)}</h3><small>${esc([p.type, p.year].filter(Boolean).join(" · "))}</small></div>` +
+        (p.tags?.length ? `<div class="pc__tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "") + `</${tag}>`;
+    }).join("");
+    observeRv();
+  };
+  fetch("igaming.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((d) => render(Array.isArray(d) ? d : d.projects || []));
+})();
