@@ -19,6 +19,9 @@ grep -q 'footer-v2' v3.css || cat ../patches/footer2.css >> v3.css
 # 2026-12-01 · loader v2 markup + stylesheet in index.html (node, idempotent)
 (cd .. && node patches/loader-v2.js)
 
+# 2026-12-01 · iGaming hero title "Designed for players" (node, idempotent)
+(cd .. && node patches/ig-title.js)
+
 # 2026-11-30 · Playground link becomes iGaming (side nav + burger menu)
 for h in *.html; do
   sed -i -E \
