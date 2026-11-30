@@ -126,15 +126,15 @@
 
   /* ---------- casino: an endless, tilted lobby ---------- */
   const wallIn = document.querySelector(".wall__in");
-  const GAMES = [["Mega Fruits", "#e9631a", "🍒"], ["Neon Crash", "#bb483a", "↗"], ["Gold Rush", "#b8892a", "$"], ["Roulette", "#2f6b4f", "◎"], ["Blackjack", "#1f3d6b", "21"], ["Mines", "#6b2f5c", "◆"],
-    ["Plinko", "#4a3a8c", "∴"], ["Lucky 7", "#a33a5c", "7"], ["Dice", "#3a6b8c", "⚄"], ["Baccarat", "#5c6b2e", "♠"], ["Jackpot", "#8c5a1f", "★"], ["Wild West", "#7a3b24", "✦"],
-    ["Aztec Gold", "#2e5c4a", "◈"], ["Crash X", "#99322b", "×"], ["Keno", "#3d3d8c", "80"], ["Hold & Win", "#6e5a1a", "♣"], ["Live Poker", "#2b4f6e", "♥"], ["Sweet Spin", "#a3466e", "✿"]];
-  const TAGS = ["New", "Hot", "Live", "", "", "Top", "", ""];
+  // real lobby thumbnails (igaming/thumbs/g01..g34.webp); a coloured tile stands in if one is missing
+  const THUMBS = Array.from({ length: 34 }, (_, i) => `igaming/thumbs/g${String(i + 1).padStart(2, "0")}.webp`);
+  const TINTS = ["#e9631a", "#bb483a", "#b8892a", "#2f6b4f", "#1f3d6b", "#6b2f5c", "#4a3a8c", "#a33a5c", "#3a6b8c"];
   const NCOL = 6, wcols = [];
+  const shuffled = [...THUMBS].sort(() => Math.random() - 0.5);
   for (let c = 0; c < NCOL; c++) {
     const col = document.createElement("div"); col.className = "wcol";
-    const list = [...GAMES].sort(() => Math.random() - 0.5).slice(0, 8);
-    const html = list.map(([n, color, ic]) => { const tag = rnd(TAGS); return `<div class="wt" style="--c:${color}"><i>${ic}</i>${tag ? `<u>${tag}</u>` : ""}<b>${n}</b></div>`; }).join("");
+    const list = Array.from({ length: 7 }, (_, k) => shuffled[(c * 7 + k) % shuffled.length]);
+    const html = list.map((src) => `<div class="wt" style="--c:${rnd(TINTS)}"><img src="${src}" alt="" loading="lazy" decoding="async" onerror="this.remove()"></div>`).join("");
     col.innerHTML = html + html; // doubled for a seamless loop
     wallIn.appendChild(col);
     wcols.push({ el: col, o: Math.random() * 400, v: (c % 2 ? 1 : -1) * (26 + c * 4) });
@@ -265,6 +265,7 @@
     chs.forEach((c, i) => {
       const next = chs[i + 1];
       c.style.setProperty("--dim", (next ? clamp(1 - next.getBoundingClientRect().top / H) : 0).toFixed(3));
+      c.style.setProperty("--in", clamp(1 - c.getBoundingClientRect().top / H).toFixed(3));
     });
     root.classList.toggle("on-floor", chs[0].getBoundingClientRect().top <= 1 && chs[chs.length - 1].getBoundingClientRect().bottom > 60);
   };
@@ -303,16 +304,20 @@
     rows.addEventListener("pointerleave", () => peek.classList.remove("is-on"));
   }
 
-  /* ---------- closing: magnetic button ---------- */
-  const mag = document.querySelector(".mag");
-  if (fine && !reduce) {
-    mag.addEventListener("pointermove", (e) => {
-      const r = mag.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-      mag.style.transform = `translate(${dx * 0.3}px, ${dy * 0.3}px)`; mag.firstChild.style.transform = `translate(${dx * 0.15}px, ${dy * 0.15}px)`;
-    });
-    mag.addEventListener("pointerleave", () => { mag.style.transform = ""; mag.firstChild.style.transform = ""; });
-    mag.style.transition = "transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), background 0.4s ease";
-  }
+  /* ---------- footer: copy the address, fit the wordmark to the width ---------- */
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => {
+    const done = () => { b.classList.add("is-done"); b.firstChild.textContent = "Copied"; setTimeout(() => { b.classList.remove("is-done"); b.firstChild.textContent = "Copy"; }, 1800); };
+    const sel = () => { const r = document.createRange(); r.selectNodeContents(document.querySelector(".contact__addr")); const g = getSelection(); g.removeAllRanges(); g.addRange(r); };
+    try { navigator.clipboard.writeText(b.dataset.copy).then(done, sel); } catch (_) { sel(); }
+  }));
+  const wm = document.querySelector(".wordmark");
+  const fitWm = () => {
+    if (!wm) return; wm.style.fontSize = "100px";
+    const cs = getComputedStyle(wm), avail = wm.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const nat = [...wm.children].reduce((w, s) => w + s.getBoundingClientRect().width, 0);
+    wm.style.fontSize = `${Math.floor((avail / nat) * 100 * 0.97)}px`;
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWm); addEventListener("resize", fitWm);
 
   /* ---------- one frame loop for everything that moves ---------- */
   let last = performance.now();
