@@ -48,75 +48,54 @@
     document.addEventListener("pointerleave", () => { kx = ky = -100; });
   }
 
-  /* ---------- title: each letter is a reel that lands on its letter ---------- */
-  const word = document.querySelector(".reel__w");
-  const POOL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ7$★";
-  [...word.dataset.word].forEach((ch, i) => {
-    const rc = document.createElement("span"); rc.className = "rc"; rc.setAttribute("aria-hidden", "true");
-    const s = document.createElement("span"); s.className = "rc__s";
-    const n = reduce ? 0 : 10 + i * 3;
-    for (let k = 0; k < n; k++) { const t = document.createElement("span"); t.textContent = rnd(POOL); s.appendChild(t); }
-    const last = document.createElement("span"); last.textContent = ch; s.appendChild(last);
-    const z = document.createElement("span"); z.className = "rc__z"; z.textContent = ch;
-    rc.append(z, s); word.appendChild(rc);
-    if (!reduce) {
-      s.animate([{ transform: "translateY(0)" }, { transform: `translateY(-${n * 0.8}em)` }],
-        { duration: 1300 + i * 170, delay: 250, easing: "cubic-bezier(0.2, 0.8, 0.15, 1.04)", fill: "both" })
-        .finished.then(() => rc.classList.add("is-hit"));
-    }
-  });
-  if (!reduce) word.addEventListener("pointerover", (e) => {
-    const rc = e.target.closest(".rc"); if (!rc || rc.dataset.busy) return;
-    rc.dataset.busy = 1; rc.classList.add("is-spin"); const s = rc.lastChild, n = s.children.length - 1;
-    s.animate([{ transform: `translateY(-${n * 0.8}em)` }, { transform: `translateY(-${(n - 4) * 0.8}em)` }, { transform: `translateY(-${n * 0.8}em)` }],
-      { duration: 650, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)" }).finished.then(() => { delete rc.dataset.busy; rc.classList.remove("is-spin"); });
-  });
-
-  /* ---------- hero: a wall of reels, lit where the cursor is ---------- */
-  const hero = document.querySelector(".hero"), wall = hero.querySelector(".hero__wall"), wx = wall.getContext("2d");
-  const GLYPHS = ["7", "◆", "★", "$", "♣", "♥", "BAR", "7", "◆", "★"];
-  let cols = [], cw = 110, chh = 120, mx = -1, my = -1, smx = 0.7, smy = 0.35;
-  const buildWall = () => {
-    const r = hero.getBoundingClientRect(), d = DPR();
-    wall.width = r.width * d; wall.height = r.height * d;
-    cw = (r.width < 700 ? 74 : 118) * d; chh = cw * 1.08;
-    const n = Math.ceil(wall.width / cw) + 1, rows = Math.ceil(wall.height / chh) + 2;
-    cols = Array.from({ length: n }, (_, i) => ({ o: Math.random() * chh * rows, v: (14 + Math.random() * 34) * d * (i % 2 ? 1 : -1), g: Array.from({ length: rows }, () => rnd(GLYPHS)) }));
-  };
-  buildWall(); addEventListener("resize", buildWall);
-  hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; });
-  hero.addEventListener("pointerleave", () => { mx = my = -1; });
-  watch(hero);
   let boost = 0;
-  const drawWall = (dt, t) => {
-    const W = wall.width, H = wall.height, d = DPR();
-    // the light follows the cursor; with no cursor it wanders slowly
-    const tx = mx >= 0 ? mx : 0.62 + 0.22 * Math.sin(t * 0.00027), ty = my >= 0 ? my : 0.38 + 0.18 * Math.cos(t * 0.00033);
-    smx = lerp(smx, tx, 0.06); smy = lerp(smy, ty, 0.06);
-    const lx = smx * W, ly = smy * H, R = Math.max(W, H) * 0.28;
-    wx.clearRect(0, 0, W, H);
-    wx.textAlign = "center"; wx.textBaseline = "middle";
-    cols.forEach((c, i) => {
-      c.o += c.v * dt * (1 + boost * 6);
-      const rows = c.g.length, span = rows * chh, x = i * cw + cw / 2;
-      for (let k = 0; k < rows; k++) {
-        let y = ((k * chh + c.o) % span + span) % span - chh;
-        const dd = Math.hypot(x - lx, y - ly), lit = Math.exp(-(dd * dd) / (R * R));
-        const g = c.g[k], size = (g === "BAR" ? 0.26 : 0.46) * cw;
-        wx.font = `700 ${size}px "Stack Sans Headline", Sora, system-ui, sans-serif`;
-        wx.fillStyle = lit > 0.35 && (g === "7" || g === "$") ? `rgba(233, 99, 26, ${0.15 + lit * 0.75})` : `rgba(235, 235, 223, ${0.05 + lit * 0.5})`;
-        wx.fillText(g, x, y);
-      }
+  /* ---------- hero: paylines and live slot symbols (sprite sheets from the Golden Oasis set) ---------- */
+  const hero = document.querySelector(".hx");
+  watch(hero);
+  const SHEET = { // frames in each 8-column sheet of 192px cells; all play at 12fps
+    Q: [24, 24], A: [24, 24], eye: [24, 24], "coin-bag": [24, 24], scroll: [36, 36], scatter: [48, 30] };
+  const syms = [...hero.querySelectorAll(".sym2")].map((el, i) => {
+    const k = el.dataset.sym, sp = el.querySelector(".sym2__sp"), [ni, nw] = SHEET[k];
+    const s = { el, sp, k, ni, nw, state: "idle", f: Math.floor(Math.random() * ni), t0: 0, ox: 0, oy: 0, d: +el.style.getPropertyValue("--d") || 1 };
+    const use = (st) => { const n = st === "win" ? nw : ni; sp.style.backgroundImage = `url(igaming/hero/${k}-${st}.webp)`; sp.style.backgroundSize = `800% ${Math.ceil(n / 8) * 100}%`; s.rows = Math.ceil(n / 8); s.n = n; };
+    s.use = use; use("idle");
+    s.win = () => { if (s.state === "win" || reduce) return; s.state = "win"; s.f = 0; use("win"); el.classList.add("is-win"); };
+    el.addEventListener("pointerenter", s.win);
+    el.addEventListener("click", (e) => { if (!e.target.closest(".pill")) s.win(); });
+    setTimeout(() => el.classList.add("is-in"), reduce ? 0 : 500 + i * 110);
+    return s;
+  });
+  // warm the win sheets once the page has settled
+  addEventListener("load", () => setTimeout(() => syms.forEach((s) => { const im = new Image(); im.src = `igaming/hero/${s.k}-win.webp`; }), 1200));
+  // every few seconds one symbol "hits" on its payline
+  if (!reduce) setInterval(() => { if (onScreen.get(hero) && !document.hidden) { const idle = syms.filter((s) => s.state === "idle"); if (idle.length) rnd(idle).win(); } }, 3200);
+  // pointer parallax: deeper symbols move more
+  let hmx = 0, hmy = 0;
+  if (fine && !reduce) hero.addEventListener("pointermove", (e) => { const r = hero.getBoundingClientRect(); hmx = (e.clientX - r.left) / r.width - 0.5; hmy = (e.clientY - r.top) / r.height - 0.5; });
+  hero.addEventListener("pointerleave", () => { hmx = hmy = 0; });
+  let lastHF = 0;
+  const drawHero = (now) => {
+    syms.forEach((s) => {
+      s.ox = lerp(s.ox, hmx * 46 * s.d, 0.07); s.oy = lerp(s.oy, hmy * 30 * s.d, 0.07);
+      s.el.style.setProperty("--mx", s.ox.toFixed(2) + "px"); s.el.style.setProperty("--my", s.oy.toFixed(2) + "px");
+    });
+    if (now - lastHF < 1000 / 12) return; lastHF = now;
+    syms.forEach((s) => {
+      if (reduce) return;
+      s.f++;
+      if (s.f >= s.n) { if (s.state === "win") { s.state = "idle"; s.use("idle"); s.el.classList.remove("is-win"); } s.f = 0; }
+      const c = s.f % 8, r = Math.floor(s.f / 8);
+      s.sp.style.backgroundPosition = `${(c / 7) * 100}% ${s.rows > 1 ? (r / (s.rows - 1)) * 100 : 0}%`;
     });
   };
+  // title: words rise in, one after another
+  const hxt = hero.querySelector(".hx__t");
+  setTimeout(() => hero.classList.add("is-in"), reduce ? 0 : 250);
 
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
   const observe = () => document.querySelectorAll(".rv:not(.is-in), .end__t:not(.is-in), .ch:not(.is-in)").forEach((el) => io.observe(el));
   observe();
-  const say = document.querySelector(".hero__say");
-  setTimeout(() => say.classList.add("is-in"), reduce ? 0 : 1500);
-  document.querySelectorAll(".hero .rv").forEach((el, i) => setTimeout(() => el.classList.add("is-in"), reduce ? 0 : 1700 + i * 160));
 
   /* ---------- manifesto ---------- */
   const mani = document.querySelector("[data-words]");
@@ -249,15 +228,13 @@
   }
 
   /* ---------- scroll-linked: hero parallax, manifesto words, stacked chapters ---------- */
-  const heroMid = hero.querySelector(".hero__mid");
   const chs = [...document.querySelectorAll(".ch")];
   let lastY = scrollY;
   const onScroll = () => {
     const H = innerHeight, y = scrollY;
     boost = Math.min(1.5, boost + Math.abs(y - lastY) / H); lastY = y;
     const hp = clamp(y / H);
-    heroMid.style.setProperty("--hy", (-hp * H * 0.25).toFixed(1) + "px");
-    heroMid.style.setProperty("--hs", (1 - hp * 0.08).toFixed(4));
+    hero.style.setProperty("--hp", hp.toFixed(4));
     const r = mani.getBoundingClientRect();
     const p = reduce ? 1 : clamp((H * 0.85 - r.top) / (r.height + H * 0.35));
     const n = Math.round(p * words.length);
@@ -326,7 +303,7 @@
     if (lenis) lenis.raf(now);
     boost = lerp(boost, 0, 0.06);
     if (!document.hidden) {
-      if (!reduce && onScreen.get(hero)) drawWall(dt, now);
+      if (onScreen.get(hero)) drawHero(now);
       if (!reduce && onScreen.get(casino)) drawLobby(dt);
       if (!reduce && onScreen.get(orig)) drawCrash(now);
     }
@@ -339,6 +316,6 @@
     }
     requestAnimationFrame(frame);
   };
-  if (reduce) { drawWall(0, 0); xb.textContent = "2.48"; }
+  if (reduce) { xb.textContent = "2.48"; }
   requestAnimationFrame(frame);
 })();

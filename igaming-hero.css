@@ -1,0 +1,69 @@
+/* ===== hero (Figma 2035:93): five paylines, live slot symbols with labels, title + card ===== */
+.hx { --u: min(100vw / 1920, 100svh / 1080); --X: calc(100vw / 1920); position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; isolation: isolate; background: #000; color: #fff; font-family: "Stack Sans Headline", var(--font-sora); }
+.hx__stage { position: absolute; left: 0; right: 0; top: calc(178 * var(--u)); height: calc(400 * var(--u)); transform: translate3d(0, calc(var(--hp, 0) * -14vh), 0); }
+.hx__lines { position: absolute; inset: 0 var(--gut); }
+.hx__lines i { position: absolute; left: 0; right: 0; height: var(--w); top: calc(var(--k) * 25% - var(--w) / 2); background: var(--orange-500); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.4s cubic-bezier(0.7, 0, 0.2, 1), box-shadow 0.4s ease, filter 0.4s ease; transition-delay: calc(var(--k) * 90ms); }
+.hx__lines i:nth-child(1) { --k: 0; --w: 1px; } .hx__lines i:nth-child(2) { --k: 1; --w: 2px; } .hx__lines i:nth-child(3) { --k: 2; --w: 3px; } .hx__lines i:nth-child(4) { --k: 3; --w: 4px; } .hx__lines i:nth-child(5) { --k: 4; --w: 5px; }
+.hx.is-in .hx__lines i { transform: scaleX(1); }
+.hx__syms { position: absolute; left: 0; top: calc(-178 * var(--u)); width: 100%; height: calc(1080 * var(--u)); pointer-events: none; }
+/* x scales with the width so the symbols spread across the lines; y and size follow the fitted canvas unit */
+.sym2 { position: absolute; left: calc(var(--x) / 1920 * 100%); top: calc(var(--y) * var(--u)); width: calc(var(--s) * var(--u)); aspect-ratio: 1; pointer-events: auto; cursor: pointer;
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); }
+.sym2__sp { position: absolute; inset: -9%; background: no-repeat 0 0; opacity: 0; transform: scale(0.4) rotate(-12deg); transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); animation: bob 5s ease-in-out infinite; animation-delay: calc(var(--d) * -2.3s); }
+.sym2.is-in .sym2__sp { opacity: 1; transform: none; }
+.sym2:hover .sym2__sp, .sym2.is-win .sym2__sp { filter: drop-shadow(0 0 24px rgba(233, 99, 26, 0.55)); }
+@keyframes bob { 50% { translate: 0 calc(-8 * var(--u)); } }
+.pill { position: absolute; left: calc(var(--dx) * var(--u)); top: calc(var(--dy) * var(--u)); z-index: 2; padding: 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.5); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  color: #fff; text-decoration: none; white-space: nowrap; font: 600 14px/20px "Stack Sans Headline", var(--font-sora); letter-spacing: -0.02em; opacity: 0; transform: translateY(8px); transition: opacity 0.5s ease 0.35s, transform 0.6s var(--ease-out) 0.35s, background 0.3s ease, color 0.3s ease; }
+.sym2.is-in .pill { opacity: 1; transform: none; }
+.pill:hover, .sym2.is-win .pill { background: var(--orange-500); color: #fff; }
+
+.hx__foot { position: absolute; left: var(--gut); right: var(--gut); bottom: calc(50 * var(--u)); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.hx__copy { display: grid; justify-items: start; }
+.hx__t { margin: 0; font: 600 clamp(44px, calc(96 * var(--u)), 120px)/1.05 "Stack Sans Headline", var(--font-sora); letter-spacing: -0.02em; white-space: nowrap; }
+.hx__w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hx__t .hx__w { opacity: 0; transform: translateY(70%) rotate(4deg); transform-origin: 0 100%; transition: opacity 0.6s ease, transform 1s cubic-bezier(0.2, 0.75, 0.1, 1); }
+.hx.is-in .hx__t .hx__w { opacity: 1; transform: none; }
+.hx.is-in .hx__w:nth-child(1) { transition-delay: 0.55s; } .hx.is-in .hx__w:nth-child(2) { transition-delay: 0.63s; } .hx.is-in .hx__w:nth-child(3) { transition-delay: 0.71s; } .hx.is-in .hx__w:nth-child(4) { transition-delay: 0.79s; }
+.hx__p { margin: calc(24 * var(--u)) 0 0; max-width: 750px; width: calc(750 * var(--u)); min-width: min(100%, 320px); font: 400 clamp(17px, calc(32 * var(--u)), 36px)/1.25 "Stack Sans Headline", var(--font-sora); letter-spacing: -0.02em; color: #fff; }
+.hx__more { margin-top: calc(48 * var(--u)); display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.hx__arrow { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: rgba(235, 235, 223, 0.12); transition: background 0.3s ease, transform 0.4s var(--ease-out); }
+.hx__arrow svg { width: 20px; height: 20px; animation: nudge 2.2s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
+.hx__more:hover .hx__arrow { background: var(--orange-500); transform: scale(1.06); }
+.hx__mt { display: grid; gap: 4px; }
+.hx__mt b { font: 600 14px/1.05 "Stack Sans Headline", var(--font-sora); letter-spacing: -0.02em; }
+.hx__mt small { font: 400 12px/1.05 "Stack Sans Headline", var(--font-sora); letter-spacing: -0.02em; color: rgba(235, 235, 223, 0.7); }
+.hx__p, .hx__more, .hx__card { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 1.1s var(--ease-out); }
+.hx.is-in .hx__p { opacity: 1; transform: none; transition-delay: 0.95s; }
+.hx.is-in .hx__more { opacity: 1; transform: none; transition-delay: 1.1s; }
+.hx.is-in .hx__card { opacity: 1; transform: none; transition-delay: 1.2s; }
+.hx__card { flex: none; width: calc(327 * var(--u)); min-width: 180px; aspect-ratio: 1; border-radius: calc(32 * var(--u)); overflow: hidden; display: block; }
+.hx__card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
+.hx__card:hover img { transform: scale(1.06); }
+
+@media (max-width: 900px) {
+  /* phones/tablets: a taller payline band on top, copy below */
+  .hx { --u: calc(100vw / 1000); --gut: 20px; }
+  .hx__stage { top: calc(96px + env(safe-area-inset-top, 0px)); height: min(46svh, 120vw); }
+  .hx__syms { top: 0; height: 100%; }
+  .sym2 { left: var(--px); top: var(--py); width: var(--ps); translate: 0 -50%; }
+  .sym2[data-sym="Q"] { --px: 4%; --py: 14%; --ps: 86px; }
+  .sym2[data-sym="A"] { --px: 76%; --py: 6%; --ps: 66px; }
+  .sym2[data-sym="coin-bag"] { --px: 30%; --py: 44%; --ps: 88px; }
+  .sym2[data-sym="scroll"] { --px: 70%; --py: 44%; --ps: 84px; }
+  .sym2[data-sym="eye"] { --px: 8%; --py: 82%; --ps: 66px; }
+  .sym2[data-sym="scatter"] { --px: 58%; --py: 84%; --ps: 96px; }
+  .pill { padding: 7px 10px; font-size: 11px; line-height: 14px; left: 88%; top: 12%; }
+  .sym2[data-sym="A"] .pill, .sym2[data-sym="scroll"] .pill { left: auto; right: 86%; }
+  .sym2[data-sym="coin-bag"] .pill { top: 72%; left: 70%; }
+  .sym2[data-sym="eye"] .pill { top: 60%; left: 96%; }
+  .hx__foot { flex-direction: column; align-items: stretch; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  .hx__t { font-size: clamp(40px, 11.4vw, 72px); white-space: normal; }
+  .hx__p { width: auto; font-size: 17px; margin-top: 14px; }
+  .hx__more { margin-top: 22px; }
+  .hx__card { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx__lines i, .sym2__sp, .pill, .hx__t .hx__w, .hx__p, .hx__more, .hx__card { transition: none; transform: none; opacity: 1; animation: none; }
+}
