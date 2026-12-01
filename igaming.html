@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>html.pt-in body::before{content:"";position:fixed;inset:0;z-index:999;background:#1c1c19}</style><script>try{if(sessionStorage.getItem("pt"))document.documentElement.classList.add("pt-in")}catch(e){}</script>
 <link rel="stylesheet" href="base.css">
-<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="igaming.css">
+<link rel="stylesheet" href="igaming-hero.css">
 </head>
 <body>
 <a class="logo" href="index.html">ergemla.design ©</a>
@@ -18,7 +19,7 @@
 <div class="menu" id="menu" aria-label="Menu">
   <div class="menu__meta"><span>Index</span><span class="menu__clock" aria-label="Local time in Tbilisi">Tbilisi <b>--:--</b> GMT+4</span></div>
   <nav class="menu__links" aria-label="Mobile">
-    <a class="mrow" href="index.html#about" style="--i:0"><span class="mrow__n">01</span><span class="mrow__w"><span>About</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
+    <a class="mrow" href="index.html#about" style="--i:0"><span class="mrow__n">01</span><span class="mrow__w"><span>About</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.690l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
     <a class="mrow" href="index.html#works" style="--i:1"><span class="mrow__n">02</span><span class="mrow__w"><span>Works</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
     <a class="mrow" href="igaming.html" aria-current="page" style="--i:2"><span class="mrow__n">03</span><span class="mrow__w"><span>iGaming</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
     <a class="mrow" href="index.html#contact" style="--i:3"><span class="mrow__n">04</span><span class="mrow__w"><span>Contact</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
@@ -35,26 +36,26 @@
 
 <main id="top">
 
-<!-- ===== 0 · Hero: a wall of reels behind the title ===== -->
-<section class="hero" aria-labelledby="h1">
-  <canvas class="hero__wall" aria-hidden="true"></canvas>
-  <div class="hero__top rv">
-    <span>(03) iGaming</span>
-    <span>Casino · Originals · Slots</span>
-  </div>
-  <div class="hero__mid">
-    <h1 id="h1" class="reel" aria-label="iGaming"><span class="reel__w" data-word="IGAMING"></span></h1>
-  </div>
-  <div class="hero__row">
-    <p class="hero__say">
-      <span class="ln"><span>Lobbies you can find your way around.</span></span>
-      <span class="ln"><span>Games with real tension.</span></span>
-      <span class="ln"><span>Slots that know how to celebrate.</span></span>
-    </p>
-    <div class="hero__note rv">
-      <p>Product design for casino platforms, original games and slots — from the first screen a player opens to the last frame of a big win.</p>
-      <a href="#floor" data-cursor="Go">Step onto the floor <i aria-hidden="true">↓</i></a>
+<!-- ===== 0 · Hero (Figma 2035:93): paylines, live symbols, title ===== -->
+<section class="hx" aria-labelledby="h1">
+  <div class="hx__stage">
+    <div class="hx__lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hx__syms">
+      <div class="sym2" data-sym="Q" style="--x:150;--y:190;--s:176;--d:0.9"><i class="sym2__sp" aria-hidden="true"></i><a class="pill" href="#casino" style="--dx:109;--dy:14">Casino Platforms</a></div>
+      <div class="sym2" data-sym="eye" style="--x:421;--y:520;--s:116;--d:0.5"><i class="sym2__sp" aria-hidden="true"></i><a class="pill" href="#projects" style="--dx:74;--dy:-15">Brand Identity</a></div>
+      <div class="sym2" data-sym="coin-bag" style="--x:631;--y:290;--s:176;--d:1.1"><i class="sym2__sp" aria-hidden="true"></i><a class="pill" href="#slots" style="--dx:126;--dy:111">Slot Games</a></div>
+      <div class="sym2" data-sym="scroll" style="--x:1112;--y:290;--s:176;--d:0.7"><i class="sym2__sp" aria-hidden="true"></i><a class="pill" href="#projects" style="--dx:120;--dy:16">Casino Promotions</a></div>
+      <div class="sym2" data-sym="A" style="--x:1383;--y:120;--s:116;--d:0.45"><i class="sym2__sp" aria-hidden="true"></i><a class="pill" href="#originals" style="--dx:87;--dy:84">Original Games</a></div>
+      <div class="sym2" data-sym="scatter" style="--x:1593;--y:390;--s:176;--d:1.25"><i class="sym2__sp" aria-hidden="true"></i></div>
     </div>
+  </div>
+  <div class="hx__foot">
+    <div class="hx__copy">
+      <h1 id="h1" class="hx__t"><span class="hx__w">Designed</span> <span class="hx__w">for</span> <span class="hx__w">the</span> <span class="hx__w">Players</span></h1>
+      <p class="hx__p">Product design for casino platforms, original games and slots — from the first screen a player opens to the last frame of a big win.</p>
+      <a class="hx__more" href="#floor" data-cursor="Go"><span class="hx__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 3a.75.75 0 0 1 .75.75v10.638l3.96-4.158a.75.75 0 1 1 1.08 1.04l-5.25 5.5a.75.75 0 0 1-1.08 0l-5.25-5.5a.75.75 0 1 1 1.08-1.04l3.96 4.158V3.75A.75.75 0 0 1 10 3Z" clip-rule="evenodd"/></svg></span><span class="hx__mt"><b>Explore More</b><small>Scroll Down</small></span></a>
+    </div>
+    <a class="hx__card" href="#casino" data-cursor="View" aria-label="Live roulette, a casino platform project"><img src="igaming/hero/roulette.webp" alt="Live roulette table interface on a desktop screen" width="654" height="654"></a>
   </div>
 </section>
 
@@ -68,7 +69,7 @@
 <section class="floor" id="floor" aria-label="What I design">
 
   <!-- Casino: an endless, tilted lobby -->
-  <article class="ch ch--casino">
+  <article class="ch ch--casino" id="casino">
     <div class="ch__stage">
       <div class="wall" aria-hidden="true"><div class="wall__in"></div></div>
     </div>
@@ -85,7 +86,7 @@
   </article>
 
   <!-- Originals: the crash chart takes the whole screen -->
-  <article class="ch ch--orig">
+  <article class="ch ch--orig" id="originals">
     <div class="ch__stage">
       <canvas class="crash__c" aria-hidden="true"></canvas>
       <div class="crash__x" aria-hidden="true"><b>1.00</b><span>×</span></div>
@@ -104,7 +105,7 @@
   </article>
 
   <!-- Slots: giant reels, click anywhere to spin -->
-  <article class="ch ch--slots" data-cursor="Spin">
+  <article class="ch ch--slots" id="slots" data-cursor="Spin">
     <div class="ch__stage">
       <div class="slot" aria-hidden="true">
         <div class="slot__reels"><div class="reelc"><div class="strip"></div></div><div class="reelc"><div class="strip"></div></div><div class="reelc"><div class="strip"></div></div></div>
