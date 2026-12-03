@@ -9,7 +9,7 @@ SRC="${ASSET_ORIGIN:-https://ergemla-design.vercel.app}"
 rm -rf public && mkdir -p public
 # 1) committed site files
 find . -type f -not -path './.git/*' -not -path './public/*' -not -path './scripts/*' -not -path './patches/*' -not -path './node_modules/*' \
-  | sed 's|^\./||' | grep -vE '^(files\.txt|vercel\.json|\.gitignore|README\.md|\.vercel/.*)$' \
+  | sed 's|^\./||' | grep -vE '^(files\.txt|remote\.txt|vercel\.json|\.gitignore|README\.md|\.vercel/.*)$' \
   | while read -r f; do mkdir -p "public/$(dirname "$f")"; cp "$f" "public/$f"; done || true
 # 2) everything else from the live site
 fetch() {
@@ -19,6 +19,13 @@ fetch() {
 }
 export -f fetch; export SRC
 grep -v '^\s*$' files.txt | xargs -P 16 -I{} bash -c 'fetch "$@"' _ {}
+# 2b) images still hosted on the Framer site (remote.txt: "local/path url" per line)
+if [ -f remote.txt ]; then
+  while read -r f u; do
+    [ -z "${f:-}" ] && continue; [ -s "public/$f" ] && continue
+    mkdir -p "public/$(dirname "$f")"; curl -fsSL --retry 3 --retry-delay 2 -o "public/$f" "$u"
+  done < remote.txt
+fi
 # 3) Dribbble shots listed in shots.json
 grep -o '"f": *"[^"]*"' public/shots.json | sed 's/.*"\([^"]*\)"$/\1/' | xargs -P 16 -I{} bash -c 'fetch "$@"' _ {}
 # 4) small idempotent fixes on top (scripts/patches.sh)
