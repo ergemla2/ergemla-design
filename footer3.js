@@ -7,7 +7,7 @@
   tick(); setInterval(tick, 15000);
   const wm = ft.querySelector(".ft__wm"), ls = [...wm.children];
   ls.forEach((l, k) => l.style.setProperty("--k", k % 3));
-  const fit = () => { wm.style.fontSize = "100px"; const nat = ls.reduce((w, s) => w + s.getBoundingClientRect().width, 0); wm.style.fontSize = `${Math.floor((wm.clientWidth / nat) * 100 * 0.985)}px`; };
+  const fit = () => { wm.style.fontSize = "10px"; wm.style.fontSize = "100px"; const nat = ls.reduce((w, s) => w + s.getBoundingClientRect().width, 0); wm.style.fontSize = `${Math.floor((wm.clientWidth / nat) * 100 * 0.985)}px`; };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(fit, 50)); addEventListener("resize", fit);
   // the page scripts also fit ".wordmark"; run ours after theirs so the new font size wins
   addEventListener("load", () => setTimeout(fit, 120));

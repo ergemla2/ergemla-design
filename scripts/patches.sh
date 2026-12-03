@@ -40,6 +40,15 @@ grep -q 'href="about.html" data-sec="about"' index.html
 # 2026-12-03 · footer v3 on every page (markup swap + footer3.css/js links)
 (cd .. && node patches/footer3-swap.js)
 
+# 2026-12-03 · real social links in the menus and any leftover placeholders
+for h in *.html; do
+  sed -i -E \
+    -e 's#<a href="[^"]*">Behance</a>#<a href="https://www.behance.net/ergemla" target="_blank" rel="noopener">Behance</a>#g' \
+    -e 's#<a href="[^"]*">Dribbble</a>#<a href="https://dribbble.com/ergemla" target="_blank" rel="noopener">Dribbble</a>#g' \
+    -e 's#<a href="[^"]*">LinkedIn</a>#<a href="https://www.linkedin.com/in/ergemla/" target="_blank" rel="noopener">LinkedIn</a>#g' \
+    -e 's#<a href="[^"]*">Instagram</a>#<a href="https://www.instagram.com/ergemla/" target="_blank" rel="noopener">Instagram</a>#g' "$h"
+done
+
 # Cache-busting: every build stamps local css/js links with a fresh version,
 # so phones never keep an old stylesheet or script after a deploy.
 V="${VERCEL_GIT_COMMIT_SHA:-$(date +%s)}"; V="${V:0:8}"
