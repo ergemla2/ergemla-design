@@ -30,6 +30,7 @@ html, body { background: #1c1c19; }
 .wp__frame img { position: absolute; inset: -2% -8%; width: 116%; height: 104%; max-width: none; object-fit: cover; object-position: 50% 30%;
   transform: translate3d(var(--ix, 0%), 0, 0) scale(1.02); transition: scale 0.9s var(--ease-out); }
 .wp__link:hover .wp__frame img { scale: 1.04; }
+.wp__frame--top img { object-position: 50% 0; }
 .wp__phone { position: absolute; left: -3%; bottom: -8%; width: clamp(110px, 10vw, 190px); aspect-ratio: 9 / 19.5; overflow: hidden; border-radius: clamp(14px, 1.4vw, 26px);
   background: #000; box-shadow: 0 0 0 5px #0d0d0c, 0 30px 60px -20px rgba(0, 0, 0, 0.6); transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--pr, 0deg)); }
 .wp__phone img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
