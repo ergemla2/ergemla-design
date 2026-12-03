@@ -22,6 +22,8 @@ grep -v '^\s*$' files.txt | xargs -P 16 -I{} bash -c 'fetch "$@"' _ {}
 # 2a) binary assets kept in the repo as base64 text (b64/<path>.b64 -> public/<path>)
 if [ -d b64 ]; then
   find b64 -type f -name '*.b64' | while read -r f; do o="public/${f#b64/}"; o="${o%.b64}"; mkdir -p "$(dirname "$o")"; base64 -d "$f" > "$o"; done
+  # bigger files are split into parts (<file>.b64.p0, .p1, ...): joined in order, then decoded
+  find b64 -type f -name '*.b64.p[0-9]*' | sed 's/\.p[0-9]*$//' | sort -u | while read -r f; do o="public/${f#b64/}"; o="${o%.b64}"; mkdir -p "$(dirname "$o")"; cat $(ls "$f".p* | sort -V) | base64 -d > "$o"; done
 fi
 # 2b) images still hosted on the Framer site (remote.txt: "local/path url" per line)
 if [ -f remote.txt ]; then

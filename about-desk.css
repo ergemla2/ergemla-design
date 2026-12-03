@@ -4,7 +4,7 @@
 .dk__frame { position: absolute; inset: 0; overflow: hidden; background: #22302e;
   clip-path: inset(calc((1 - var(--o, 0)) * 9vh) calc((1 - var(--o, 0)) * 9vw) round calc((1 - var(--o, 0)) * 28px)); }
 .dk__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 30%;
-  transform: scale(calc(1.2 - var(--o, 0) * 0.14 - var(--p, 0) * 0.06)); transform-origin: 46% 32%; }
+  transform: scale(calc(1.08 - var(--o, 0) * 0.06 - var(--p, 0) * 0.02)); transform-origin: 46% 32%; }
 .dk__shade { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(180deg, rgba(10, 18, 18, 0.55) 0%, rgba(10, 18, 18, 0) 34%), linear-gradient(0deg, rgba(10, 18, 18, 0.45) 0%, rgba(10, 18, 18, 0) 30%); }
 
