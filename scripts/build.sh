@@ -32,6 +32,18 @@ if [ -f remote.txt ]; then
     mkdir -p "public/$(dirname "$f")"; curl -fsSL --retry 3 --retry-delay 2 -o "public/$f" "$u"
   done < remote.txt
 fi
+# 2c) Figma exports arrive as PNG: turn them into WebP (max 2400px wide) with sharp
+if ls public/rollpop/*.png >/dev/null 2>&1; then
+  (mkdir -p /tmp/sharp && cd /tmp/sharp && npm init -y >/dev/null 2>&1 && npm install sharp@0.33.5 --no-audit --no-fund --silent >/dev/null)
+  NODE_PATH=/tmp/sharp/node_modules node -e '
+    const sharp = require("sharp"), fs = require("fs"), path = require("path");
+    const dir = "public/rollpop";
+    (async () => { for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".png"))) {
+      const src = path.join(dir, f), out = src.replace(/\.png$/, ".webp");
+      await sharp(src).resize({ width: 2400, withoutEnlargement: true }).webp({ quality: 82, effort: 5 }).toFile(out);
+      fs.unlinkSync(src); console.log("webp", out);
+    } })().catch((e) => { console.error(e); process.exit(1); });'
+fi
 # 3) Dribbble shots listed in shots.json
 grep -o '"f": *"[^"]*"' public/shots.json | sed 's/.*"\([^"]*\)"$/\1/' | xargs -P 16 -I{} bash -c 'fetch "$@"' _ {}
 # 4) small idempotent fixes on top (scripts/patches.sh)
