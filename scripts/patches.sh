@@ -58,6 +58,13 @@ grep -q 'loader-logo-fix' loader2.css || cat >> loader2.css <<'CSS'
 html.is-loading .logo, html.is-loading .burger { visibility: hidden !important; }
 CSS
 
+# 2026-12-03 · Works gets its own page (works.html): menus, side nav and footer link to it
+for h in *.html; do
+  sed -i -e 's#href="index.html\#works"#href="works.html"#g' -e 's#class="mrow" href="\#works"#class="mrow" href="works.html"#g' "$h"
+done
+sed -i 's#<a href="\#works" data-sec="works">#<a href="works.html" data-sec="works" data-pt="Works">#' index.html
+grep -q 'href="works.html" data-sec="works"' index.html
+
 # Cache-busting: every build stamps local css/js links with a fresh version,
 # so phones never keep an old stylesheet or script after a deploy.
 V="${VERCEL_GIT_COMMIT_SHA:-$(date +%s)}"; V="${V:0:8}"
