@@ -22,6 +22,8 @@
   setInterval(onScroll, 200); // smooth-scroll libraries do not always fire native scroll
   const glow = ft.querySelector(".ft__glow");
   if (!reduce && matchMedia("(pointer: fine)").matches) ft.addEventListener("pointermove", (e) => { glow.style.setProperty("--gx", `${((e.clientX / innerWidth - 0.5) * 60).toFixed(1)}px`); });
+  // back to top works on every page, with or without an #top anchor
+  ft.querySelector(".ft__top-link")?.addEventListener("click", (e) => { if (e.defaultPrevented) return; e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
   // copy the address (works on every page, whatever the page script does)
   ft.querySelectorAll(".ft__copy").forEach((b) => b.addEventListener("click", () => {
     const lab = b.querySelector("span");

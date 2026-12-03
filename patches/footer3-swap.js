@@ -7,9 +7,16 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".html"))) {
   const p = path.join(dir, f); let s = fs.readFileSync(p, "utf8");
   if (s.includes('class="contact ft"')) continue;
   const a = s.search(/[ \t]*<section class="contact"[^>]*id="contact"/);
-  if (a < 0) continue;
-  const b = s.indexOf("</section>", a) + "</section>".length;
-  s = s.slice(0, a) + markup + s.slice(b);
+  if (a >= 0) {
+    // pages with the old dark footer: swap it
+    const b = s.indexOf("</section>", a) + "</section>".length;
+    s = s.slice(0, a) + markup + s.slice(b);
+  } else {
+    // case studies: the footer goes just before "Next project", which carries on to the next case
+    const c = s.search(/[ \t]*<section class="c-next"/);
+    if (c < 0) continue;
+    s = s.slice(0, c) + markup + "\n" + s.slice(c);
+  }
   s = s.replace("</head>", '<link rel="stylesheet" href="footer3.css">\n</head>');
   s = s.replace("</body>", '<script src="footer3.js"></script>\n</body>');
   fs.writeFileSync(p, s); n++;
