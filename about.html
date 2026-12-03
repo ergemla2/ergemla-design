@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;600;700&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="igaming.css">
 <link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="about-desk.css">
 </head>
 <body class="about-page">
 <a class="logo" href="index.html">ergemla.design ©</a>
@@ -51,8 +52,7 @@
 <section class="bio" id="bio" data-tone="light" aria-label="About Nicholas">
   <div class="bio__ph" aria-hidden="true">
     <div class="bio__frame">
-      <img src="about/crowd.webp" alt="">
-      <img class="bio__lit" src="about/face.webp" alt="">
+      <img src="about/portrait.avif" alt="" width="840" height="1120">
     </div>
   </div>
   <div class="bio__txt">
@@ -94,6 +94,34 @@
     <li class="cv__row" data-f="2015" data-t="2017"><span class="cv__y">2015 — 2017</span><h3 class="cv__c">Leavingstone</h3><span class="cv__r">Lead UI/UX Designer</span><p class="cv__d">50+ projects for Georgia’s biggest brands, most of them around TBC Bank and its partners. Where it all started.</p></li>
   </ol>
   </section>
+
+<!-- ===== 2a · At the desk: the photo opens up, the day's work floats over it in glass ===== -->
+<section class="dk" id="desk" data-tone="dark" aria-labelledby="dkT">
+  <div class="dk__pin">
+    <div class="dk__frame">
+      <img class="dk__img" src="about/desk.avif" alt="Nicholas at his desk in the office, one hand on the mouse, laptop open" width="1440" height="810" loading="lazy" decoding="async">
+      <div class="dk__shade"></div>
+    </div>
+    <header class="dk__head">
+      <span class="dk__k">Tuesday · <span class="dk__clock">09:40</span></span>
+      <h2 id="dkT" class="dk__t">An ordinary Tuesday.</h2>
+      <p class="dk__s">Tokens, motion passes, a crit at half two. The unglamorous part is most of the job, and honestly the part I like best.</p>
+    </header>
+    <div class="dk__ui" aria-hidden="true">
+      <div class="dk__at dk__at--focus" data-at="0.14"><div class="g g--focus"><span class="g__ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></span><span><span class="g__b">Focus</span> <span class="g__m">until 13:00</span></span></div></div>
+      <div class="dk__at dk__at--list" data-at="0.22"><div class="g g--list"><header><b>Today</b><span class="g__m g__count">0 of 4</span></header><ul>
+        <li><i></i><span>Audit tokens · 248 variables</span></li>
+        <li><i></i><span>Bonus round: motion pass</span></li>
+        <li><i></i><span>Checkout review with product</span></li>
+        <li><i></i><span>Ship v2.3 to staging</span></li>
+      </ul></div></div>
+      <div class="dk__at dk__at--note" data-at="0.34"><div class="g g--note"><div class="g__row"><span class="g__ic">LK</span><span><span class="g__b">Lena</span> commented on <span class="g__b">Lobby / Mobile</span><br><span class="g__m">2 min ago</span></span></div><p>“Can the jackpot ticker breathe a little more?”</p></div></div>
+      <div class="dk__at dk__at--prompt" data-at="0.42"><div class="g g--prompt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="g__type" data-text="Make the deposit flow feel instant"></span><span class="g__send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div></div>
+      <div class="dk__at dk__at--stat" data-at="0.52"><div class="g g--stat"><span class="g__m">Components shipped this sprint</span><strong class="g__n" data-to="36">0</strong><div class="g__chips"><span class="g__chip">+12 new</span><span class="g__chip g__chip--o">4 retired</span></div></div></div>
+      <div class="dk__at dk__at--event" data-at="0.62"><div class="g g--event"><span class="g__bar"></span><span><span class="g__m">14:30 · in 20 min</span><b>Design crit</b><span class="g__m">Casino lobby, round three</span></span></div></div>
+    </div>
+  </div>
+</section>
 
 <!-- ===== 2b · Statement: grey type, inked in line by line as you scroll ===== -->
 <section class="st" data-tone="light" aria-label="Complicated in. Obvious out.">
@@ -147,37 +175,14 @@
   <ul class="cl__grid"><li><img src="about/logos/l01.png" alt="OpenAI" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l02.png" alt="Uber" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l03.png" alt="Directus" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l04.png" alt="Rivian" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l05.png" alt="The O2 Arena" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l06.png" alt="PTO Genius" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l07.png" alt="Client" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l08.png" alt="extra.ge" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l09.png" alt="Chainlink" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l10.png" alt="Geex Arts" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l11.png" alt="Client" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l12.png" alt="Platform" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l13.png" alt="Porsche" width="217" height="80" loading="lazy"></li><li><img src="about/logos/l14.png" alt="Tegeta Motors" width="217" height="80" loading="lazy"></li></ul>
 </section>
 
-<!-- ===== 4 · Footer (same as home) ===== -->
-  <section class="contact" id="contact" aria-label="Contact">
-    <div class="contact__inner">
-      <div class="contact__row">
-        <h2 class="contact__title">HAVE A PROJECT IN MIND? LET’S <em>TALK.</em></h2>
-        <a class="orb" href="mailto:nicholasui.design@gmail.com" data-cursor="Hello" aria-label="Email me">
-          <svg class="orb__ring" viewBox="0 0 200 200" aria-hidden="true">
-            <defs><path id="orbPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
-            <text><textPath href="#orbPath">SAY HELLO ✺ SAY HELLO ✺ SAY HELLO ✺ </textPath></text>
-          </svg>
-          <span class="orb__arrow" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span>
-        </a>
-      </div>
-      <div class="contact__mail">
-        <span class="contact__addr">nicholasui.design@gmail.com</span>
-        <button class="copy" type="button" data-copy="nicholasui.design@gmail.com"><span>Copy</span></button>
-      </div>
-      <div class="contact__grid">
-        <div><span class="contact__k">Status</span><span class="contact__v"><i class="live"></i>Open for new projects</span></div>
-        <div><span class="contact__k">Focus</span><span class="contact__v">Product &amp; UI/UX design, design systems</span></div>
-        <div><span class="contact__k">Elsewhere</span><span class="contact__v contact__links"><a class="soc" href="#contact"><span class="soc__t" data-roll>Behance</span><span class="soc__a" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a><a class="soc" href="#contact"><span class="soc__t" data-roll>Dribbble</span><span class="soc__a" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a><a class="soc" href="#contact"><span class="soc__t" data-roll>LinkedIn</span><span class="soc__a" aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a></span></div>
-      </div>
-    </div>
-    <div class="contact__legal"><span>© 2026 Nicholas · ergemla.design</span><span>Designed &amp; built with care</span></div>
-    <div class="wordmark" aria-hidden="true"><span>e</span><span>r</span><span>g</span><span>e</span><span>m</span><span>l</span><span>a</span></div>
-  </section>
+<!-- ===== Footer: swapped for footer v3 at build (patches/footer3-swap.js) ===== -->
+<section class="contact" id="contact" aria-label="Contact"></section>
 
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="about.js"></script>
+<script src="about-desk.js"></script>
 <script src="pt.js"></script>
 </body>
 </html>
