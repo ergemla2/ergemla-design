@@ -29,6 +29,14 @@ done
 sed -i 's#href="igaming.html" style="--i:2"#href="igaming.html" aria-current="page" style="--i:2"#' igaming.html
 grep -q 'href="igaming.html"' index.html
 
+# 2026-12-03 · About gets its own page; home awards label reads "Awards"
+for h in *.html; do sed -i 's#href="index.html\#about"#href="about.html"#g' "$h"; done
+sed -i -e 's#<a href="\#about" data-sec="about">#<a href="about.html" data-sec="about">#' \
+  -e 's#class="mrow" href="\#about"#class="mrow" href="about.html"#' \
+  -e 's#class="link-btn about__btn" href="\#works"#class="link-btn about__btn" href="about.html"#' \
+  -e 's#<span>Recognition</span><span>(03)</span>#<span>Awards</span><span>(03)</span>#' index.html
+grep -q 'href="about.html" data-sec="about"' index.html
+
 # Cache-busting: every build stamps local css/js links with a fresh version,
 # so phones never keep an old stylesheet or script after a deploy.
 V="${VERCEL_GIT_COMMIT_SHA:-$(date +%s)}"; V="${V:0:8}"
