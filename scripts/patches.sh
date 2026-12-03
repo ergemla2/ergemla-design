@@ -49,6 +49,15 @@ for h in *.html; do
     -e 's#<a href="[^"]*">Instagram</a>#<a href="https://www.instagram.com/ergemla/" target="_blank" rel="noopener">Instagram</a>#g' "$h"
 done
 
+# 2026-12-03 · hero text no longer waits on every web font (footer fonts load late); the logo waits for the loader to clear
+sed -i 's#const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();#const fontsReady = Promise.race([document.fonts \&\& document.fonts.ready ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 700))]);#' reveal.js
+grep -q 'setTimeout(r, 700)' reveal.js
+sed -i 's#data-reveal-delay="0.55"#data-reveal-delay="0.2"#g' index.html
+grep -q 'loader-logo-fix' loader2.css || cat >> loader2.css <<'CSS'
+/* loader-logo-fix: the site logo waits until the loader has cleared, so it never sits on the loader's own label */
+html.is-loading .logo, html.is-loading .burger { visibility: hidden !important; }
+CSS
+
 # Cache-busting: every build stamps local css/js links with a fresh version,
 # so phones never keep an old stylesheet or script after a deploy.
 V="${VERCEL_GIT_COMMIT_SHA:-$(date +%s)}"; V="${V:0:8}"
