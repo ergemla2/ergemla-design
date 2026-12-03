@@ -36,13 +36,16 @@
     num.textContent = INDEX[k] ? `(${INDEX[k]})` : "( — )";
     return [...lab.children];
   };
+  // the label comes from where the link goes, not from the link's own words ("Read more" still says "About")
+  const PAGES = { "": "Home", index: "Home", about: "About", igaming: "iGaming", playground: "iGaming" };
   const name = (link, url) => {
     if (link?.dataset.pt) return link.dataset.pt;
+    const p = url.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "");
+    if (p === "" || p === "index") { const h = url.hash.slice(1).toLowerCase(); if (h === "works") return "Works"; if (h === "contact") return "Contact"; if (h === "about") return "About"; return "Home"; }
+    if (PAGES[p]) return PAGES[p];
     const t = (link?.querySelector(".mrow__w, span")?.textContent || link?.textContent || "").replace(/[↗↑]/g, "").trim();
-    if (t && t.length <= 14 && !/©|@/.test(t)) return t;
-    if (/about/i.test(url.pathname)) return "About";
-    if (/igaming/i.test(url.pathname)) return "iGaming";
-    return url.hash ? url.hash.slice(1) : "Home";
+    if (t && t.length <= 14 && !/©|@|read more|view|explore|next/i.test(t)) return t;
+    return p.split("/").pop().replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   };
 
   // arriving through a transition: start covered, lift the name, then the sheets, while the page rises in
