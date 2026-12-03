@@ -8,7 +8,7 @@ set -euo pipefail
 SRC="${ASSET_ORIGIN:-https://ergemla-design.vercel.app}"
 rm -rf public && mkdir -p public
 # 1) committed site files
-find . -type f -not -path './.git/*' -not -path './public/*' -not -path './scripts/*' -not -path './patches/*' -not -path './node_modules/*' \
+find . -type f -not -path './.git/*' -not -path './public/*' -not -path './scripts/*' -not -path './patches/*' -not -path './b64/*' -not -path './node_modules/*' \
   | sed 's|^\./||' | grep -vE '^(files\.txt|remote\.txt|vercel\.json|\.gitignore|README\.md|\.vercel/.*)$' \
   | while read -r f; do mkdir -p "public/$(dirname "$f")"; cp "$f" "public/$f"; done || true
 # 2) everything else from the live site
@@ -19,6 +19,10 @@ fetch() {
 }
 export -f fetch; export SRC
 grep -v '^\s*$' files.txt | xargs -P 16 -I{} bash -c 'fetch "$@"' _ {}
+# 2a) binary assets kept in the repo as base64 text (b64/<path>.b64 -> public/<path>)
+if [ -d b64 ]; then
+  find b64 -type f -name '*.b64' | while read -r f; do o="public/${f#b64/}"; o="${o%.b64}"; mkdir -p "$(dirname "$o")"; base64 -d "$f" > "$o"; done
+fi
 # 2b) images still hosted on the Framer site (remote.txt: "local/path url" per line)
 if [ -f remote.txt ]; then
   while read -r f u; do
