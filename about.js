@@ -66,7 +66,7 @@
     fitBig();
     if (reduce) { ah.classList.add("is-show", "is-apart"); return; }
     place();
-    requestAnimationFrame(() => { ah.classList.add("is-show"); setTimeout(() => ah.classList.add("is-apart"), 1150); });
+    setTimeout(() => { ah.classList.add("is-show"); setTimeout(() => ah.classList.add("is-apart"), 1150); }, 30);
   };
   // wait for the headline face itself, otherwise the line is measured in the fallback font and the words collide
   const fontsIn = document.fonts ? Promise.all([document.fonts.load('700 100px "Stack Sans Headline"'), document.fonts.load('400 16px "Stack Sans Text"')]).then(() => document.fonts.ready) : Promise.resolve();

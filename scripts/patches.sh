@@ -37,6 +37,9 @@ sed -i -e 's#<a href="\#about" data-sec="about">#<a href="about.html" data-sec="
   -e 's#<span>Recognition</span><span>(03)</span>#<span>Awards</span><span>(03)</span>#' index.html
 grep -q 'href="about.html" data-sec="about"' index.html
 
+# 2026-12-03 · footer v3 on every page (markup swap + footer3.css/js links)
+(cd .. && node patches/footer3-swap.js)
+
 # Cache-busting: every build stamps local css/js links with a fresh version,
 # so phones never keep an old stylesheet or script after a deploy.
 V="${VERCEL_GIT_COMMIT_SHA:-$(date +%s)}"; V="${V:0:8}"
