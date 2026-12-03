@@ -1,0 +1,46 @@
+@import url("https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@600;700&family=Stack+Sans+Text:wght@400;500;600&display=swap");
+/* ===== footer v3: a slow gradient band, a paper card on top of it, and the name along the bottom ===== */
+.contact.ft { position: relative; z-index: 1; display: block; min-height: 0; overflow: hidden; isolation: isolate; padding: clamp(120px, 26vh, 300px) clamp(8px, 1.2vw, 18px) clamp(8px, 1.2vw, 18px);
+  background: #dcdcd0; color: #1c1c19; font-family: "Stack Sans Text", system-ui, sans-serif; }
+.contact.ft::before, .contact.ft::after { content: none; display: none; }
+.ft__glow { position: absolute; inset: 0 0 auto; height: 70%; z-index: -1; filter: blur(60px) saturate(1.1); transform: translate3d(var(--gx, 0px), 0, 0); }
+.ft__glow i { position: absolute; border-radius: 50%; mix-blend-mode: multiply; opacity: 0.9; animation: ftDrift 18s ease-in-out infinite alternate; }
+.ft__glow i:nth-child(1) { left: -8%; top: -30%; width: 46%; height: 120%; background: #ecd241; }
+.ft__glow i:nth-child(2) { left: 26%; top: -40%; width: 44%; height: 130%; background: #e9631a; animation-duration: 22s; animation-delay: -6s; }
+.ft__glow i:nth-child(3) { left: 56%; top: -30%; width: 40%; height: 120%; background: #f2788a; animation-duration: 20s; animation-delay: -3s; }
+.ft__glow i:nth-child(4) { left: 78%; top: -20%; width: 34%; height: 110%; background: #b9b4dc; animation-duration: 26s; animation-delay: -10s; }
+@keyframes ftDrift { 50% { transform: translate3d(6%, 8%, 0) scale(1.08); } 100% { transform: translate3d(-5%, 4%, 0) scale(0.96); } }
+.ft__card { position: relative; display: grid; gap: clamp(48px, 9vh, 120px); padding: clamp(28px, 4vw, 64px) clamp(20px, 3.4vw, 56px) clamp(16px, 2vw, 28px); background: #ebebdf; border-radius: clamp(14px, 1.6vw, 24px); }
+.ft__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px 48px; flex-wrap: wrap; }
+.ft__t { margin: 0; font: 600 clamp(26px, 2.8vw, 48px)/1.06 "Stack Sans Headline", "Stack Sans Text", sans-serif; letter-spacing: -0.035em; color: #1c1c19; }
+.ft__mail { display: flex; align-items: center; gap: 14px; }
+.ft__addr { position: relative; color: #1c1c19; text-decoration: none; font: 600 clamp(22px, 2.6vw, 46px)/1.1 "Stack Sans Headline", "Stack Sans Text", sans-serif; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.ft__addr::after { content: ""; position: absolute; left: 0; right: 0; bottom: -0.08em; height: 2px; background: currentColor; transform-origin: 100% 50%; transition: transform 0.7s cubic-bezier(0.65, 0, 0.2, 1); }
+.ft__addr:hover::after { animation: ftLine 0.9s cubic-bezier(0.65, 0, 0.2, 1); }
+@keyframes ftLine { 0% { transform: scaleX(1); transform-origin: 100% 50%; } 49% { transform: scaleX(0); transform-origin: 100% 50%; } 50% { transform-origin: 0 50%; } 100% { transform: scaleX(1); transform-origin: 0 50%; } }
+.ft__copy { padding: 8px 14px; border: 1px solid rgba(28, 28, 25, 0.25); border-radius: 999px; background: none; color: #1c1c19; font: 500 12px/1 "Stack Sans Text", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+.ft__copy:hover, .ft__copy.is-done { background: #1c1c19; color: #ebebdf; }
+.ft__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; }
+.ft__col { display: grid; align-content: start; gap: 6px; font: 400 15px/1.45 "Stack Sans Text", sans-serif; }
+.ft__k { margin-bottom: 6px; font: 500 11px/1.3 "Stack Sans Text", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #6b6b64; }
+.ft__col a { justify-self: start; color: #1c1c19; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.45s cubic-bezier(0.65, 0, 0.2, 1); }
+.ft__col a:hover { background-size: 100% 1px; }
+.ft__col a i { font-style: normal; font-size: 0.85em; opacity: 0.55; }
+.ft__v { display: inline-flex; align-items: center; gap: 8px; } .ft__v b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ft__live { width: 8px; height: 8px; border-radius: 50%; background: #3aa864; box-shadow: 0 0 0 0 rgba(58, 168, 100, 0.5); animation: ftLive 2s ease-out infinite; }
+@keyframes ftLive { to { box-shadow: 0 0 0 10px rgba(58, 168, 100, 0); } }
+/* the name: letters rise into place as the footer comes up */
+.contact.ft .wordmark.ft__wm { display: flex; justify-content: space-between; margin: 0; padding: 0 0 0.16em; overflow: visible; font: 700 100px/0.8 "Stack Sans Headline", sans-serif; letter-spacing: -0.06em; white-space: nowrap; color: #1c1c19; }
+.contact.ft .wordmark.ft__wm span { display: inline-block; color: #1c1c19; background: none; -webkit-background-clip: border-box; background-clip: border-box; padding-bottom: 0.06em; margin-bottom: 0;
+  transform: translate3d(0, calc((1 - var(--wp, 1)) * (60% + var(--k, 0) * 12%)), 0); transition: none; }
+.ft__legal { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid rgba(28, 28, 25, 0.16); font: 400 13px/1.3 "Stack Sans Text", sans-serif; color: #6b6b64; }
+.ft__legal a { color: #1c1c19; text-decoration: none; }
+@media (max-width: 900px) {
+  .ft__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ft__legal span:nth-child(2) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ft__glow i { animation: none; } }
+/* logo and menu button read in ink while the light footer is under them */
+html.ft-on:not(.menu-open) .logo { color: #1c1c19 !important; }
+html.ft-on:not(.menu-open) .burger { color: #1c1c19 !important; }
+html.ft-on body::after { opacity: 0 !important; }

@@ -1,0 +1,18 @@
+// Footer v3 on every page that has the old contact footer: swap the markup, add footer3.css/js. Idempotent.
+const fs = require("fs"), path = require("path");
+const dir = path.join(__dirname, "..", "public");
+const markup = fs.readFileSync(path.join(__dirname, "footer3.html"), "utf8").replace(/\s+$/, "");
+let n = 0;
+for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".html"))) {
+  const p = path.join(dir, f); let s = fs.readFileSync(p, "utf8");
+  if (s.includes('class="contact ft"')) continue;
+  const a = s.search(/[ \t]*<section class="contact"[^>]*id="contact"/);
+  if (a < 0) continue;
+  const b = s.indexOf("</section>", a) + "</section>".length;
+  s = s.slice(0, a) + markup + s.slice(b);
+  s = s.replace("</head>", '<link rel="stylesheet" href="footer3.css">\n</head>');
+  s = s.replace("</body>", '<script src="footer3.js"></script>\n</body>');
+  fs.writeFileSync(p, s); n++;
+}
+if (!fs.readFileSync(path.join(dir, "index.html"), "utf8").includes('class="contact ft"')) { console.error("footer3: index.html not patched"); process.exit(1); }
+console.log(`footer3: ${n} page(s) updated`);
