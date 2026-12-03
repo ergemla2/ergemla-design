@@ -16,9 +16,8 @@
 
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -31,108 +30,109 @@
     }));
   }
 
-  /* ---------- cursor ---------- */
-  const cur = $(".cur"), curB = cur.querySelector("b");
-  let cx = -100, cy = -100, kx = -100, ky = -100;
-  if (fine && !reduce) {
-    root.classList.add("has-cur");
-    addEventListener("pointermove", (e) => { kx = e.clientX; ky = e.clientY; });
-    document.addEventListener("pointerover", (e) => {
-      const lab = e.target.closest("[data-cursor]"), link = e.target.closest("a, button");
-      if (lab) { curB.textContent = lab.dataset.cursor; cur.classList.add("is-label"); cur.classList.remove("is-link"); }
-      else { cur.classList.remove("is-label"); cur.classList.toggle("is-link", !!link); }
-    });
-    document.addEventListener("pointerleave", () => { kx = ky = -100; });
-  }
-
   /* ---------- reveals ---------- */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
   $$(".rv").forEach((el) => io.observe(el));
-  const heroS = $(".ab-hero");
-  setTimeout(() => heroS.classList.add("is-in"), reduce ? 0 : 200);
 
-  /* ---------- words that fill in with scroll ---------- */
-  const split = (el) => { el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" "); return $$(".w", el); };
-  const porT = $(".ab-por [data-fill]"), porW = split(porT);
-  const clT = $(".ab-cl [data-fill]"), clW = split(clT);
-  const fill = (ws, p) => { const n = Math.round(p * ws.length); ws.forEach((w, i) => w.classList.toggle("on", i < n)); };
-
-  /* ---------- portrait ---------- */
-  const por = $(".ab-por"), frame = $(".ab-por__frame");
-
-  /* ---------- chapters ---------- */
-  const tl = $(".ab-tl"), rows = $$(".ab-row"), side = $(".ab-ch__card"), now = $(".ab-ch__now");
-  const yrEl = $(".ab-ch__yr"), coEl = $(".ab-ch__co");
-  let curRow = -1;
-  const setRow = (i) => {
-    if (i === curRow) return; curRow = i;
-    rows.forEach((r, k) => r.classList.toggle("is-cur", k === i));
-    tl.classList.toggle("has-cur", i >= 0);
-    if (i < 0) return;
-    yrEl.textContent = rows[i].dataset.yr; coEl.textContent = rows[i].querySelector("h3").textContent;
-    now.classList.remove("is-swap"); void now.offsetWidth; now.classList.add("is-swap");
+  /* ---------- hero ---------- */
+  const ah = $(".ah"), sent = $(".ah__s"), words = $$(".ah__w", ah);
+  words.forEach((w, k) => { w.innerHTML = `<i>${w.textContent}</i>`; w.style.setProperty("--k", k); });
+  const big = $(".ah__big"), letters = $$(":scope > span", big);
+  letters.forEach((l, k) => l.querySelector("i").style.setProperty("--k", k));
+  const fitBig = () => { big.style.fontSize = "100px"; const nat = letters.reduce((w, l) => w + l.getBoundingClientRect().width, 0); big.style.fontSize = `${Math.floor((big.clientWidth / nat) * 100 * 0.98)}px`; };
+  // FLIP: measure where each word would sit in one centred line, and start it there
+  let S = 0.42;
+  const place = () => {
+    const pin = $(".ah__pin").getBoundingClientRect(), cs = getComputedStyle(sent), fs = parseFloat(cs.fontSize);
+    const m = document.createElement("div");
+    m.style.cssText = `position:absolute;left:0;right:0;top:0;visibility:hidden;white-space:nowrap;text-align:center;font-family:${cs.fontFamily};font-weight:${cs.fontWeight};letter-spacing:-0.05em;line-height:1;font-size:100px`;
+    m.innerHTML = words.map((w) => `<span>${w.textContent}</span>`).join(" ");
+    $(".ah__pin").appendChild(m);
+    const w100 = [...m.children].reduce((a, c) => a + c.getBoundingClientRect().width, 0) * 1.08;
+    S = Math.min(0.42, (pin.width * 0.84) / w100 * 100 / fs);
+    m.style.fontSize = `${fs * S}px`;
+    const ms = [...m.children];
+    words.forEach((w, k) => {
+      const i = w.querySelector("i"), r = i.getBoundingClientRect(), mr = ms[k].getBoundingClientRect();
+      const cy = pin.top + pin.height * 0.45;
+      i.style.setProperty("--fx", `${(mr.left - r.left).toFixed(1)}px`);
+      i.style.setProperty("--fy", `${(cy - (r.top + r.height / 2)).toFixed(1)}px`); i.style.setProperty("--fs", S);
+    });
+    m.remove();
+    const bc = big.getBoundingClientRect(), mid = bc.left + bc.width / 2;
+    letters.forEach((l) => { const r = l.getBoundingClientRect(); l.querySelector("i").style.setProperty("--cx", `${(mid - (r.left + r.width / 2)).toFixed(1)}px`); });
   };
-
-  /* ---------- services: one open at a time ---------- */
-  const items = $$(".ab-it");
-  items.forEach((it) => it.querySelector(".ab-it__b").addEventListener("click", () => {
-    const open = !it.classList.contains("is-open");
-    items.forEach((o) => { o.classList.toggle("is-open", o === it && open); o.querySelector(".ab-it__b").setAttribute("aria-expanded", String(o === it && open)); });
-  }));
-
-  /* ---------- kind words: a deck that deals the front card to the back ---------- */
-  const deck = $(".ab-deck"), cards = $$(".ab-card", deck), count = $(".ab-q__c b");
-  let order = cards.map((_, i) => i), busy = false;
-  const place = () => { order.forEach((ci, p) => cards[ci].style.setProperty("--p", p)); count.textContent = String(order[0] + 1).padStart(2, "0");
-    cards.forEach((c, i) => c.setAttribute("aria-hidden", String(i !== order[0]))); };
-  const go = (dir) => {
-    if (busy) return; busy = true;
-    if (dir > 0) { const f = cards[order[0]]; f.classList.add("is-out"); order.push(order.shift()); }
-    else { order.unshift(order.pop()); cards[order[0]].classList.add("is-back"); }
+  const run = () => {
+    fitBig();
+    if (reduce) { ah.classList.add("is-show", "is-apart"); return; }
     place();
-    setTimeout(() => { cards.forEach((c) => c.classList.remove("is-out", "is-back")); busy = false; }, reduce ? 0 : 900);
+    requestAnimationFrame(() => { ah.classList.add("is-show"); setTimeout(() => ah.classList.add("is-apart"), 1150); });
   };
-  place();
-  deck.addEventListener("click", () => go(1));
-  $$(".ab-q__arr").forEach((b) => b.addEventListener("click", () => go(+b.dataset.dir)));
-  let sx = null;
-  deck.addEventListener("pointerdown", (e) => { sx = e.clientX; });
-  deck.addEventListener("pointerup", (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 40) { e.stopPropagation(); go(e.clientX < sx ? 1 : -1); deck.dataset.sw = "1"; } sx = null; });
-  deck.addEventListener("click", (e) => { if (deck.dataset.sw) { e.stopImmediatePropagation(); delete deck.dataset.sw; } }, true);
-  let hover = false; deck.addEventListener("pointerenter", () => hover = true); deck.addEventListener("pointerleave", () => hover = false);
-  const qSec = $(".ab-q"); let qOn = false;
-  new IntersectionObserver(([e]) => qOn = e.isIntersecting, { threshold: 0.4 }).observe(qSec);
-  if (!reduce) setInterval(() => { if (qOn && !hover && !document.hidden) go(1); }, 6500);
+  // wait for the headline face itself, otherwise the line is measured in the fallback font and the words collide
+  const fontsIn = document.fonts ? Promise.all([document.fonts.load('700 100px "Stack Sans Headline"'), document.fonts.load('400 16px "Stack Sans Text"')]).then(() => document.fonts.ready) : Promise.resolve();
+  let ran = false; const once = () => { if (!ran) { ran = true; run(); } };
+  fontsIn.then(once, once); setTimeout(once, 3000);
+  addEventListener("resize", () => { fitBig(); });
+  const DIR = words.map((w) => (+w.style.getPropertyValue("--c") <= 4 ? -1 : 1));
+  const LS = [0.55, 0.85, 0.4, 0.75, 0.6];
 
-  /* ---------- clients ---------- */
-  const cl = $(".ab-cl"), pics = $(".ab-cl__pics");
+  /* ---------- bio + statement ---------- */
+  const bio = $(".bio"), frame = $(".bio__frame");
+  const stLines = $$(".st__l");
 
-  /* ---------- tone: ink logo + burger over light sections ---------- */
+  /* ---------- chapters: ruler + active row ---------- */
+  const rows = $$(".cv__row"), span = $(".cv__span"), yrs = $$(".cv__years span");
+  let cur = -1;
+  const setRow = (i) => {
+    if (i === cur) return; cur = i;
+    rows.forEach((r, k) => r.classList.toggle("is-on", k === i));
+    const r = rows[i], f = +r.dataset.f - 2015, t = Math.min(12, +r.dataset.t - 2015);
+    span.style.setProperty("--sf", f); span.style.setProperty("--sw", Math.max(1, t - f));
+    yrs.forEach((y, k) => y.classList.toggle("on", k >= f && k < Math.max(f + 1, t)));
+  };
+  setRow(0);
+
+  /* ---------- kind words: painted on scroll ---------- */
+  const kw = $(".kw"), qs = $$(".kw__q"), kwC = $(".kw__c b");
+  const qWords = qs.map((q) => { const b = q.querySelector("blockquote"); b.innerHTML = b.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(" "); return $$(".w", b); });
+  let kwCur = -1;
+  const cvSec = $(".cv");
+
+  /* ---------- tone under the fixed logo ---------- */
   const toned = $$("[data-tone]");
   const toneAt = (y) => { for (const s of toned) { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) return s.dataset.tone; } return "dark"; };
 
   /* ---------- scroll-linked ---------- */
   const onScroll = () => {
     const H = innerHeight;
-    // portrait
-    const pr = por.getBoundingClientRect(), pp = clamp(-pr.top / (pr.height - H));
-    const o = reduce ? 1 : clamp(pp / 0.3), l = reduce ? 1 : clamp((pp - 0.18) / 0.32);
-    frame.style.setProperty("--o", o.toFixed(4)); frame.style.setProperty("--l", l.toFixed(4));
-    fill(porW, reduce ? 1 : clamp((pp - 0.36) / 0.42));
-    frame.style.setProperty("--b", (reduce ? 1 : clamp((pp - 0.78) / 0.12)).toFixed(3));
-    root.classList.toggle("cover-top", pr.top <= 1 && pr.bottom > H && o > 0.6);
+    // hero: words drift apart and fade, letters rise at their own speeds
+    const hr = ah.getBoundingClientRect(), hp = reduce ? 0 : clamp(-hr.top / (hr.height - H));
+    $(".ah__pin").style.setProperty("--hs", hp.toFixed(4));
+    if (hr.bottom > 0) {
+      words.forEach((w, k) => { w.style.setProperty("--sx", `${(DIR[k] * hp * innerWidth * 0.22).toFixed(1)}px`); w.style.setProperty("--sy", `${(-hp * H * (0.12 + (k % 3) * 0.08)).toFixed(1)}px`); w.style.setProperty("--so", clamp(1 - hp * 2.2).toFixed(3)); });
+      letters.forEach((l, k) => { l.style.setProperty("--ly", `${(-hp * H * LS[k] * 0.4).toFixed(1)}px`); l.style.setProperty("--lr", `${((k - 2) * hp * 4).toFixed(2)}deg`); });
+    }
+    // bio: the light comes on while the text is read
+    const br = bio.getBoundingClientRect();
+    frame.style.setProperty("--l", (reduce ? 1 : clamp((H * 0.7 - br.top) / (br.height * 0.6))).toFixed(4));
+    // statement: each line is inked in from the left
+    stLines.forEach((l, k) => { const r = l.getBoundingClientRect(); l.style.setProperty("--p", (reduce ? 1 : clamp((H * 0.85 - r.top) / (H * 0.45))).toFixed(4)); });
     // chapters
-    const tr = tl.getBoundingClientRect();
-    side.style.setProperty("--cp", clamp((H * 0.5 - tr.top) / tr.height).toFixed(4));
-    if (tr.top < H * 0.62 && tr.bottom > H * 0.3) {
-      let best = -1, bd = 1e9; rows.forEach((r, i) => { const b = r.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - H * 0.48); if (d < bd) { bd = d; best = i; } });
-      setRow(best);
-    } else setRow(-1);
-    // clients
-    const cr = cl.getBoundingClientRect();
-    fill(clW, reduce ? 1 : clamp((H * 0.85 - cr.top) / (H * 0.6)));
-    pics.style.setProperty("--cl", clamp((H - pics.getBoundingClientRect().top) / (H + pics.offsetHeight)).toFixed(4));
-    // tone under the fixed logo
+    let best = 0, bd = 1e9; rows.forEach((row, i) => { const b = row.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - H * 0.55); if (d < bd) { bd = d; best = i; } });
+    setRow(best);
+    const cvr = cvSec.getBoundingClientRect(); root.classList.toggle("cv-on", cvr.top < H * 0.6 && cvr.bottom > H * 0.5);
+    // kind words: paint each quote from 80% to 30% of the screen, tint the section with the quote being read
+    let act = 0;
+    qs.forEach((q, k) => {
+      const r = q.querySelector("blockquote").getBoundingClientRect();
+      const p = reduce ? 1 : clamp((H * 0.8 - r.top) / (r.height + H * 0.35));
+      const n = Math.round(p * qWords[k].length); qWords[k].forEach((w, i) => w.classList.toggle("on", i < n));
+      q.style.setProperty("--done", p >= 0.98 ? 1 : 0);
+      if (r.top < H * 0.6) act = k;
+    });
+    const kr = kw.getBoundingClientRect(), inKw = kr.top < H * 0.5 && kr.bottom > H * 0.4;
+    const want = inKw ? act : -1;
+    if (want !== kwCur) { kwCur = want; kw.style.setProperty("--kbg", want < 0 ? "var(--paper)" : qs[want].dataset.bg); kwC.textContent = Math.max(0, want) + 1; }
     root.classList.toggle("tone-light", toneAt(40) === "light");
   };
   if (lenis) lenis.on("scroll", onScroll); else addEventListener("scroll", onScroll, { passive: true });
@@ -141,7 +141,7 @@
   /* ---------- footer: copy the address, fit the wordmark ---------- */
   $$("[data-copy]").forEach((b) => b.addEventListener("click", () => {
     const done = () => { b.classList.add("is-done"); b.firstChild.textContent = "Copied"; setTimeout(() => { b.classList.remove("is-done"); b.firstChild.textContent = "Copy"; }, 1800); };
-    const sel = () => { const r = document.createRange(); r.selectNodeContents($(".contact__addr")); const g = getSelection(); g.removeAllRanges(); g.addRange(r); };
+    const sel = () => { const rg = document.createRange(); rg.selectNodeContents($(".contact__addr")); const g = getSelection(); g.removeAllRanges(); g.addRange(rg); };
     try { navigator.clipboard.writeText(b.dataset.copy).then(done, sel); } catch (_) { sel(); }
   }));
   const wm = $(".wordmark");
@@ -153,11 +153,5 @@
   };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitWm); addEventListener("resize", fitWm);
 
-  /* ---------- frame loop ---------- */
-  const loop = (t) => {
-    if (lenis) lenis.raf(t);
-    if (fine) { cx = lerp(cx, kx, 0.22); cy = lerp(cy, ky, 0.22); cur.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`; }
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+  if (lenis) { const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
 })();
