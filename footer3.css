@@ -31,7 +31,7 @@
 @keyframes ftLive { to { box-shadow: 0 0 0 10px rgba(58, 168, 100, 0); } }
 /* the name: letters rise into place as the footer comes up */
 .contact.ft .wordmark.ft__wm { display: flex; justify-content: space-between; margin: 0; padding: 0 0 0.16em; overflow: visible; font: 700 100px/0.8 "Stack Sans Headline", sans-serif; letter-spacing: -0.06em; white-space: nowrap; color: #1c1c19; }
-.contact.ft .wordmark.ft__wm span { display: inline-block; color: #1c1c19; background: none; -webkit-background-clip: border-box; background-clip: border-box; padding-bottom: 0.06em; margin-bottom: 0;
+.contact.ft .wordmark.ft__wm span { display: inline-block; color: #1c1c19 !important; -webkit-text-fill-color: #1c1c19; background: none !important; -webkit-background-clip: border-box; background-clip: border-box; padding-bottom: 0.06em; margin-bottom: 0;
   transform: translate3d(0, calc((1 - var(--wp, 1)) * (60% + var(--k, 0) * 12%)), 0); transition: none; }
 .ft__legal { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid rgba(28, 28, 25, 0.16); font: 400 13px/1.3 "Stack Sans Text", sans-serif; color: #6b6b64; }
 .ft__legal a { color: #1c1c19; text-decoration: none; }
@@ -44,3 +44,5 @@
 html.ft-on:not(.menu-open) .logo { color: #1c1c19 !important; }
 html.ft-on:not(.menu-open) .burger { color: #1c1c19 !important; }
 html.ft-on body::after { opacity: 0 !important; }
+/* the home page's side menu and scroll ring step aside while the footer is on screen */
+html.ft-on .snav, html.ft-on .ring { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.3s ease; }
