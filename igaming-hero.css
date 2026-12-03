@@ -67,3 +67,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hx__lines i, .sym2__sp, .pill, .hx__t .hx__w, .hx__p, .hx__more, .hx__card { transition: none; transform: none; opacity: 1; animation: none; }
 }
+/* no custom cursor: hide the dot/label and give the native cursor back */
+.cur { display: none !important; }
+html.has-cur, html.has-cur body { cursor: auto !important; }
+html.has-cur a, html.has-cur button, html.has-cur [data-cursor], html.has-cur .lob { cursor: pointer !important; }
