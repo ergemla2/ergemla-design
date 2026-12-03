@@ -14,7 +14,9 @@
   const onScroll = () => {
     const r = wm.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height * 1.6)));
     wm.style.setProperty("--wp", p.toFixed(3));
-    document.documentElement.classList.toggle("ft-on", ft.getBoundingClientRect().top < 40);
+    const ftTop = ft.getBoundingClientRect().top;
+    document.documentElement.classList.toggle("ft-on", ftTop < 40);
+    document.documentElement.classList.toggle("ft-near", ftTop < innerHeight - 4);
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   setInterval(onScroll, 200); // smooth-scroll libraries do not always fire native scroll

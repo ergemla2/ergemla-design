@@ -44,5 +44,6 @@
 html.ft-on:not(.menu-open) .logo { color: #1c1c19 !important; }
 html.ft-on:not(.menu-open) .burger { color: #1c1c19 !important; }
 html.ft-on body::after { opacity: 0 !important; }
-/* the home page's side menu and scroll ring step aside while the footer is on screen */
-html.ft-on .snav, html.ft-on .ring { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.3s ease; }
+/* the home page's side menu and scroll ring step aside as soon as the footer's gradient comes on screen */
+.snav, .ring { transition: opacity 0.3s ease; }
+html.ft-near .snav, html.ft-near .ring { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.3s ease; }
