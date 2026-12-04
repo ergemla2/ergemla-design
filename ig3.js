@@ -42,7 +42,7 @@
   if (!reduce) {
     const startLoop = () => {
       if (!loop.src) { loop.src = loop.dataset.src; loop.addEventListener("playing", () => loop.classList.add("is-ready"), { once: true }); }
-      loop.play().catch(() => {});
+      loop.muted = true; loop.play().catch(() => {});
     };
     new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? startLoop() : loop.pause()))).observe(reel);
   }
@@ -59,8 +59,9 @@
     if (open) return; open = true; lastFocus = document.activeElement;
     rm.hidden = false; root.classList.add("rm-open"); if (lenis) lenis.stop();
     if (!v.src) { v.src = v.dataset.src; }
-    v.muted = false; v.currentTime = 0;
-    const p = v.play(); if (p) p.catch(() => {});
+    v.muted = false; v.volume = 1; v.currentTime = 0;
+    // with sound first (the click allows it); if the browser still says no, play muted so it never sits still
+    const p = v.play(); if (p) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
     if (!reduce) {
       box.style.transition = "none"; box.style.transform = flipFrom(reel);
       box.getBoundingClientRect();

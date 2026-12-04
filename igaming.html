@@ -38,8 +38,8 @@
 <section class="g3h" aria-labelledby="h1">
   <button class="reel" type="button" aria-haspopup="dialog" aria-controls="rm" aria-label="Play showreel with sound">
     <span class="reel__media">
-      <img class="reel__poster" src="igaming/s3/reel-card.webp" alt="" width="581" height="327">
-      <video class="reel__loop" muted loop playsinline preload="none" aria-hidden="true" data-src="igaming/reel/preview.mp4"></video>
+      <img class="reel__poster" src="igaming/reel/poster.jpg" alt="" width="1920" height="1080" decoding="async">
+      <video class="reel__loop" muted loop playsinline autoplay preload="auto" aria-hidden="true" poster="igaming/reel/poster.jpg" data-src="igaming/reel/preview.mp4"></video>
     </span>
     <span class="reel__shade" aria-hidden="true"></span>
     <span class="reel__play" aria-hidden="true"><img src="igaming/s3/play.svg" alt="" width="60" height="60"></span>
@@ -109,7 +109,7 @@
 <div class="rm" id="rm" role="dialog" aria-modal="true" aria-label="Showreel" hidden>
   <div class="rm__bg" data-close></div>
   <div class="rm__box">
-    <video class="rm__v" controls playsinline preload="none" data-src="igaming/reel/showreel.mp4"></video>
+    <video class="rm__v" controls playsinline preload="metadata" poster="igaming/reel/poster.jpg" data-src="igaming/reel/showreel.mp4"></video>
     <p class="rm__err" hidden>The showreel is on its way. Check back soon.</p>
   </div>
   <button class="rm__x" type="button" data-close aria-label="Close showreel"><span></span><span></span></button>
