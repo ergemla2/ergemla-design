@@ -62,10 +62,10 @@
     v.muted = false; v.currentTime = 0;
     const p = v.play(); if (p) p.catch(() => {});
     if (!reduce) {
-      box.style.transition = "none"; box.style.transform = flipFrom(reel); box.style.borderRadius = "40px";
+      box.style.transition = "none"; box.style.transform = flipFrom(reel);
       box.getBoundingClientRect();
-      box.style.transition = "transform 0.9s cubic-bezier(0.19, 1, 0.22, 1), border-radius 0.9s ease";
-      box.style.transform = ""; box.style.borderRadius = "";
+      box.style.transition = "transform 0.9s cubic-bezier(0.19, 1, 0.22, 1)";
+      box.style.transform = "";
     }
     requestAnimationFrame(() => rm.classList.add("is-open"));
     rm.querySelector(".rm__x").focus({ preventScroll: true });
@@ -75,8 +75,8 @@
     v.pause(); rm.classList.remove("is-open");
     const done = () => { rm.hidden = true; box.style.transition = "none"; box.style.transform = ""; root.classList.remove("rm-open"); if (lenis) lenis.start(); if (lastFocus) lastFocus.focus({ preventScroll: true }); };
     if (reduce) return done();
-    box.style.transition = "transform 0.7s cubic-bezier(0.19, 1, 0.22, 1), border-radius 0.7s ease";
-    box.style.transform = flipFrom(reel); box.style.borderRadius = "40px";
+    box.style.transition = "transform 0.7s cubic-bezier(0.19, 1, 0.22, 1)";
+    box.style.transform = flipFrom(reel);
     setTimeout(done, 560);
   }
   reel.addEventListener("click", openReel);
@@ -119,14 +119,14 @@
   }));
 
   function frame() {
-    const vh = innerHeight;
+    const vh = innerHeight, narrow = innerWidth <= 760;
     mx += (tmx - mx) * 0.08; my += (tmy - my) * 0.08;
 
     // hero: copy drifts up, card lifts and shrinks a little as the page scrolls away
     const hy = Math.min(scrollY, vh * 1.2);
     if (!reduce) {
-      copy.style.setProperty("--hy", `${(hy * 0.35).toFixed(1)}px`);
-      copy.style.opacity = (1 - c01(hy / vh) * 1.3).toFixed(3);
+      // the copy scrolls with the page (no offset, so the hero's bottom edge never cuts it) and fades out as it leaves
+      copy.style.opacity = (1 - c01((hy / vh - 0.25) * 1.6)).toFixed(3);
       reel.style.setProperty("--ry", `${(-hy * 0.45).toFixed(1)}px`);
       reel.style.setProperty("--rs", (1 - c01(hy / vh) * 0.12).toFixed(4));
     }
@@ -141,7 +141,8 @@
       if (sr.bottom > 0 && sr.top < vh) fls.forEach((f) => {
         const s = parseFloat(f.style.getPropertyValue("--s")) || 0, fr = f.getBoundingClientRect();
         const off = fr.top + fr.height / 2 - vh / 2;
-        f.style.setProperty("--py", `${(off * s + my * 40 * s * 4).toFixed(1)}px`);
+        // phones: the pieces sit in the gaps above and below the text, so they only bob, never drift into it
+        f.style.setProperty("--py", `${(narrow ? 0 : off * s + my * 40 * s * 4).toFixed(1)}px`);
         f.style.setProperty("--px", `${(mx * 40 * s * 4).toFixed(1)}px`);
       });
     }
