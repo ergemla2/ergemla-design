@@ -54,5 +54,6 @@ grep -o '"f": *"[^"]*"' public/shots.json | sed 's/.*"\([^"]*\)"$/\1/' | xargs -
 # 4) small idempotent fixes on top (scripts/patches.sh)
 bash scripts/patches.sh
 # 5) titles, descriptions and share tags for every page (scripts/pages.json)
+node patches/copy.js
 node patches/meta.js
 echo "Built $(find public -type f | wc -l) files"
