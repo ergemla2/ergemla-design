@@ -45,8 +45,14 @@ if compgen -G "public/rollpop/*.png" >/dev/null || compgen -G "public/igaming/s3
       fs.unlinkSync(src); console.log("webp", out);
     } } })().catch((e) => { console.error(e); process.exit(1); });'
 fi
+# 2d) share images (public/og/<page>.jpg, 1200x630) drawn with the site fonts; a failure here only costs the previews
+( mkdir -p /tmp/og && cd /tmp/og && npm init -y >/dev/null 2>&1 \
+  && npm install sharp@0.33.5 opentype.js@1.3.4 @fontsource/stack-sans-headline@5.3.0 @fontsource/stack-sans-text@5.3.0 --no-audit --no-fund --silent >/dev/null ) \
+  && NODE_PATH=/tmp/og/node_modules node scripts/og.js public /tmp/og || echo "og: share images skipped"
 # 3) Dribbble shots listed in shots.json
 grep -o '"f": *"[^"]*"' public/shots.json | sed 's/.*"\([^"]*\)"$/\1/' | xargs -P 16 -I{} bash -c 'fetch "$@"' _ {}
 # 4) small idempotent fixes on top (scripts/patches.sh)
 bash scripts/patches.sh
+# 5) titles, descriptions and share tags for every page (scripts/pages.json)
+node patches/meta.js
 echo "Built $(find public -type f | wc -l) files"
