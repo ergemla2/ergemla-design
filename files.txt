@@ -100,3 +100,15 @@ rollpop/m-welcome.webp
 rollpop/m-wheel.webp
 rollpop/controls.webp
 rollpop/promo.webp
+igaming/s3/col-casino.webp
+igaming/s3/col-orig.webp
+igaming/s3/col-slots.webp
+igaming/s3/reel-card.webp
+igaming/s3/f-a.webp
+igaming/s3/f-scroll.webp
+igaming/s3/f-scatter.webp
+igaming/s3/f-roulette.webp
+igaming/s3/f-zombie.webp
+igaming/s3/f-crash.webp
+igaming/s3/play.svg
+igaming/s3/arrow.svg
