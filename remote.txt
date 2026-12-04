@@ -34,3 +34,15 @@ rollpop/m-welcome.png https://www.figma.com/api/mcp/asset/ffbf53bd-6a77-43f6-86c
 rollpop/m-wheel.png https://www.figma.com/api/mcp/asset/0b89a274-557f-4503-98b7-8e2099e626a4.png
 rollpop/controls.png https://www.figma.com/api/mcp/asset/148283c5-b07a-4b52-b3d9-ffdc938c0b71.png
 rollpop/promo.png https://www.figma.com/api/mcp/asset/81126e45-90db-49cd-97b9-781558af87d7.png
+igaming/s3/col-casino.png https://www.figma.com/api/mcp/asset/43e82ca2-07f1-41b9-ae09-de68452b3cd3.png
+igaming/s3/col-orig.png https://www.figma.com/api/mcp/asset/b46c4867-2613-47d1-80b7-d869ca2efad0.png
+igaming/s3/col-slots.png https://www.figma.com/api/mcp/asset/b0f3c188-3b8b-4e29-b79b-c2188452a609.png
+igaming/s3/reel-card.png https://www.figma.com/api/mcp/asset/67a89020-b8e0-4598-b427-f92bb2fedc4e.png
+igaming/s3/f-a.png https://www.figma.com/api/mcp/asset/e546ac6e-4b56-495a-b04a-5a71357fab81.png
+igaming/s3/f-scroll.png https://www.figma.com/api/mcp/asset/043f08b4-f8ce-4817-8bca-dde86eb22a71.png
+igaming/s3/f-scatter.png https://www.figma.com/api/mcp/asset/cdf58ce6-b6a9-49f8-a267-79a344a69270.png
+igaming/s3/f-roulette.png https://www.figma.com/api/mcp/asset/47314cd7-6fca-49b8-8690-5aaa0cbe7821.png
+igaming/s3/f-zombie.png https://www.figma.com/api/mcp/asset/0a49e3a6-fc6a-49f4-98e7-39d2adbb8d6e.png
+igaming/s3/f-crash.png https://www.figma.com/api/mcp/asset/2b85ba4e-64ef-4a19-8a18-3e320fd19331.png
+igaming/s3/play.svg https://www.figma.com/api/mcp/asset/73e49fec-26c7-4998-a71b-e45000badc0b.svg
+igaming/s3/arrow.svg https://www.figma.com/api/mcp/asset/5eb2b0a3-a741-4b29-a217-34872849009a.svg
