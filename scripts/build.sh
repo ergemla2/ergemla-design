@@ -35,7 +35,7 @@ if [ -f remote.txt ]; then
   done < remote.txt
 fi
 # 2c) Figma exports arrive as PNG: turn them into WebP (max 2400px wide) with sharp
-if ls public/rollpop/*.png public/igaming/s3/*.png 2>/dev/null | grep -q .; then
+if compgen -G "public/rollpop/*.png" >/dev/null || compgen -G "public/igaming/s3/*.png" >/dev/null; then
   (mkdir -p /tmp/sharp && cd /tmp/sharp && npm init -y >/dev/null 2>&1 && npm install sharp@0.33.5 --no-audit --no-fund --silent >/dev/null)
   NODE_PATH=/tmp/sharp/node_modules node -e '
     const sharp = require("sharp"), fs = require("fs"), path = require("path");
