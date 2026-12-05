@@ -84,9 +84,9 @@
     const hy = Math.min(scrollY, H);
     if (!reduce && hero.classList.contains("idle")) letters.forEach((l, i) => l.style.setProperty("--ly", `${(-hy * (0.04 + ((i * 37) % 7) * 0.025)).toFixed(1)}px`));
 
-    // devices: the cards drift against each other, the screenshots inside move the other way, the symbol turns
+    // devices: the cards drift against each other, the screenshots inside move the other way, the symbol turns (on phones the cards are stacked, so they stay put)
     const dr = duo.getBoundingClientRect();
-    if (!reduce && dr.bottom > 0 && dr.top < H) {
+    if (!reduce && !narrow && dr.bottom > 0 && dr.top < H) {
       const p = (dr.top + dr.height / 2 - H / 2) / H;           // -1 .. 1 through the screen
       cards.forEach((c) => {
         const k = parseFloat(c.dataset.par) || 0;
