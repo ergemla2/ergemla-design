@@ -102,10 +102,13 @@
   let run = 0;
   function sizeApp() {
     run = Math.max(0, track.scrollWidth - innerWidth);
+    // the screens keep the Figma frames' 30 px corners at whatever size they are shown
+    if (shots[0]) track.style.setProperty("--rad", `${(shots[0].offsetWidth * 30 / 360).toFixed(1)}px`);
     app.style.setProperty("--h", `${Math.round(innerHeight + run * 1.1)}px`);
   }
   sizeApp(); addEventListener("resize", sizeApp); addEventListener("load", sizeApp);
-  shots.forEach((s) => s.complete || s.addEventListener("load", sizeApp, { once: true }));
+  shots.forEach((s) => { const im = s.querySelector("img"); im.complete || im.addEventListener("load", sizeApp, { once: true }); });
+  const longs = shots.filter((s) => s.classList.contains("ap--long")).map((s) => [s, s.querySelector("img")]);
 
   // on phones the rings sit behind the middle of the phone
   function placeRings() {
@@ -198,6 +201,12 @@
       if (!reduce) shots.forEach((s, i) => {
         s.style.setProperty("--ay", `${(Math.sin(at * 6 + i * 0.9) * (narrow ? 8 : 18)).toFixed(1)}px`);
         s.style.setProperty("--ar", `${(Math.sin(at * 6 + i * 0.9) * 1.2).toFixed(2)}deg`);
+      });
+      // long screens scroll through their whole length while they cross the screen
+      longs.forEach(([f, im]) => {
+        const r = f.getBoundingClientRect();
+        const lp = c01((innerWidth * 0.9 - r.left) / (innerWidth * 0.8));
+        im.style.setProperty("--sy", `${(-lp * Math.max(0, im.offsetHeight - f.clientHeight)).toFixed(1)}px`);
       });
     }
   }

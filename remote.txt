@@ -86,3 +86,16 @@ pn2/board.png https://www.figma.com/api/mcp/asset/00dcb170-6e24-41e6-b556-a27359
 pn2/home.png https://www.figma.com/api/mcp/asset/b06e3344-d354-4c7a-91ff-cc8ab128c016.png
 pn2/location.png https://www.figma.com/api/mcp/asset/4521fafe-0d46-47c3-b0cc-63a2e181717c.png
 pn2/detail.png https://www.figma.com/api/mcp/asset/0adc34f7-e3d9-4152-af53-2d6fb998689c.png
+pn2/a-welcome.png https://www.figma.com/api/mcp/asset/d0bd62ac-be69-4649-9c80-b81dfb5834c6.png
+pn2/a-home.png https://www.figma.com/api/mcp/asset/779e43c1-6c7b-4900-951e-4d9c59cc6a16.png
+pn2/a-search.png https://www.figma.com/api/mcp/asset/dbcb41c4-4424-4a0c-a392-b3244498583f.png
+pn2/a-where.png https://www.figma.com/api/mcp/asset/4015947d-95b4-42c0-8549-e790565bd184.png
+pn2/a-dates.png https://www.figma.com/api/mcp/asset/5441218c-cbee-443a-ab75-87613a814f7b.png
+pn2/a-results.png https://www.figma.com/api/mcp/asset/5c7a887e-df2c-4504-88a9-e49c0a8eb461.png
+pn2/a-pay.png https://www.figma.com/api/mcp/asset/619dff25-2eea-4f8c-b29f-a395b12755b4.png
+pn2/a-done.png https://www.figma.com/api/mcp/asset/4299c8d2-d680-4906-ada2-7aab3140d198.png
+pn2/a-scan.png https://www.figma.com/api/mcp/asset/8a1c0321-10a7-4e44-b104-c2c23d612782.png
+pn2/a-found.png https://www.figma.com/api/mcp/asset/e6c5bd19-f3fd-4447-96ad-87994a8eaa47.png
+pn2/a-cart.png https://www.figma.com/api/mcp/asset/cc596040-6c67-455b-87d9-97893eb6f8d2.png
+pn2/a-menu.png https://www.figma.com/api/mcp/asset/4d4aa250-138f-4fca-b436-8185445518be.png
+pn2/a-profile.png https://www.figma.com/api/mcp/asset/f1e43c0f-18c6-4900-9d5c-d03041e07128.png
