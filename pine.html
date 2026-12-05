@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pine Case Study</title>
+<meta name="description" content="Pine case study: brand, design system and UI/UX for a zero-carbon cabin booking platform, on web and mobile."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#697c3e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>html.pt-in body::before{content:"";position:fixed;inset:0;z-index:999;background:#697c3e}</style><script>try{if(sessionStorage.getItem("pt"))document.documentElement.classList.add("pt-in")}catch(e){}</script>
+<link rel="stylesheet" href="base.css">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Stack+Sans+Headline:wght@200;300;400;500;600;700&family=Stack+Sans+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="igaming.css">
+<link rel="stylesheet" href="pn2.css">
+</head>
+<body class="pn">
+<a class="logo" href="index.html">ergemla.design © <span class="logo__crumb">/ CASE STUDY</span></a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Open menu</span></button>
+<div class="menu" id="menu" aria-label="Menu">
+  <div class="menu__meta"><span>Index</span><span class="menu__clock" aria-label="Local time in Tbilisi">Tbilisi <b>--:--</b> GMT+4</span></div>
+  <nav class="menu__links" aria-label="Mobile">
+    <a class="mrow" href="about.html" style="--i:0"><span class="mrow__n">01</span><span class="mrow__w"><span>About</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
+    <a class="mrow" href="works.html" style="--i:1"><span class="mrow__n">02</span><span class="mrow__w"><span>Works</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
+    <a class="mrow" href="igaming.html" style="--i:2"><span class="mrow__n">03</span><span class="mrow__w"><span>iGaming</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
+    <a class="mrow" href="index.html#contact" style="--i:3"><span class="mrow__n">04</span><span class="mrow__w"><span>Contact</span></span><span class="mrow__a"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z" clip-rule="evenodd"/></svg></span></a>
+  </nav>
+  <div class="menu__strip" aria-hidden="true"><div class="menu__track"><img src="assets/work-nordhuz.png" alt=""><img src="assets/work-sony-vhs.png" alt=""><img src="assets/payflow.png" alt=""><img src="assets/crypto-wallet.png" alt=""><img src="assets/modohouz.png" alt=""><img src="assets/delivery-dashboard.png" alt=""><img src="assets/work-almasika.png" alt=""><img src="assets/sony-hex.png" alt=""><img src="assets/crypto-components.png" alt=""><img src="assets/work-nordhuz.png" alt=""><img src="assets/work-sony-vhs.png" alt=""><img src="assets/payflow.png" alt=""><img src="assets/crypto-wallet.png" alt=""><img src="assets/modohouz.png" alt=""><img src="assets/delivery-dashboard.png" alt=""><img src="assets/work-almasika.png" alt=""><img src="assets/sony-hex.png" alt=""><img src="assets/crypto-components.png" alt=""></div></div>
+  <div class="menu__foot">
+    <span class="menu__status"><i class="live"></i>Open for new projects</span>
+    <a class="menu__mail" href="mailto:nicholasui.design@gmail.com">nicholasui.design@gmail.com</a>
+    <span class="menu__soc"><a href="index.html#contact">Behance</a><a href="index.html#contact">Dribbble</a><a href="index.html#contact">LinkedIn</a></span>
+  </div>
+</div>
+
+
+<main id="top">
+
+<!-- ===== Hero: meta, the PINE wordmark rises and the tree grows out of the P ===== -->
+<header class="pn-hero">
+  <dl class="pn-meta">
+    <div><dt>Client</dt><dd>East End Group</dd></div>
+    <div><dt>Role</dt><dd>Brand, design system, UI/UX</dd></div>
+    <div><dt>Platform</dt><dd>Web &amp; mobile app</dd></div>
+    <div><dt>Year</dt><dd>2022</dd></div>
+  </dl>
+  <h1 class="pn-h1">
+    <span class="sr-only">PINE</span>
+    <svg class="pn-word" viewBox="0 0 1820 524" aria-hidden="true">
+      <g class="lt" style="--i:0"><path d="M296.441 33.6136H31.1582V490.422H192.629V361.051L335.28 355.109C374.72 345.752 409.301 322.495 432.473 289.744C455.645 256.993 465.8 217.022 461.013 177.402C456.227 137.781 436.832 101.263 406.502 74.7627C376.171 48.263 337.012 33.6223 296.441 33.6136Z"/><path class="tree" d="M192.629 361.051H124.015L198.125 243.421H150.041L231.54 114.551L313.04 243.421H264.919L335.28 355.109Z"/></g>
+      <g class="lt" style="--i:1"><path d="M691.054 33.6136H529.62V490.351H691.054V33.6136Z"/></g>
+      <g class="lt" style="--i:2"><path d="M1123.52 33.6136V275.317L942.069 33.6136H780.598V490.351H942.069V248.648L1123.52 490.351H1284.96V33.6136H1123.52Z"/></g>
+      <g class="lt" style="--i:3"><path d="M1788.84 150.563V33.6136H1374.5V490.351H1788.84V373.401H1535.97V320.457H1737.52V203.507H1535.97V150.563H1788.84Z"/></g>
+    </svg>
+  </h1>
+  <p class="pn-lead">A cabins booking platform for simple, beautiful, zero-carbon buildings, for everyone.</p>
+</header>
+
+<!-- ===== Intro: the phone rises out of the rings, notes pop around it, the laptop lands under it ===== -->
+<section class="pn-intro" aria-label="Product overview">
+  <h2 class="pn-intro__h pn-up">Simple, beautiful, zero-carbon building, for everyone.</h2>
+  <div class="pn-rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img class="pn-phone" src="pn2/phone.webp" alt="PINE app: choosing trip dates in the calendar" width="1188" height="2618" decoding="async">
+  <p class="pn-tip pn-tip--a">WikiHouse components are digitally fabricated</p>
+  <p class="pn-tip pn-tip--b">As well as creating fewer emissions in production</p>
+  <figure class="pn-laptop"><img src="pn2/laptop.webp" alt="PINE website home page on a laptop" width="2366" height="1557" loading="lazy" decoding="async"></figure>
+  <span class="pn-down" aria-hidden="true"><svg viewBox="0 0 39 39"><path d="M20.7542 25.8185L29.3178 17.2549L31.5753 19.5123L19.1577 31.9298L6.74023 19.5123L8.99767 17.2549L17.5613 25.8185V6.38599H20.7542V25.8185Z" fill="currentColor"/></svg></span>
+</section>
+
+<!-- ===== Information architecture ===== -->
+<section class="pn-ia" aria-labelledby="ia-h">
+  <p class="pn-k pn-up">/ INFORMATION ARCHITECTURE</p>
+  <h2 class="pn-big" id="ia-h"><span class="pn-ln"><span>Two front doors,</span></span><span class="pn-ln"><span>one cabin.</span></span></h2>
+  <p class="pn-p pn-up">PINE lives in two places. The website sells the idea: the cabins, the WikiHouse system and the tech inside, with booking always one search away. The app takes over once you go: trips, door codes, the in-cabin store. Before drawing a single screen we mapped both, so every page has one job and every task has one path.</p>
+  <div class="pn-stats">
+    <div class="pn-stat pn-up" style="--d:0"><b data-count="9">9</b><span>website pages</span></div>
+    <div class="pn-stat pn-up" style="--d:1"><b data-count="5" data-plus="1">5 + 1</b><span>app tabs + cart</span></div>
+    <div class="pn-stat pn-up" style="--d:2"><b data-count="7">7</b><span>steps from home to booked</span></div>
+  </div>
+</section>
+
+<section class="pn-maps" aria-label="Sitemap, app structure and booking flow">
+
+  <!-- 01 website sitemap -->
+  <article class="pn-map pn-sm">
+    <header class="pn-map__head"><span class="pn-map__n">01</span><div><h3>Website sitemap</h3><p>Nine pages in three groups. Discover pulls you toward a place, Book &amp; shop turns interest into a stay, Company tells the story behind the cabins. The booking search bar lives on the home page and every area page.</p></div></header>
+    <div class="sm">
+      <div class="nd nd--entry sm__root"><b>Home — “Let’s build something together”</b><ul><li>Booking search bar</li><li>Area cards</li><li>About our cabins — WikiHouse teaser</li></ul></div>
+      <div class="sm__bus" aria-hidden="true"><i class="v"></i><i class="h"></i></div>
+      <div class="sm__cols">
+        <div class="sm__col" style="--c:0">
+          <span class="pill">DISCOVER</span><i class="stem" aria-hidden="true"></i>
+          <div class="sm__pages">
+            <div class="nd"><b>Locations</b><ul><li>US map of live cabins</li><li>Locations coming soon</li></ul></div>
+            <div class="nd"><b>Area page — Sleeping Bear Dunes</b><ul><li>All listings in the area</li><li>Excursions &amp; things to do</li></ul></div>
+            <div class="nd"><b>Individual cabin page</b><ul><li>How far funded</li><li>Items in cabin for purchase</li><li>Local things to do</li><li>Technology available<ul><li>Digital signs</li><li>Smart locks</li><li>In-cabin shopping</li></ul></li></ul></div>
+          </div>
+        </div>
+        <div class="sm__col" style="--c:1">
+          <span class="pill">BOOK &amp; SHOP</span><i class="stem" aria-hidden="true"></i>
+          <div class="sm__pages">
+            <div class="nd"><b>Store</b><ul><li>E-commerce catalogue</li><li>Cart icon in header</li></ul></div>
+            <div class="nd"><b>In-cabin shopping</b><ul><li>Full feature page</li><li>App screenshot</li></ul></div>
+          </div>
+        </div>
+        <div class="sm__col" style="--c:2">
+          <span class="pill">COMPANY</span><i class="stem" aria-hidden="true"></i>
+          <div class="sm__pages">
+            <div class="nd"><b>About</b><ul><li>About our cabins<ul><li>WikiHouse system</li><li>Badges</li></ul></li><li>About our technology<ul><li>In-cabin shopping · Locks</li><li>Digital signage</li><li>Welcome screen on the TV</li><li>Social media filters</li><li>Earn badges</li></ul></li></ul></div>
+            <div class="nd nd--ext"><b>WikiHouse</b><ul><li>wikihouse.cc/product</li></ul></div>
+            <div class="nd"><b>Contact</b><ul><li>Investor opportunities</li><li>Support</li><li>General questions</li></ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul class="pn-legend"><li><i class="k k--entry"></i>Entry point</li><li><i class="k k--page"></i>Page</li><li><i class="k k--ext"></i>External link</li></ul>
+  </article>
+
+  <!-- 02 app structure -->
+  <article class="pn-map pn-as">
+    <header class="pn-map__head"><span class="pn-map__n">02</span><div><h3>App structure</h3><p>Five tabs, one floating cart. Explore and Wishlists are for planning, Trips is where the cabin itself lives once you’ve booked: codes, temperature, the welcome screen. Store and the in-cabin camera share a tab because they sell the same shelf.</p></div></header>
+    <div class="as">
+      <div class="as__chrome">
+        <div class="tabbar" role="list">
+          <span class="tab is-on" role="listitem"><svg viewBox="0 0 26 26"><path d="M19.5002 11.9168C19.5002 16.105 16.105 19.5002 11.9168 19.5002C7.72867 19.5002 4.3335 16.105 4.3335 11.9168C4.3335 7.72867 7.72867 4.3335 11.9168 4.3335C16.105 4.3335 19.5002 7.72867 19.5002 11.9168Z"/><path d="M21.6667 21.6667L17.875 17.875"/></svg>Explore</span>
+          <span class="tab" role="listitem"><svg viewBox="0 0 26 26"><path d="M12.9998 21.6667C12.9998 21.6667 5.4165 16.9001 5.4165 10.8334C5.42646 9.95743 5.70168 9.10504 6.20587 8.38865C6.71006 7.67225 7.41954 7.1255 8.24075 6.82047C9.06196 6.51545 9.95634 6.46649 10.8059 6.68005C11.6555 6.89361 12.4205 7.35966 12.9998 8.01674C13.5792 7.35966 14.3441 6.89361 15.1937 6.68005C16.0433 6.46649 16.9377 6.51545 17.7589 6.82047C18.5801 7.1255 19.2896 7.67225 19.7938 8.38865C20.298 9.10504 20.5732 9.95743 20.5832 10.8334C20.5832 16.9001 12.9998 21.6667 12.9998 21.6667Z"/></svg>Wishlists</span>
+          <span class="tab" role="listitem"><svg viewBox="0 0 26 26"><path d="M3.25 11.9168L13 4.3335L22.75 11.9168V21.6668H3.25V11.9168Z"/><path d="M9.75 21.667V15.167H16.25V21.667"/></svg>Trips</span>
+          <span class="tab" role="listitem"><svg viewBox="0 0 26 26"><path d="M6.5 7.5835H19.5C21.2949 7.5835 22.75 9.03857 22.75 10.8335V18.4168C22.75 20.2118 21.2949 21.6668 19.5 21.6668H6.5C4.70507 21.6668 3.25 20.2118 3.25 18.4168V10.8335C3.25 9.03857 4.70507 7.5835 6.5 7.5835Z"/><path d="M16.7918 14.6252C16.7918 16.7192 15.0942 18.4168 13.0002 18.4168C10.9061 18.4168 9.2085 16.7192 9.2085 14.6252C9.2085 12.5311 10.9061 10.8335 13.0002 10.8335C15.0942 10.8335 16.7918 12.5311 16.7918 14.6252Z"/><path d="M8.6665 7.5835L10.2915 4.3335H15.7082L17.3332 7.5835"/></svg>Store</span>
+          <span class="tab" role="listitem"><svg viewBox="0 0 26 26"><path d="M17.3337 8.66683C17.3337 11.0601 15.3936 13.0002 13.0003 13.0002C10.6071 13.0002 8.66699 11.0601 8.66699 8.66683C8.66699 6.2736 10.6071 4.3335 13.0003 4.3335C15.3936 4.3335 17.3337 6.2736 17.3337 8.66683Z"/><path d="M4.3335 21.6667C5.9585 17.875 9.2085 16.25 13.0002 16.25C16.7918 16.25 20.0418 17.875 21.6668 21.6667"/></svg>Profile</span>
+        </div>
+        <div class="cartpill"><svg viewBox="0 0 26 26"><path d="M3.25 4.3335H5.41667L8.125 16.2502H20.0417L22.75 7.5835H7.04167"/><path d="M11.1585 21.1251C11.1585 21.9029 10.5279 22.5335 9.75013 22.5335C8.97233 22.5335 8.3418 21.9029 8.3418 21.1251C8.3418 20.3473 8.97233 19.7168 9.75013 19.7168C10.5279 19.7168 11.1585 20.3473 11.1585 21.1251Z"/><path d="M19.825 21.1251C19.825 21.9029 19.1944 22.5335 18.4166 22.5335C17.6388 22.5335 17.0083 21.9029 17.0083 21.1251C17.0083 20.3473 17.6388 19.7168 18.4166 19.7168C19.1944 19.7168 19.825 20.3473 19.825 21.1251Z"/></svg><span><b>Cart</b><small>Top right, on every tab</small></span></div>
+      </div>
+      <div class="as__bus" aria-hidden="true"><i class="v"></i><i class="h"></i></div>
+      <div class="as__cols">
+        <div class="as__col" style="--c:0"><span class="phase">PLAN</span>
+          <div class="nd"><b>Listing search</b><ul><li>Airbnb-style list + map</li><li>Search bar, dates, guests</li><li>Filters</li></ul></div><span class="arr" aria-hidden="true">↓</span>
+          <div class="nd"><b>Funding banner</b><ul><li>Units being funded</li><li>How fully funded each one is</li></ul></div><span class="arr" aria-hidden="true">↓</span>
+          <div class="nd"><b>Listing detail</b><ul><li>Items in cabin for purchase</li><li>Local things to do</li><li>Technology available</li><li>Book → booking flow</li></ul></div>
+        </div>
+        <div class="as__col" style="--c:1"><span class="phase">PLAN</span>
+          <div class="nd"><b>Saved cabins</b><ul><li>Hearted properties</li></ul></div><span class="arr" aria-hidden="true">↓</span>
+          <div class="nd"><b>Saved products</b><ul><li>Hearted store items</li><li>Move to cart</li></ul></div>
+        </div>
+        <div class="as__col" style="--c:2"><span class="phase">STAY</span>
+          <div class="nd"><b>Trips list</b><ul><li>Current &amp; upcoming</li><li>Past stays</li></ul></div><span class="arr" aria-hidden="true">↓</span>
+          <div class="nd"><b>Trip detail — your cabin</b><ul><li>Door unlock code</li><li>Unit temperature</li><li>Welcome screen on Apple TV</li><li>Unit signage</li><li>Products in this unit</li><li>Check in / Check out</li><li>Excursions &amp; things to do</li></ul></div>
+        </div>
+        <div class="as__col" style="--c:3"><span class="phase">SHOP</span>
+          <div class="nd"><b>Store</b><ul><li>Library items: homegoods, mugs, merch</li><li>Product page · add to cart</li></ul></div><span class="arr" aria-hidden="true">↓</span>
+          <div class="nd"><b>In-cabin camera</b><ul><li>Scan an item in the cabin</li><li>Buy it in one tap</li></ul></div>
+        </div>
+        <div class="as__col" style="--c:4"><span class="phase">ACCOUNT</span>
+          <div class="nd"><b>Profile</b><ul><li>Name &amp; profile info</li><li>Sign in · create account</li><li>Password recovery</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 03 booking flow -->
+  <article class="pn-map pn-bf">
+    <header class="pn-map__head"><span class="pn-map__n">03</span><div><h3>From home to booked</h3><p>The core journey in seven steps. Sign in sits before search so saved cabins, guests and cards follow you, with account creation and password recovery as side doors, not detours. Everything after search is one straight line to a confirmed stay.</p></div></header>
+    <div class="bf">
+      <div class="bf__side bf__side--top"><div class="st st--side"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M14 8C14 10.2091 12.2091 12 10 12C7.79086 12 6 10.2091 6 8C6 5.79086 7.79086 4 10 4C12.2091 4 14 5.79086 14 8Z"/><path d="M3 20C4.4 16.5 7 15 10 15C11.6 15 13 15.4 14.2 16.2M18 13V19M15 16H21"/></svg></span><b>Create account</b><small>Name, phone, verify code</small></div><span class="bf__tag">NEW USER</span></div>
+      <ol class="bf__row">
+        <li class="st st--acc" style="--k:0"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4L20 10.5V19C20 19.3978 19.842 19.7794 19.5607 20.0607C19.2794 20.342 18.8978 20.5 18.5 20.5H15V14.5H9V20.5H5.5C5.10218 20.5 4.72064 20.342 4.43934 20.0607C4.15804 19.7794 4 19.3978 4 19V10.5Z"/></svg></span><em>01</em><b>Home page</b><small>Search bar, area cards</small></li>
+        <li class="st st--acc" style="--k:1"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M16 8C16 10.2091 14.2091 12 12 12C9.79086 12 8 10.2091 8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8Z"/><path d="M4 20C5.5 16.5 8.5 15 12 15C15.5 15 18.5 16.5 20 20"/></svg></span><em>02</em><b>Sign in</b><small>Phone, email or Google</small></li>
+        <li class="st" style="--k:2"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M18 11C18 14.866 14.866 18 11 18C7.13401 18 4 14.866 4 11C4 7.13401 7.13401 4 11 4C14.866 4 18 7.13401 18 11Z"/><path d="M20 20L16.5 16.5"/></svg></span><em>03</em><b>Search</b><small>Where, dates, guests</small><p class="st__note">Search is reachable from Home and every Area page</p></li>
+        <li class="st" style="--k:3"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M4 7H14M18 7H20M4 17H6M10 17H20"/><path d="M18 7C18 8.10457 17.1046 9 16 9C14.8954 9 14 8.10457 14 7C14 5.89543 14.8954 5 16 5C17.1046 5 18 5.89543 18 7Z"/><path d="M10 17C10 18.1046 9.10457 19 8 19C6.89543 19 6 18.1046 6 17C6 15.8954 6.89543 15 8 15C9.10457 15 10 15.8954 10 17Z"/></svg></span><em>04</em><b>Filters</b><small>Price, area, tech, sleeps</small></li>
+        <li class="st" style="--k:4"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M5.5 4H9.5C10.3284 4 11 4.67157 11 5.5V9.5C11 10.3284 10.3284 11 9.5 11H5.5C4.67157 11 4 10.3284 4 9.5V5.5C4 4.67157 4.67157 4 5.5 4Z"/><path d="M14.5 4H18.5C19.3284 4 20 4.67157 20 5.5V9.5C20 10.3284 19.3284 11 18.5 11H14.5C13.6716 11 13 10.3284 13 9.5V5.5C13 4.67157 13.6716 4 14.5 4Z"/><path d="M5.5 13H9.5C10.3284 13 11 13.6716 11 14.5V18.5C11 19.3284 10.3284 20 9.5 20H5.5C4.67157 20 4 19.3284 4 18.5V14.5C4 13.6716 4.67157 13 5.5 13Z"/><path d="M14.5 13H18.5C19.3284 13 20 13.6716 20 14.5V18.5C20 19.3284 19.3284 20 18.5 20H14.5C13.6716 20 13 19.3284 13 18.5V14.5C13 13.6716 13.6716 13 14.5 13Z"/></svg></span><em>05</em><b>Search results</b><small>List + map, funding badge</small><p class="st__note">Funding progress shown on each result card</p></li>
+        <li class="st" style="--k:5"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M6.5 5.5H17.5C18.8807 5.5 20 6.61929 20 8V17.5C20 18.8807 18.8807 20 17.5 20H6.5C5.11929 20 4 18.8807 4 17.5V8C4 6.61929 5.11929 5.5 6.5 5.5Z"/><path d="M4 10H20M8.5 3.5V7.5M15.5 3.5V7.5"/></svg></span><em>06</em><b>Booking details</b><small>Dates, guests, add-ons, pay</small></li>
+        <li class="st st--done" style="--k:6"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M5 12.5L9.5 17L19 7.5"/></svg></span><em>07</em><b>Booking done</b><small>Confirmation, trip in app</small><p class="st__note">Trip appears in the app: codes, temperature, welcome screen</p></li>
+      </ol>
+      <div class="bf__side bf__side--bot"><span class="bf__tag">FORGOT PASSWORD</span><div class="st st--side"><span class="st__i"><svg viewBox="0 0 24 24"><path d="M7.5 10.5H16.5C17.8807 10.5 19 11.6193 19 13V18C19 19.3807 17.8807 20.5 16.5 20.5H7.5C6.11929 20.5 5 19.3807 5 18V13C5 11.6193 6.11929 10.5 7.5 10.5Z"/><path d="M8 10.5V8C8 6.93913 8.42143 5.92172 9.17157 5.17157C9.92172 4.42143 10.9391 4 12 4C13.0609 4 14.0783 4.42143 14.8284 5.17157C15.5786 5.92172 16 6.93913 16 8V10.5"/></svg></span><b>Password recovery</b><small>Reset link or one-time code</small></div></div>
+    </div>
+    <ul class="pn-legend"><li><i class="k k--acc"></i>Entry &amp; account</li><li><i class="k k--page"></i>Booking</li><li><i class="k k--entry"></i>Success</li><li><i class="k k--side"></i>Side door (optional)</li></ul>
+  </article>
+</section>
+
+<!-- ===== Logo: six tiles drop onto the table and settle at their own angles ===== -->
+<section class="pn-tiles" aria-label="PINE logo on light, dark and green">
+  <div class="pn-pile">
+    <img class="tl" style="--x:18.31%;--y:30.68%;--r:-5deg;--k:0;--sp:0.06" src="pn2/t1.webp" alt="PINE wordmark on white" loading="lazy" decoding="async">
+    <img class="tl" style="--x:49.80%;--y:30.68%;--r:-10deg;--k:1;--sp:-0.04" src="pn2/t2.webp" alt="PINE wordmark on dark blue" loading="lazy" decoding="async">
+    <img class="tl" style="--x:79.57%;--y:30.68%;--r:-15deg;--k:2;--sp:0.08" src="pn2/t3.webp" alt="PINE wordmark on green" loading="lazy" decoding="async">
+    <img class="tl" style="--x:77.82%;--y:65.80%;--r:30deg;--k:5;--sp:-0.06" src="pn2/t6.webp" alt="PINE symbol on dark blue" loading="lazy" decoding="async">
+    <img class="tl" style="--x:49.80%;--y:65.80%;--r:25deg;--k:4;--sp:0.03" src="pn2/t5.webp" alt="PINE symbol on white" loading="lazy" decoding="async">
+    <img class="tl" style="--x:20.81%;--y:65.80%;--r:20deg;--k:3;--sp:-0.08" src="pn2/t4.webp" alt="PINE symbol on green" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<!-- ===== Brand in the world, with the numbers behind WikiHouse ===== -->
+<section class="pn-brand" aria-label="Brand applications and WikiHouse numbers">
+  <figure class="bc bc--shirts"><img src="pn2/shirts.webp" alt="PINE t-shirts, white and dark blue" loading="lazy" decoding="async"></figure>
+  <div class="bc bc--chart ch-build">
+    <h3>Project build time</h3>
+    <span class="lb" style="top:calc(261*var(--u))">Brick</span>
+    <span class="hb" style="top:calc(309*var(--u));width:calc(480*var(--u))"><i style="width:50%;background:#8d93a3"></i><em>12-24 weeks</em></span>
+    <span class="lb" style="top:calc(397*var(--u))">Wikihouse</span>
+    <span class="hb" style="top:calc(445*var(--u));width:calc(240*var(--u))"><i style="width:50%;background:#4fa45c"></i><em>4-12 weeks</em></span>
+    <small>* The chassis itself should take 2-4 days</small>
+  </div>
+  <div class="bc bc--chart ch-carbon">
+    <h3>Upfront carbon cost</h3>
+    <span class="vb vb--up" style="left:calc(182.5*var(--u))"><i></i><em>30 T CO₂</em></span>
+    <span class="vb vb--down" style="left:calc(338*var(--u))"><i></i><em>-17 T CO₂</em></span>
+    <i class="ax" aria-hidden="true"></i>
+    <span class="lb" style="left:calc(216*var(--u));top:calc(552*var(--u))">Brick</span>
+    <span class="lb" style="left:calc(344*var(--u));top:calc(708*var(--u))">Wikihouse</span>
+  </div>
+  <figure class="bc bc--cap"><img src="pn2/cap.webp" alt="Green PINE cap" loading="lazy" decoding="async"></figure>
+  <figure class="bc bc--devices"><img src="pn2/devices.webp" alt="PINE on phone, laptop, watch and app icon" loading="lazy" decoding="async"></figure>
+  <figure class="bc bc--car"><img src="pn2/car.webp" alt="PINE livery on a car" loading="lazy" decoding="async"></figure>
+  <figure class="bc bc--mug"><img src="pn2/mug.webp" alt="PINE mug and business card" loading="lazy" decoding="async"></figure>
+  <div class="bc bc--chart ch-heat">
+    <h3>Annual space heating cost</h3>
+    <span class="col" style="left:calc(185*var(--u));top:calc(226*var(--u));height:calc(320*var(--u));--c:#8d93a3"><i></i><em>4200 kWh<br>£588</em></span>
+    <span class="col" style="left:calc(340.5*var(--u));top:calc(386*var(--u));height:calc(160*var(--u));--c:#4fa45c"><i></i><em>2000 kWh<br>£280</em></span>
+    <span class="lb lb--c" style="left:calc(243.5*var(--u));top:calc(559*var(--u))">Brick</span>
+    <span class="lb lb--c" style="left:calc(399*var(--u));top:calc(559*var(--u))">Wikihouse</span>
+  </div>
+</section>
+
+<!-- ===== Colours and type ===== -->
+<section class="pn-sys" aria-labelledby="sys-h">
+  <div class="pn-sys__card pn-col">
+    <h2 class="pn-big pn-big--l" id="sys-h"><span class="pn-ln"><span>Colors</span></span></h2>
+    <div class="cl">
+      <div class="cl__row" style="--dir:1"><b>Green</b><div class="cl__sw"><span style="--c:#4FA45C;--k:0"><em>#4FA45C</em></span><span style="--c:#71B36C;--k:1"><em>#71B36C</em></span><span style="--c:#76BB70;--k:2"><em>#76BB70</em></span><span style="--c:#7CC275;--k:3"><em>#7CC275</em></span><span style="--c:#82CA7A;--k:4"><em>#82CA7A</em></span></div></div>
+      <div class="cl__row" style="--dir:-1"><b>Darker Green</b><div class="cl__sw"><span style="--c:#439456;--k:0"><em>#439456</em></span><span style="--c:#66A666;--k:1"><em>#66A666</em></span><span style="--c:#6DAE6E;--k:2"><em>#6DAE6E</em></span><span style="--c:#74B775;--k:3"><em>#74B775</em></span><span style="--c:#7CBF7D;--k:4"><em>#7CBF7D</em></span></div></div>
+      <div class="cl__row" style="--dir:1"><b>Light Blue</b><div class="cl__sw"><span style="--c:#6CAAD8;--k:0"><em>#6CAAD8</em></span><span style="--c:#8BBDE4;--k:1"><em>#8BBDE4</em></span><span style="--c:#99C9EC;--k:2"><em>#99C9EC</em></span><span style="--c:#A7D4F4;--k:3"><em>#A7D4F4</em></span><span style="--c:#B5E0FC;--k:4"><em>#B5E0FC</em></span></div></div>
+      <div class="cl__row cl__row--dark" style="--dir:-1"><b>Dark Blue</b><div class="cl__sw"><span style="--c:#1C2647;--k:0"><em>#1C2647</em></span><span style="--c:#2D3960;--k:1"><em>#2D3960</em></span><span style="--c:#3D4C78;--k:2"><em>#3D4C78</em></span><span style="--c:#4D6192;--k:3"><em>#4D6192</em></span><span style="--c:#5D75AB;--k:4"><em>#5D75AB</em></span></div></div>
+    </div>
+  </div>
+  <div class="pn-sys__card pn-typo">
+    <h2 class="pn-big pn-big--l"><span class="pn-ln"><span>Typo.</span></span></h2>
+    <div class="ty">
+      <div class="ty__aa" aria-hidden="true">Aa</div>
+      <div class="ty__name"><b>Sora</b><span>SemiBold · Regular</span></div>
+      <ul class="ty__scale">
+        <li style="--s:42;--k:0"><em>42</em><span>Heading Reload</span></li>
+        <li style="--s:36;--k:1"><em>36</em><span>Heading Reload</span></li>
+        <li style="--s:28;--k:2"><em>28</em><span>Heading Reload</span></li>
+        <li style="--s:24;--k:3"><em>24</em><span>Heading New</span></li>
+        <li style="--s:18;--k:4"><em>18</em><span>Heading New</span></li>
+      </ul>
+      <p class="ty__sample">Simple, beautiful, zero-carbon building, for everyone.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Screens: the board leans in, then the two long pages scroll past each other ===== -->
+<section class="pn-board" aria-label="Website screens">
+  <figure class="pn-board__f"><img src="pn2/board.webp" alt="PINE website screens: home, cabin page and technology" loading="lazy" decoding="async"></figure>
+</section>
+
+<section class="pn-pages" aria-label="Home page and location page">
+  <div class="pn-pages__pin">
+    <figure class="pg pg--home"><div class="pg__view"><img src="pn2/home.webp" alt="PINE home page, full length" width="2205" height="7283" loading="lazy" decoding="async"></div></figure>
+    <figure class="pg pg--loc"><div class="pg__view"><img src="pn2/location.webp" alt="PINE location page, full length" width="2205" height="5265" loading="lazy" decoding="async"></div></figure>
+  </div>
+</section>
+
+<section class="pn-detail" aria-label="Cabin page with the booking card">
+  <div class="pn-detail__in">
+    <figure class="pn-detail__page"><img src="pn2/detail.webp" alt="PINE cabin page: Scofield Lakefront Cabin with Private Dock" width="2400" height="2044" loading="lazy" decoding="async"></figure>
+    <div class="bk" aria-label="Booking card">
+      <p class="bk__price"><b>$ 240</b><span>/Night</span></p>
+      <div class="bk__fund"><span>$14,420</span><span>$20,000</span><i><b></b></i></div>
+      <div class="bk__in2"><span class="bk__f"><small>Check-in</small>5/8/2022</span><span class="bk__f"><small>Check-Out</small>5/10/2022</span></div>
+      <div class="bk__f bk__f--g"><span>Guests</span><b>2</b><span class="bk__pm" aria-hidden="true">−&nbsp;+</span></div>
+      <p class="bk__r"><span>$240 x 2 nights</span><span>$480</span></p>
+      <p class="bk__r"><span>Cleaning fee</span><span>$40</span></p>
+      <p class="bk__r bk__r--t"><span>Total before taxes</span><span>$520</span></p>
+      <span class="bk__btn">Pre-Book Now</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== App: the screens run sideways while you scroll down ===== -->
+<section class="pn-app" aria-labelledby="app-h">
+  <div class="pn-app__pin">
+    <div class="pn-app__head">
+      <h2 class="pn-big pn-big--l" id="app-h"><span class="pn-ln"><span>App</span></span></h2>
+      <p class="pn-p pn-p--l pn-up">From the first swipe to the door code: search, dates, filters, pay, and the camera that turns anything in the cabin into a one-tap purchase.</p>
+    </div>
+    <div class="pn-app__track">
+      <img class="ap" src="pine/m-splash-s.webp" alt="Welcome screen" decoding="async">
+      <img class="ap" src="pine/m-home-s.webp" alt="Home" decoding="async">
+      <img class="ap" src="pine/m-search-s.webp" alt="Search" decoding="async">
+      <img class="ap" src="pine/m-where-s.webp" alt="Where to" decoding="async">
+      <img class="ap" src="pine/m-filter-s.webp" alt="Filters" decoding="async">
+      <img class="ap" src="pine/m-pay-s.webp" alt="Confirm and pay" decoding="async">
+      <img class="ap" src="pine/m-done-s.webp" alt="Booking confirmed" decoding="async">
+      <img class="ap" src="pine/m-ar-s.webp" alt="In-cabin camera" decoding="async">
+      <img class="ap" src="pine/m-menu-s.webp" alt="Menu" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- ===== Next ===== -->
+<a class="pn-next" href="almasika.html" data-pt="Almasika">
+  <span class="pn-next__k">Next project</span>
+  <span class="pn-next__t">Almasika</span>
+  <span class="pn-next__img" aria-hidden="true"><img src="almasika/hero.webp" alt="" loading="lazy" decoding="async"></span>
+</a>
+
+<!-- ===== Footer: swapped for footer v3 at build (patches/footer3-swap.js) ===== -->
+<section class="contact" id="contact" aria-label="Contact"></section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="pn2.js"></script>
+<script src="pt.js"></script>
+</body>
+</html>
