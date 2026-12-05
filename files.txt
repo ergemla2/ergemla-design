@@ -152,3 +152,16 @@ pn2/board.webp
 pn2/home.webp
 pn2/location.webp
 pn2/detail.webp
+pn2/a-welcome.webp
+pn2/a-home.webp
+pn2/a-search.webp
+pn2/a-where.webp
+pn2/a-dates.webp
+pn2/a-results.webp
+pn2/a-pay.webp
+pn2/a-done.webp
+pn2/a-scan.webp
+pn2/a-found.webp
+pn2/a-cart.webp
+pn2/a-menu.webp
+pn2/a-profile.webp
