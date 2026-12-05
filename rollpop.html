@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rollpop Case Study</title>
-<meta name="description" content="Rollpop case study: brand identity, mascot, design system and product UI for a crypto casino, on web and mobile."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#131718">
+<meta name="description" content="Rollpop case study: brand identity, mascot, design system and product UI for a crypto casino, on web and mobile."><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0c0c0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>html.pt-in body::before{content:"";position:fixed;inset:0;z-index:999;background:#1c1c19}</style><script>try{if(sessionStorage.getItem("pt"))document.documentElement.classList.add("pt-in")}catch(e){}</script>
 <link rel="stylesheet" href="base.css">
-<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@300;400;600;700&family=Stack+Sans+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200;300;400;500;600;700&family=Stack+Sans+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="igaming.css">
 <link rel="stylesheet" href="rollpop.css">
+<link rel="stylesheet" href="rp2.css">
 </head>
-<body class="rp-page">
-<a class="logo" href="index.html">ergemla.design ©</a>
+<body class="rp-page r2">
+<a class="logo" href="index.html">ergemla.design © <span class="logo__crumb">/ IGAMING</span></a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span><span></span><span class="sr-only">Open menu</span></button>
 <div class="menu" id="menu" aria-label="Menu">
   <div class="menu__meta"><span>Index</span><span class="menu__clock" aria-label="Local time in Tbilisi">Tbilisi <b>--:--</b> GMT+4</span></div>
@@ -35,170 +36,117 @@
 
 <main id="top">
 
-<!-- ===== Hero ===== -->
-<header class="rp-hero" data-tone="dark">
-  <span class="rp-k rv">(Case study · 2026)</span>
-  <h1 class="rp-title" aria-label="Rollpop"><span>R</span><span>o</span><span>l</span><span>l</span><span>p</span><span>o</span><span>p</span></h1>
-  <div class="rp-hero__row">
-    <p class="rp-hero__lead rv">A crypto casino that smiles back. Brand, mascot, design system and the product itself, on web and mobile.</p>
-    <dl class="rp-meta rv">
-      <div><dt>Client</dt><dd>Rollpop</dd></div>
-      <div><dt>Year</dt><dd>2026</dd></div>
-      <div><dt>Role</dt><dd>Brand, design system, UI/UX</dd></div>
-      <div><dt>Platform</dt><dd>Web &amp; mobile</dd></div>
-    </dl>
+<!-- ===== Hero: meta, wordmark that rolls and pops in, two devices with the symbol between them ===== -->
+<header class="r2-hero" data-tone="dark">
+  <dl class="r2-meta">
+    <div><dt>Client</dt><dd>Rollpop</dd></div>
+    <div><dt>Role</dt><dd>Brand, design system, UI/UX</dd></div>
+    <div><dt>Platform</dt><dd>Web &amp; mobile</dd></div>
+    <div><dt>Year</dt><dd>2026</dd></div>
+  </dl>
+  <h1 class="r2-h1"><svg class="r2-word" viewBox="0 0 1820 287" role="img" aria-label="Rollpop">
+  <defs><clipPath id="r2clip"><rect x="-40" y="-60" width="1900" height="360"/></clipPath></defs>
+  <g clip-path="url(#r2clip)">
+  <g class="ch ch--rise" style="--i:0"><path d="M54.223 7.63696H0V274.934H84.0075V190.926H95.5903L143.195 274.934H240.567L176.609 178.996C193.057 171.113 205.084 160.324 212.692 146.631C220.583 132.63 224.529 116.847 224.529 99.2815C224.529 81.4617 220.583 65.6785 212.692 51.9318C205.055 38.1852 192.963 27.366 176.416 19.4744C160.123 11.5828 138.867 7.63696 112.646 7.63696H84.0075H54.223ZM84.0075 78.2796H105.009C112.137 78.2796 117.992 79.2979 122.575 81.3344C127.157 83.1164 130.593 85.9167 132.885 89.7352C135.43 93.2992 136.703 97.7541 136.703 103.1C136.703 108.191 135.43 112.646 132.885 116.465C130.593 120.283 127.157 123.211 122.575 125.247C117.992 127.029 112.137 127.92 105.009 127.92H84.0075V78.2796Z"/></g>
+  <g class="ch ch--roll" style="--i:1"><path d="M341.069 141.285C341.069 154.268 343.487 165.724 348.324 175.652C353.161 185.58 360.034 193.345 368.944 198.945C377.854 204.291 388.546 206.964 401.02 206.964C413.493 206.964 424.185 204.291 433.095 198.945C442.005 193.345 448.878 185.58 453.715 175.652C458.552 165.724 460.97 154.268 460.97 141.285C460.97 128.048 458.679 116.592 454.097 106.919C449.515 96.9905 442.769 89.3534 433.859 84.0075C425.204 78.407 414.257 75.6067 401.02 75.6067C388.546 75.6067 377.854 78.407 368.944 84.0075C360.034 89.3534 353.161 96.9905 348.324 106.919C343.487 116.592 341.069 128.048 341.069 141.285ZM252.097 141.285C252.097 119.902 255.916 100.554 263.553 83.2438C271.19 65.9331 281.754 51.0409 295.246 38.5671C308.739 26.0932 324.522 16.5469 342.596 9.92817C360.671 3.30939 380.145 0 401.02 0C422.403 0 442.132 3.30939 460.207 9.92817C478.281 16.5469 494.064 26.0932 507.556 38.5671C521.048 51.0409 531.486 65.9331 538.868 83.2438C546.251 100.554 549.942 119.902 549.942 141.285C549.942 162.669 546.251 182.271 538.868 200.091C531.74 217.656 521.558 232.93 508.32 245.913C495.083 258.896 479.299 268.824 460.97 275.697C442.896 282.825 422.912 286.389 401.02 286.389C379.127 286.389 359.016 282.825 340.687 275.697C322.613 268.824 306.957 258.896 293.719 245.913C280.482 232.93 270.172 217.656 262.789 200.091C255.661 182.271 252.097 162.669 252.097 141.285Z"/></g>
+  <g class="ch ch--rise" style="--i:2"><path d="M588.067 7.63696H672.075V204.291H780.903V274.934H588.067V7.63696Z"/></g>
+  <g class="ch ch--rise" style="--i:3"><path d="M807.707 7.63696H891.714V204.291H1000.54V274.934H807.707V7.63696Z"/></g>
+  <g class="ch ch--pop" style="--i:4"><path d="M1081.57 7.63696H1027.35V274.934H1111.35V190.926H1132.36C1158.58 190.926 1179.83 187.235 1196.13 179.852C1212.67 172.47 1224.76 161.905 1232.4 148.159C1240.29 134.412 1244.24 118.12 1244.24 99.2815C1244.24 80.1889 1240.29 63.8965 1232.4 50.4044C1224.76 36.6577 1212.67 26.0932 1196.13 18.7107C1179.83 11.3282 1158.58 7.63696 1132.36 7.63696H1111.35H1081.57ZM1111.35 124.102V74.4611H1132.36C1142.79 74.4611 1150.68 76.6249 1156.03 80.9526C1161.38 85.2803 1164.05 91.3899 1164.05 99.2815C1164.05 107.173 1161.38 113.283 1156.03 117.61C1150.68 121.938 1142.79 124.102 1132.36 124.102H1111.35Z"/></g>
+  <g class="ch ch--pop ch--face" style="--i:5"><path fill-rule="evenodd" d="M1267.14 141.285C1267.14 119.902 1270.96 100.554 1278.59 83.2438C1286.23 65.9331 1296.8 51.0409 1310.29 38.5671C1323.78 26.0932 1339.56 16.5469 1357.64 9.92817C1375.71 3.30939 1395.19 0 1416.06 0C1437.44 0 1457.17 3.30939 1475.25 9.92817C1493.32 16.5469 1509.1 26.0932 1522.6 38.5671C1536.09 51.0409 1546.53 65.9331 1553.91 83.2438C1561.29 100.554 1564.98 119.902 1564.98 141.285C1564.98 162.669 1561.29 182.271 1553.91 200.091C1546.78 217.656 1536.6 232.93 1523.36 245.913C1510.12 258.896 1494.34 268.824 1476.01 275.697C1457.94 282.825 1437.95 286.389 1416.06 286.389C1394.17 286.389 1374.06 282.825 1355.73 275.697C1337.65 268.824 1322 258.896 1308.76 245.913C1295.52 232.93 1285.21 217.656 1277.83 200.091C1270.7 182.271 1267.14 162.669 1267.14 141.285ZM1368.3 127.284C1385.88 127.284 1400.12 113.037 1400.12 95.4631C1400.12 77.8888 1385.88 63.642 1368.3 63.642C1350.73 63.642 1336.48 77.8888 1336.48 95.4631C1336.48 113.037 1350.73 127.284 1368.3 127.284ZM1495.59 190.926C1495.59 208.5 1481.34 222.747 1463.77 222.747C1446.19 222.747 1431.95 208.5 1431.95 190.926C1431.95 173.352 1446.19 159.105 1463.77 159.105C1481.34 159.105 1495.59 173.352 1495.59 190.926Z"/>
+    <circle class="dot" style="--d:0" cx="1368.3" cy="95.46" r="33"/><circle class="dot" style="--d:1" cx="1463.77" cy="190.93" r="33"/></g>
+  <g class="ch ch--pop" style="--i:6"><path d="M1657.33 7.63696H1603.11V274.934H1687.12V190.926H1708.12C1734.34 190.926 1755.59 187.235 1771.89 179.852C1788.43 172.47 1800.53 161.905 1808.16 148.159C1816.05 134.412 1820 118.12 1820 99.2815C1820 80.1889 1816.05 63.8965 1808.16 50.4044C1800.53 36.6577 1788.43 26.0932 1771.89 18.7107C1755.59 11.3282 1734.34 7.63696 1708.12 7.63696H1687.12H1657.33ZM1687.12 124.102V74.4611H1708.12C1718.55 74.4611 1726.45 76.6249 1731.79 80.9526C1737.14 85.2803 1739.81 91.3899 1739.81 99.2815C1739.81 107.173 1737.14 113.283 1731.79 117.61C1726.45 121.938 1718.55 124.102 1708.12 124.102H1687.12Z"/></g>
+  </g>
+</svg></h1>
+  <p class="r2-lead">A crypto casino that smiles back. Brand, mascot, design system and the product itself, on web and mobile.</p>
+  <div class="r2-duo">
+    <figure class="r2-card r2-card--phone" data-par="-0.05"><img src="rp2/hero-phone.webp" alt="Rollpop on an iPhone: home screen with a welcome offer and Rollpop Originals" width="1500" height="1500" decoding="async"></figure>
+    <figure class="r2-card r2-card--mac" data-par="0.05"><img src="rp2/hero-mac.webp" alt="Rollpop on a MacBook: the desktop home page" width="1500" height="1500" decoding="async"></figure>
+    <div class="r2-badge" aria-hidden="true"><div class="r2-badge__in"><svg viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="r2g" x1="26.34" y1="228.45" x2="194.56" y2="3.35" gradientUnits="userSpaceOnUse"><stop stop-color="#C5FF65"/><stop offset=".33" stop-color="#4BFFAE"/><stop offset=".54" stop-color="#46D2FF"/><stop offset=".77" stop-color="#9770FF"/><stop offset="1" stop-color="#E986FF"/></linearGradient></defs>
+<path fill="#14131A" d="M96.6312 19.9758C109.883 14.2389 124.469 15.6793 136.403 21.6897C148.127 27.5943 156.773 37.4473 162.39 45.2205C164.962 48.7788 167.663 52.9243 169.168 55.1147C170.823 57.5245 171.777 58.7134 172.366 59.3326L172.598 59.5653L172.602 59.5687C172.744 59.7036 173.362 60.4829 178.456 61.5824L179.535 61.8059L179.539 61.807C185.399 62.9795 196.832 64.7581 207.404 69.4367L207.406 69.4378C218.145 74.192 229.494 82.6946 235.464 95.3906L235.744 95.9984L235.746 96.0018L236.024 96.6312C241.761 109.883 240.321 124.469 234.311 136.403C228.406 148.128 218.551 156.774 210.778 162.391C207.22 164.963 203.075 167.663 200.885 169.168C198.131 171.06 196.973 172.035 196.435 172.598L196.431 172.602C196.286 172.754 195.41 173.45 194.194 179.535V179.539C193.021 185.399 191.242 196.832 186.563 207.404L186.562 207.406C181.732 218.316 173.034 229.855 160.001 235.744L159.998 235.746C146.58 241.805 131.72 240.417 119.596 234.311C107.872 228.406 99.2252 218.551 93.6083 210.778V210.777C91.0371 207.219 88.3362 203.075 86.8316 200.885C84.9397 198.131 83.965 196.973 83.4017 196.435L83.3971 196.431C83.2454 196.286 82.5464 195.409 76.4642 194.194H76.4608C70.6003 193.021 59.1675 191.242 48.5957 186.563L48.5935 186.562C37.6841 181.732 26.1455 173.034 20.2563 160.001L20.2541 159.998C14.1944 146.58 15.5839 131.72 21.6897 119.596C27.5947 107.872 37.4482 99.2252 45.2217 93.6083C48.7798 91.037 52.9245 88.3364 55.1147 86.8316C57.8688 84.9395 59.0281 83.965 59.5653 83.4017L59.5687 83.3971C59.7132 83.2459 60.5897 82.5494 61.8059 76.4642L61.807 76.4608C62.9795 70.6003 64.7581 59.1674 69.4367 48.5958L69.4378 48.5935C74.2675 37.6841 82.9657 26.1455 95.9984 20.2563L96.0018 20.2541L96.6312 19.9758Z"/>
+<path fill="#FFFDF8" d="M217.625 128C213.686 135.822 206.619 142.347 199.836 147.248C193.054 152.15 186.844 155.584 182.915 159.705C178.984 163.825 177.266 168.91 175.874 175.874C174.481 182.836 173.106 191.648 169.479 199.843C165.851 208.039 159.877 215.299 152.308 218.719C144.739 222.138 135.822 221.564 128 217.625C120.178 213.686 113.653 206.619 108.751 199.836C103.85 193.054 100.415 186.844 96.2947 182.915C92.1751 178.984 87.0898 177.266 80.1262 175.874C73.1638 174.481 64.3522 173.106 56.1566 169.479C47.961 165.851 40.7009 159.877 37.2808 152.308C33.8619 144.739 34.4356 135.822 38.3748 128C42.3141 120.178 49.3806 113.653 56.1638 108.751C62.9459 103.85 69.1555 100.415 73.0851 96.2947C77.0159 92.1751 78.7344 87.0898 80.1262 80.1262C81.5191 73.1638 82.8939 64.3522 86.5209 56.1566C90.1492 47.961 96.1228 40.7009 103.692 37.2808C111.261 33.8619 120.178 34.4356 128 38.3748C135.822 42.3141 142.347 49.3806 147.248 56.1638C152.15 62.9459 155.584 69.1555 159.705 73.0851C163.825 77.0159 168.91 78.7344 175.874 80.1262C182.836 81.5191 191.648 82.8939 199.843 86.5209C208.039 90.1492 215.299 96.1228 218.719 103.692C222.138 111.261 221.564 120.178 217.625 128Z"/>
+<g class="r2-face"><path class="eye" fill="#14131A" d="M96.6133 144C103.241 144 108.613 135.046 108.613 124C108.613 112.954 103.241 104 96.6133 104C89.9859 104 84.6133 112.954 84.6133 124C84.6133 135.046 89.9859 144 96.6133 144Z"/>
+<path fill="#14131A" d="M149.37 104.018C158.438 103.651 166.656 108.804 172.613 116.62L164.598 123.925C160.121 118.051 154.774 115.216 149.756 115.419C144.848 115.618 138.915 118.783 133.295 128L124.613 121.672C131.515 110.353 140.191 104.39 149.37 104.018Z"/>
+<path fill="#14131A" d="M128.613 168C135.241 168 140.613 162.627 140.613 156C140.613 149.373 135.241 144 128.613 144C121.986 144 116.613 149.373 116.613 156C116.613 162.627 121.986 168 128.613 168Z"/></g></svg></div></div>
   </div>
 </header>
 
-<!-- the logged-in home page, scrolling inside a browser as you scroll the page -->
-<section class="rp-show" aria-label="Rollpop home page">
-  <div class="rp-show__pin">
-    <div class="rp-browser">
-      <div class="rp-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>rollpop.com</span></div>
-      <div class="rp-browser__screen"><img class="rp-scroll" src="rollpop/home.webp" alt="Rollpop home page for a signed-in player: promotions, live wins, Rollpop Originals, popular games, top matches, staking and tournaments" width="1600" height="2867" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Summary ===== -->
-<section class="rp-sum">
-  <p class="rp-big rv">Crypto casinos tend to look alike: navy, neon and a wall of numbers that never stops moving. Rollpop wanted to be the friendly one in the room without looking any less serious about people’s money.</p>
+<!-- ===== The problem, read word by word ===== -->
+<section class="r2-sum">
+  <p class="r2-big" data-words>Crypto casinos tend to look alike: navy, neon and a wall of numbers that never stops moving. Rollpop wanted to be the friendly one in the room without looking any less serious about people’s money.</p>
 </section>
 
 <!-- ===== The brief ===== -->
-<section class="rp-split">
-  <h2 class="rp-h rv">The brief</h2>
-  <div class="rp-copy">
-    <p class="rv">Build a casino brand from nothing and the product to carry it: a home lobby, originals, slots, live casino, sports, promotions, wallet and the whole sign-up and sign-in journey.</p>
-    <p class="rv">Two rules came with it. Players had to find a game, top up and get playing in seconds, and every screen that touches money had to feel calm, clear and honest.</p>
+<section class="r2-brief">
+  <span class="r2-brief__line" aria-hidden="true"></span>
+  <div class="r2-brief__in">
+    <h2 class="r2-h2 r2-up">The brief</h2>
+    <p class="r2-p r2-up">Build a casino brand from nothing and the product to carry it: a home lobby, originals, slots, live casino, sports, promotions, wallet and the whole sign-up and sign-in journey.</p>
+    <p class="r2-p r2-up">Two rules came with it. Players had to find a game, top up and get playing in seconds, and every screen that touches money had to feel calm, clear and honest.</p>
   </div>
 </section>
 
 <!-- ===== The idea ===== -->
-<section class="rp-idea">
-  <span class="rp-k rv">(The idea)</span>
-  <p class="rp-tag rv">Play loud.<br>Stay clear.</p>
-  <div class="rp-split rp-split--flat">
-    <span></span>
-    <div class="rp-copy">
-      <p class="rv">The fun lives in the edges: a mascot, bright game art, a big-win moment that really lands. The middle stays quiet: graphite surfaces, one action colour and plain words wherever there’s a balance, a fee or a decision.</p>
-      <p class="rv">That split runs through everything, from the logo to the last confirmation modal.</p>
+<section class="r2-idea">
+  <h2 class="r2-tag"><span class="r2-tag__l r2-tag__l--y"><span><b class="r2-ring">Play<svg viewBox="0 0 309 145" aria-hidden="true"><ellipse cx="154.5" cy="72.5" rx="151" ry="69" pathLength="1"/></svg></b> loud.</span></span><span class="r2-tag__l"><span>Stay clear.</span></span></h2>
+  <p class="r2-p r2-p--c r2-up">The fun lives in the edges: a mascot, bright game art, a big-win moment that really lands. The middle stays quiet: graphite surfaces, one action colour and plain words wherever there’s a balance, a fee or a decision. That split runs through everything, from the logo to the last confirmation modal.</p>
+</section>
+
+<!-- ===== Three chapters that stack as you scroll ===== -->
+<section class="r2-stack" aria-label="Brand">
+  <article class="r2-chap" style="--k:0">
+    <span class="r2-chap__n" aria-hidden="true">01</span>
+    <div class="r2-chap__txt"><h3>A star with a face</h3><p>The symbol is a soft four-point star that doubles as a character. Rounded, but not bubbly, so it holds up next to a balance sheet. It comes as a full lockup, a symbol and a wordmark, in four colourways and five sizes.</p></div>
+    <figure class="r2-chap__vis"><img src="rp2/ch-logo.webp" alt="The Rollpop lockup with the star symbol and wordmark" width="1680" height="1680" loading="lazy" decoding="async"></figure>
+  </article>
+  <article class="r2-chap" style="--k:1">
+    <span class="r2-chap__n" aria-hidden="true">02</span>
+    <div class="r2-chap__txt"><h3>Meet the mascot</h3><p>The star got arms, legs and a lot of opinions. Fourteen poses cover promotions, empty states and celebrations, so the brand can cheer for a player without a single extra word.</p></div>
+    <figure class="r2-chap__vis r2-chap__vis--vid"><video src="rp2/mascot.mp4" poster="rp2/mascot.jpg" muted loop playsinline preload="metadata" aria-label="The Rollpop mascot juggling and fanning playing cards"></video></figure>
+  </article>
+  <article class="r2-chap" style="--k:2">
+    <span class="r2-chap__n" aria-hidden="true">03</span>
+    <div class="r2-chap__txt"><h3>Graphite, not navy</h3><p>A cool, near-neutral charcoal for every surface. Each layer steps up one shade, from page to sidebar to card to hover, so depth reads by colour alone. Violet is the only action colour; green and red are kept for wins and losses.</p></div>
+    <figure class="r2-chap__vis r2-pal" aria-label="Graphite palette from 950 to 50 with token names and where each is used"><div class="pal__row" style="--dir:1;--off:-123"><div class="sw"><div class="sw__c" style="background:#0D1013"><span>Aa</span></div><div class="sw__m"><p><b>graphite/950</b><i>#0D1013</i></p><em>bg/sunken</em><small>Inputs, search, progress tracks</small></div></div><div class="sw"><div class="sw__c" style="background:#13171B"><span>Aa</span></div><div class="sw__m"><p><b>graphite/900</b><i>#13171B</i></p><em>bg/app</em><small>Page background</small></div></div><div class="sw"><div class="sw__c" style="background:#171B20"><span>Aa</span></div><div class="sw__m"><p><b>graphite/850</b><i>#171B20</i></p><em>—</em><small>Spare in-between shade: sticky bars, modal backdrops</small></div></div><div class="sw"><div class="sw__c" style="background:#1A1F24"><span>Aa</span></div><div class="sw__m"><p><b>graphite/800</b><i>#1A1F24</i></p><em>bg/surface</em><small>Sidebar, header, panels</small></div></div></div><div class="pal__row" style="--dir:-1;--off:-313"><div class="sw"><div class="sw__c" style="background:#242A2F"><span>Aa</span></div><div class="sw__m"><p><b>graphite/700</b><i>#242A2F</i></p><em>bg/raised · border/subtle</em><small>Cards, tile footers, list rows</small></div></div><div class="sw"><div class="sw__c" style="background:#2E363C"><span>Aa</span></div><div class="sw__m"><p><b>graphite/600</b><i>#2E363C</i></p><em>bg/hover · border/default</em><small>Hover fills, default borders, icon buttons</small></div></div><div class="sw"><div class="sw__c" style="background:#364047"><span>Aa</span></div><div class="sw__m"><p><b>graphite/500</b><i>#364047</i></p><em>border/strong</em><small>Pills, chips, key hints, strong dividers</small></div></div><div class="sw"><div class="sw__c" style="background:#4C5761"><span>Aa</span></div><div class="sw__m"><p><b>graphite/400</b><i>#4C5761</i></p><em>text/disabled</em><small>Disabled text and icons</small></div></div></div><div class="pal__row" style="--dir:1;--off:-123"><div class="sw sw--light"><div class="sw__c" style="background:#788694"><span>Aa</span></div><div class="sw__m"><p><b>graphite/300</b><i>#788694</i></p><em>text/muted</em><small>Captions, timestamps, helper text</small></div></div><div class="sw sw--light"><div class="sw__c" style="background:#9FAFBF"><span>Aa</span></div><div class="sw__m"><p><b>graphite/200</b><i>#9FAFBF</i></p><em>text/secondary · icon/default</em><small>Secondary text, section labels, icons</small></div></div><div class="sw sw--light"><div class="sw__c" style="background:#D0D8E0"><span>Aa</span></div><div class="sw__m"><p><b>graphite/100</b><i>#D0D8E0</i></p><em>—</em><small>Light-mode surfaces (future)</small></div></div><div class="sw sw--light"><div class="sw__c" style="background:#EEF1F4"><span>Aa</span></div><div class="sw__m"><p><b>graphite/50</b><i>#EEF1F4</i></p><em>—</em><small>Light-mode background (future)</small></div></div></div></figure>
+  </article>
+</section>
+
+<!-- ===== Components ===== -->
+<section class="r2-sys">
+  <div class="r2-sys__head">
+    <h2 class="r2-tag r2-tag--l"><span class="r2-tag__l r2-tag__l--y"><span><b class="r2-ring">One<svg viewBox="0 0 309 145" aria-hidden="true"><ellipse cx="154.5" cy="72.5" rx="151" ry="69" pathLength="1"/></svg></b> system,</span></span><span class="r2-tag__l"><span>every screen</span></span></h2>
+    <p class="r2-p r2-up">Buttons, inputs, security codes, wallet controls, game tiles, modals and a full icon set, all built on the same tokens. Every component has its states designed, from hover to disabled to loading, so nothing gets invented on the fly.</p>
+  </div>
+  <div class="cb"><figure class="cb__i" style="left:0.000%;top:0.000%;width:73.446%;--sp:0.02;--k:0"><img src="rp2/c-input.webp" alt="Text inputs in default, focus, error and disabled states" width="2600" height="312" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:76.271%;top:0.000%;width:23.729%;--sp:0.08;--k:1"><img src="rp2/c-modal.webp" alt="Win modal with a mascot and a collect button" width="840" height="1076" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:0.000%;top:15.940%;width:48.023%;--sp:-0.04;--k:2"><img src="rp2/c-buttons.webp" alt="Buttons: primary, secondary, ghost, success and danger, in two sizes and three states" width="1700" height="864" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:50.847%;top:15.940%;width:22.599%;--sp:0.06;--k:3"><img src="rp2/c-card2.webp" alt="Challenge card with prize, timer and progress" width="800" height="296" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:50.847%;top:32.550%;width:22.599%;--sp:0.06;--k:4"><img src="rp2/c-notif1.webp" alt="Notification item" width="800" height="232" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:50.847%;top:46.477%;width:22.599%;--sp:0.06;--k:5"><img src="rp2/c-bonus2.webp" alt="Bonuses panel" width="800" height="888" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:50.847%;top:87.919%;width:22.599%;--sp:0.06;--k:6"><img src="rp2/c-notif2.webp" alt="Compact notification item" width="800" height="168" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:0.000%;top:56.376%;width:22.599%;--sp:-0.08;--k:7"><img src="rp2/c-tourn.webp" alt="Tournament card with countdown ring and progress" width="800" height="524" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:25.424%;top:56.376%;width:22.599%;--sp:0.02;--k:8"><img src="rp2/c-bonus1.webp" alt="Bonuses panel with claimable rewards" width="800" height="1040" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:0.000%;top:82.550%;width:22.599%;--sp:-0.08;--k:9"><img src="rp2/c-card1.webp" alt="Challenge card" width="800" height="296" loading="lazy" decoding="async"></figure><figure class="cb__i" style="left:76.271%;top:49.329%;width:23.729%;--sp:0.1;--k:10"><img src="rp2/c-npanel.webp" alt="Notifications panel" width="840" height="944" loading="lazy" decoding="async"></figure></div>
+</section>
+
+<!-- ===== Desktop: the whole home page scrolls inside the frame ===== -->
+<section class="r2-desk" aria-label="Rollpop desktop home page">
+  <div class="r2-desk__pin">
+    <div class="r2-desk__frame">
+      <div class="r2-desk__view"><img class="r2-desk__page" src="rp2/desk-scroll.webp" alt="The full Rollpop desktop home page: welcome offers, live wins, Rollpop Originals, popular games, top matches, crypto staking, tournaments and the footer" width="2400" height="4273" decoding="async"></div>
+      <img class="r2-desk__side" src="rp2/desk-sidebar.webp" alt="" width="632" height="1778" decoding="async">
+      <div class="r2-desk__bar" aria-hidden="true"><i></i></div>
     </div>
   </div>
 </section>
 
-<!-- ===== Identity ===== -->
-<section class="rp-chap">
-  <div class="rp-chap__head">
-    <span class="rp-n">01</span>
-    <h2 class="rp-h rv">A star with a face</h2>
-    <p class="rp-copy__p rv">The symbol is a soft four-point star that doubles as a character. Rounded, but not bubbly, so it holds up next to a balance sheet. It comes as a full lockup, a symbol and a wordmark, in four colourways and five sizes.</p>
-  </div>
-  <figure class="rp-fig rv"><img src="rollpop/logo.webp" alt="Rollpop logo system: lockups, symbol and wordmark in four colourways and five sizes" width="1709" height="1422" loading="lazy" decoding="async"></figure>
-</section>
-
-<section class="rp-chap">
-  <div class="rp-chap__head">
-    <span class="rp-n">02</span>
-    <h2 class="rp-h rv">Meet the mascot</h2>
-    <p class="rp-copy__p rv">The star got arms, legs and a lot of opinions. Fourteen poses cover promotions, empty states and celebrations, so the brand can cheer for a player without a single extra word.</p>
-  </div>
-  <figure class="rp-fig rp-fig--drift rv"><img src="rollpop/mascot.webp" alt="Fourteen mascot poses: dealing cards, rolling dice, holding chips, lifting a trophy, playing football and basketball" width="1730" height="1260" loading="lazy" decoding="async"></figure>
-</section>
-
-<section class="rp-chap">
-  <div class="rp-chap__head">
-    <span class="rp-n">03</span>
-    <h2 class="rp-h rv">Graphite, not navy</h2>
-    <p class="rp-copy__p rv">A cool, near-neutral charcoal for every surface. Each layer steps up one shade, from page to sidebar to card to hover, so depth reads by colour alone. Violet is the only action colour; green and red are kept for wins and losses.</p>
-  </div>
-  <figure class="rp-fig rv"><img src="rollpop/palette.webp" alt="Graphite surface palette from 950 to 50 with token names and usage" width="1440" height="1098" loading="lazy" decoding="async"></figure>
-</section>
-
-<!-- ===== System ===== -->
-<section class="rp-band">
-  <div class="rp-split">
-    <h2 class="rp-h rv">One system, every screen</h2>
-    <div class="rp-copy">
-      <p class="rv">Buttons, inputs, security codes, wallet controls, game tiles, modals and a full icon set, all built on the same tokens. Every component has its states designed, from hover to disabled to loading, so nothing gets invented on the fly.</p>
-    </div>
-  </div>
-  <div class="rp-grid">
-    <figure class="rp-fig rp-fig--a rv"><img src="rollpop/buttons.webp" alt="Button components in all sizes and states" width="1736" height="1148" loading="lazy" decoding="async"></figure>
-    <figure class="rp-fig rp-fig--b rv"><img src="rollpop/inputs.webp" alt="Inputs and forms: text fields, selects, search and validation states" width="1760" height="1467" loading="lazy" decoding="async"></figure>
-    <figure class="rp-fig rp-fig--c rv"><img src="rollpop/controls.webp" alt="Controls, status chips and wallet components" width="1808" height="874" loading="lazy" decoding="async"></figure>
-  </div>
-</section>
-
-<!-- ===== Lobby ===== -->
-<section class="rp-chap">
-  <div class="rp-chap__head">
-    <span class="rp-n">04</span>
-    <h2 class="rp-h rv">A lobby you can read</h2>
-    <p class="rp-copy__p rv">Game art is loud by nature, so the tiles around it are not. Every cover gets the same frame, title and provider tag, which lets bright artwork sit side by side without turning the lobby into noise.</p>
-  </div>
-  <figure class="rp-fig rv"><img src="rollpop/covers.webp" alt="Game covers for Rollpop Originals, slots and live casino" width="1936" height="2254" loading="lazy" decoding="async"></figure>
-</section>
-
-<!-- ===== Mobile ===== -->
-<section class="rp-phones" aria-label="Mobile screens">
-  <div class="rp-split">
-    <h2 class="rp-h rv">Built for one thumb</h2>
-    <div class="rp-copy"><p class="rv">On mobile the lobby, promotions and the whole sign-in flow fit in reach of one thumb. The sign-up takes four short steps, and the last one is a welcome, not a form.</p></div>
-  </div>
-  <div class="rp-phones__row">
-    <div class="rp-phone" style="--d:0"><div class="rp-phone__screen"><img class="rp-scroll" src="rollpop/m-home.webp" alt="Mobile home page" width="390" height="3220" loading="lazy" decoding="async"></div></div>
-    <div class="rp-phone" style="--d:1"><div class="rp-phone__screen"><img src="rollpop/m-signin.webp" alt="Mobile sign-in screen" width="390" height="844" loading="lazy" decoding="async"></div></div>
-    <div class="rp-phone" style="--d:2"><div class="rp-phone__screen"><img class="rp-scroll" src="rollpop/m-wheel.webp" alt="Mobile Pop-mas Wonderwheel promotion" width="390" height="4076" loading="lazy" decoding="async"></div></div>
-    <div class="rp-phone" style="--d:3"><div class="rp-phone__screen"><img src="rollpop/m-welcome.webp" alt="Mobile sign-up welcome screen" width="390" height="844" loading="lazy" decoding="async"></div></div>
-  </div>
-</section>
-
-<!-- ===== Promotions ===== -->
-<section class="rp-chap">
-  <div class="rp-chap__head">
-    <span class="rp-n">05</span>
-    <h2 class="rp-h rv">Seasons, not banners</h2>
-    <p class="rp-copy__p rv">Promotions are built from the same kit, so a new season is a re-skin, not a rebuild. Pop-mas brought a Wonderwheel that turns wagers into spins, an advent calendar and a New Year draw.</p>
-  </div>
-  <figure class="rp-fig rv"><img src="rollpop/promo.webp" alt="Winter promo components: the Wonderwheel, advent calendar days and snowflake tokens" width="1520" height="840" loading="lazy" decoding="async"></figure>
-  <div class="rp-show rp-show--b" aria-label="Pop-mas Wonderwheel page">
-    <div class="rp-browser">
-      <div class="rp-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>rollpop.com/pop-mas</span></div>
-      <div class="rp-browser__screen"><img class="rp-scroll" src="rollpop/wheel.webp" alt="Pop-mas Wonderwheel page on desktop" width="1600" height="3503" loading="lazy" decoding="async"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Words ===== -->
-<section class="rp-words">
-  <div class="rp-split">
-    <h2 class="rp-h rv">Words that do the work</h2>
-    <div class="rp-copy"><p class="rv">In a casino the copy carries the trust. Short, specific and honest about what happens next, especially when money is moving.</p></div>
-  </div>
-  <figure class="rp-fig rv"><img src="rollpop/modals.webp" alt="Modals: enable instant bets, cancel withdrawal, big win, deposit, verify it’s you, select country" width="2400" height="1379" loading="lazy" decoding="async"></figure>
-  <ol class="rp-cards">
-    <li class="rv"><span class="rp-cards__k">Cancelling a withdrawal</span><p class="rp-cards__q">“Your 0.0250 BTC request will be returned to your balance. This can’t be undone.”</p><p class="rp-cards__b"><b>Keep it</b> · <b>Cancel withdrawal</b></p><p class="rp-cards__w">Says the amount, where it goes and that there’s no way back. The safe choice is named, not “No”.</p></li>
-    <li class="rv"><span class="rp-cards__k">A big win</span><p class="rp-cards__q">“+ 1,240.50 USDT”</p><p class="rp-cards__b"><b>Collect winnings</b> · Share win</p><p class="rp-cards__w">The number does the shouting. The button says exactly what you get.</p></li>
-    <li class="rv"><span class="rp-cards__k">Security check</span><p class="rp-cards__q">“Verify it’s you. Enter the 6-digit code we sent to your email.”</p><p class="rp-cards__b"><b>Verify &amp; continue</b></p><p class="rp-cards__w">Explains why the step is there and where the code is, so nobody goes hunting.</p></li>
-    <li class="rv"><span class="rp-cards__k">Instant bets</span><p class="rp-cards__q">“Skip the confirmation step for every wager you place. You can switch this off anytime in Settings.”</p><p class="rp-cards__b">Not now · <b>Enable</b></p><p class="rp-cards__w">Names the trade-off and the way out before asking.</p></li>
-  </ol>
-</section>
+<!-- ===== Phones ===== -->
+<section class="r2-phones" aria-label="Mobile screens"><figure class="r2-ph" style="--c:0"><img src="rp2/ph3.webp" alt="Mobile lobby with matches and tournaments" width="973" height="2011" loading="lazy" decoding="async"></figure><figure class="r2-ph" style="--c:1"><img src="rp2/ph1.webp" alt="Mobile home with a welcome offer and Rollpop Originals" width="973" height="2011" loading="lazy" decoding="async"></figure><figure class="r2-ph" style="--c:2"><img src="rp2/ph2.webp" alt="Mobile games list with popular slots" width="973" height="2011" loading="lazy" decoding="async"></figure><figure class="r2-ph" style="--c:0"><img src="rp2/ph6.webp" alt="Challenges screen" width="973" height="2011" loading="lazy" decoding="async"></figure><figure class="r2-ph" style="--c:1"><img src="rp2/ph4.webp" alt="Rewards screen with VIP level" width="973" height="2011" loading="lazy" decoding="async"></figure><figure class="r2-ph" style="--c:2"><img src="rp2/ph5.webp" alt="Sign-in screen" width="973" height="2011" loading="lazy" decoding="async"></figure></section>
 
 <!-- ===== Note ===== -->
 <section class="rp-note">
-  <p class="rp-note__q rv">“The best thing a casino interface can do is get out of the way while you play, and be right there, plain and clear, the moment money moves.”</p>
+  <p class="rp-note__q" data-words-in>“The best thing a casino interface can do is get out of the way while you play, and be right there, plain and clear, the moment money moves.”</p>
   <span class="rp-note__by rv">Nicholas Ergemla, designer</span>
 </section>
 
 <!-- ===== Outcome ===== -->
 <section class="rp-out">
-  <h2 class="rp-h rv">What it adds up to</h2>
+  <h2 class="rp-h r2-up">What it adds up to</h2>
   <ul class="rp-out__list">
-    <li class="rv"><b>One system, two platforms.</b> Desktop and mobile share tokens, components and copy, so a change lands everywhere at once.</li>
-    <li class="rv"><b>A brand that smiles.</b> The mascot and the star carry the personality, so the interface itself can stay calm.</li>
-    <li class="rv"><b>Clear when it counts.</b> Every money moment, from deposits to withdrawals to wins, says what happens next in plain words.</li>
-    <li class="rv"><b>Ready to grow.</b> New games, seasons and promotions are built from parts that already exist.</li>
+    <li class="r2-li"><b>One system, two platforms.</b> Desktop and mobile share tokens, components and copy, so a change lands everywhere at once.</li>
+    <li class="r2-li"><b>A brand that smiles.</b> The mascot and the star carry the personality, so the interface itself can stay calm.</li>
+    <li class="r2-li"><b>Clear when it counts.</b> Every money moment, from deposits to withdrawals to wins, says what happens next in plain words.</li>
+    <li class="r2-li"><b>Ready to grow.</b> New games, seasons and promotions are built from parts that already exist.</li>
   </ul>
 </section>
 
@@ -215,7 +163,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="rollpop.js"></script>
+<script src="rp2.js"></script>
 <script src="pt.js"></script>
 </body>
 </html>

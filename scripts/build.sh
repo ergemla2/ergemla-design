@@ -35,13 +35,13 @@ if [ -f remote.txt ]; then
   done < remote.txt
 fi
 # 2c) Figma exports arrive as PNG: turn them into WebP (max 2400px wide) with sharp
-if compgen -G "public/rollpop/*.png" >/dev/null || compgen -G "public/igaming/s3/*.png" >/dev/null; then
+if compgen -G "public/rollpop/*.png" >/dev/null || compgen -G "public/igaming/s3/*.png" >/dev/null || compgen -G "public/rp2/*.png" >/dev/null; then
   (mkdir -p /tmp/sharp && cd /tmp/sharp && npm init -y >/dev/null 2>&1 && npm install sharp@0.33.5 --no-audit --no-fund --silent >/dev/null)
   NODE_PATH=/tmp/sharp/node_modules node -e '
     const sharp = require("sharp"), fs = require("fs"), path = require("path");
-    (async () => { for (const dir of ["public/rollpop", "public/igaming/s3"]) { if (!fs.existsSync(dir)) continue; for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".png"))) {
+    (async () => { for (const dir of ["public/rollpop", "public/igaming/s3", "public/rp2"]) { if (!fs.existsSync(dir)) continue; for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".png"))) {
       const src = path.join(dir, f), out = src.replace(/\.png$/, ".webp");
-      await sharp(src).resize({ width: 2400, withoutEnlargement: true }).webp({ quality: 82, effort: 5 }).toFile(out);
+      await sharp(src, { limitInputPixels: false }).resize({ width: 2400, withoutEnlargement: true }).webp({ quality: 82, effort: 5 }).toFile(out);
       fs.unlinkSync(src); console.log("webp", out);
     } } })().catch((e) => { console.error(e); process.exit(1); });'
 fi
