@@ -31,8 +31,11 @@
   // ---------- hero intro ----------
   const hero = $(".r2-hero");
   $$(".r2-meta div", hero).forEach((d, i) => d.style.setProperty("--m", i));
-  const go = () => requestAnimationFrame(() => { hero.classList.add("in"); setTimeout(() => hero.classList.add("idle"), 2600); });
-  if (document.readyState === "complete") go(); else { addEventListener("load", go); setTimeout(go, 1200); }
+  // start as soon as the fonts are in (or after 600 ms), not when every picture on the page has loaded
+  let started = false;
+  const go = () => { if (started) return; started = true; hero.classList.add("in"); setTimeout(() => hero.classList.add("idle"), 2600); };
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  setTimeout(go, 600);
 
   // ---------- reveal on arrival ----------
   const seen = new IntersectionObserver((es) => es.forEach((e) => {
