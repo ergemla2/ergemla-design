@@ -42,7 +42,7 @@
     if (!e.isIntersecting) return;
     e.target.classList.add("in"); seen.unobserve(e.target);
   }), { rootMargin: "0px 0px -12% 0px", threshold: 0.1 });
-  $$(".r2-up, .r2-tag, .cb, .r2-ph, .rv, .r2-li, [data-words-in]").forEach((el) => seen.observe(el));
+  $$(".r2-up, .r2-tag, .cb, .r2-ph, .rv, .r2-li, .r2-lock, [data-words-in]").forEach((el) => seen.observe(el));
   $$(".r2-sys__head .r2-up, .r2-brief .r2-up").forEach((el, i, a) => el.style.setProperty("--d", i % 3));
   $$(".r2-li").forEach((el, i) => el.style.setProperty("--d", i));
 
@@ -64,7 +64,7 @@
   const palRows = $$(".pal__row"), pal = $(".r2-pal");
   const boardItems = $$(".cb__i"), board = $(".cb");
   const desk = $(".r2-desk"), page = $(".r2-desk__page"), frameEl = $(".r2-desk__frame"), bar = $(".r2-desk__bar i");
-  const phones = $$(".r2-ph");
+  const phones = $$(".r2-ph"), phonesEl = $(".r2-phones");
 
   // the desktop pin is as long as the page inside it, times 1.5, so the inner scroll runs a bit slower than your own
   function sizeDesk() {
@@ -147,13 +147,12 @@
     bar.style.setProperty("--by", `${(inner * 316).toFixed(1)}%`);
 
     // phones: the middle column rises faster than the outer two
-    if (!reduce && !narrow) phones.forEach((ph) => {
-      const r = ph.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > H + 200) return;
-      const c = +getComputedStyle(ph).getPropertyValue("--c");
-      const p = (r.top + r.height / 2 - H / 2) / H;
-      ph.style.setProperty("--py", `${(p * (c === 1 ? -0.16 : 0.06) * H).toFixed(1)}px`);
-    });
+    // measured from the middle of the whole grid, so phones in one column keep their spacing and never touch
+    const gr = phonesEl.getBoundingClientRect();
+    if (!reduce && !narrow && gr.bottom > -200 && gr.top < H + 200) {
+      const p = (gr.top + gr.height / 2 - H / 2) / H;
+      phones.forEach((ph, i) => ph.style.setProperty("--py", `${(p * (i % 3 === 1 ? -0.12 : 0.05) * H).toFixed(1)}px`));
+    }
   }
   const loop = () => { frame(); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
