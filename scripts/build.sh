@@ -56,4 +56,6 @@ bash scripts/patches.sh
 # 5) titles, descriptions and share tags for every page (scripts/pages.json)
 node patches/copy.js
 node patches/meta.js
+# 6) one "Next project" block on every case study (cs-next.css)
+node patches/next-unify.js
 echo "Built $(find public -type f | wc -l) files"
