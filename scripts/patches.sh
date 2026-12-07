@@ -65,6 +65,9 @@ done
 sed -i 's#<a href="\#works" data-sec="works">#<a href="works.html" data-sec="works" data-pt="Works">#' index.html
 grep -q 'href="works.html" data-sec="works"' index.html
 
+# 2026-12-07 · Vercel Speed Insights: inject tracking script into all HTML pages
+(cd .. && node patches/speed-insights.js)
+
 # Cache-busting: every build stamps local css/js links with a fresh version,
 # so phones never keep an old stylesheet or script after a deploy.
 V="${VERCEL_GIT_COMMIT_SHA:-$(date +%s)}"; V="${V:0:8}"
