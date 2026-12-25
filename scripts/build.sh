@@ -58,4 +58,6 @@ node patches/copy.js
 node patches/meta.js
 # 6) one "Next project" block on every case study (cs-next.css)
 node patches/next-unify.js
+# 7) hero v2 + full menu on the home page
+node patches/hero-v2.js
 echo "Built $(find public -type f | wc -l) files"
