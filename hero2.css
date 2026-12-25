@@ -6,13 +6,12 @@
 :root { --dot: "Doto", ui-monospace, monospace; --pix: "Rubik Pixels", "Doto", monospace; --expo: cubic-bezier(0.19, 1, 0.22, 1); --quart: cubic-bezier(0.76, 0, 0.24, 1); }
 
 /* ---------- the hero's white bar stands in for the fixed logo and the big side menu ---------- */
-.logo { opacity: 0 !important; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s, color 0.45s ease !important; }
-.is-scrolled .logo { opacity: 1 !important; visibility: visible; transition-delay: 0s !important; }
-html:not(.is-port) .snav { --p: 1 !important; opacity: 0; visibility: hidden; translate: -16px 0; transition: opacity 0.5s ease, translate 0.8s var(--expo), visibility 0s linear 0.5s, color 0.45s ease; }
-html:not(.is-port).is-scrolled .snav { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+/* the bar is fixed on every section and size, so the old logo, corner burger, side rail and progress marks go */
+.logo, .ring, .burger, .topbar { display: none !important; }
+html:not(.is-port) .snav { display: none !important; }
 
-.hbar { position: absolute; left: 50%; top: max(16px, calc(30 * var(--u))); z-index: 20; width: max(270px, calc(320 * var(--u))); height: max(56px, calc(73 * var(--u))); margin-left: calc(max(270px, 320 * var(--u)) / -2);
-  display: flex; align-items: center; justify-content: space-between; padding: 0 max(18px, calc(24 * var(--u))); color: #000; }
+.hbar { position: fixed; left: 50%; top: max(16px, calc(30 * var(--u))); z-index: 60; width: max(270px, calc(320 * var(--u))); height: max(56px, calc(73 * var(--u))); margin-left: calc(max(270px, 320 * var(--u)) / -2);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 max(18px, calc(24 * var(--u))); color: #000 }
 .hbar::before { content: ""; position: absolute; inset: 0; border-radius: 4px; background: #fff; transform: scale(0.02, 0.06); opacity: 0; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s; }
 .hbar__logo { position: relative; overflow: hidden; color: inherit; text-decoration: none; font: 700 max(17px, calc(20 * var(--u)))/1.25 var(--font-head); letter-spacing: -0.02em; white-space: nowrap; }
 .hbar__logo > span { display: inline-block; transform: translate3d(0, 110%, 0); transition: transform 0.9s var(--expo) 0.55s; }
@@ -21,11 +20,11 @@ html:not(.is-port).is-scrolled .snav { opacity: 1; visibility: visible; translat
 .hb i { position: absolute; left: 0; top: calc(50% - 1px); width: 100%; height: 2px; background: #000; transform: scaleX(0); transition: transform 0.7s var(--expo), translate 0.45s var(--expo); }
 .hb i:nth-child(1) { translate: 0 -5px; transition-delay: 0.75s, 0s; }
 .hb i:nth-child(2) { translate: 0 5px; transition-delay: 0.88s, 0s; }
-.h2.on .hbar::before { transform: none; opacity: 1; }
-.h2.on .hbar__logo > span, .h2.on .hbar__logo b { transform: none; }
-.h2.on .hb i { transform: none; }
-.h2.ready .hb i { transition-delay: 0s; }
-@media (hover: hover) { .h2.ready .hb:hover i:nth-child(1) { translate: 0 -7px; } .h2.ready .hb:hover i:nth-child(2) { translate: 0 7px; transform: scaleX(0.6); } }
+.h2-on .hbar::before { transform: none; opacity: 1; }
+.h2-on .hbar__logo > span, .h2-on .hbar__logo b { transform: none; }
+.h2-on .hb i { transform: none; }
+.h2-ready .hb i { transition-delay: 0s; }
+@media (hover: hover) { .h2-ready .hb:hover i:nth-child(1) { translate: 0 -7px; } .h2-ready .hb:hover i:nth-child(2) { translate: 0 7px; transform: scaleX(0.6); } }
 .hb:focus-visible, .hbar__logo:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
 
 /* ---------- skills loop ---------- */
@@ -168,9 +167,17 @@ html.is-port .mn__mail { font-size: clamp(18px, 5.6vw, 30px); gap: 8px; }
 html.is-port .mn__soc { position: static; justify-content: space-between; } html.is-port .mn__soc a { padding: 6px 0; }
 @media (max-height: 700px) { html.is-port .mn__pv { display: none; } }
 
-@media (prefers-reduced-motion: reduce) { .h2 *, .h2 *::before, .mn *, .mn *::before { transition-duration: 0.01s !important; transition-delay: 0s !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .h2 *, .h2 *::before, .hbar, .hbar *, .hbar::before, .mn *, .mn *::before { transition-duration: 0.01s !important; transition-delay: 0s !important; animation: none !important; } }
 /* the About scene is held over the hero until it opens, so it must not catch the hero's clicks */
 html:not(.is-scrolled) .about, html:not(.is-scrolled) .about * { pointer-events: none !important; }
 .h2 .intro { text-wrap: balance; }
 @media (min-width: 640px) and (max-height: 520px) { html.is-port .sk, html.is-port .mn__crop { display: none; } }
-.logo { font-family: var(--font-head) !important; font-weight: 700 !important; }
+/* without the rail the portrait sits in the middle of the page */
+html:not(.is-port) .about__frame { left: calc(187.5 * var(--u)); top: calc(118 * var(--u)); height: calc(697 * var(--u)); }
+html.is-port .about__frame { top: calc(84px + env(safe-area-inset-top, 0px)); }
+html:not(.is-port) .awards__inner { padding-left: max(20px, calc(var(--ox) + 50 * var(--u))) !important; }
+/* loader in the hero's colours: grey ground, black type, the yellow fills a black line */
+.ld2__w i.dot, .ld2__num::after { color: #000; }
+.ld2__w, .ld2__num, .ld2__c b, .ld2__tl > span:first-child, .ld2__tr > span:first-child { color: #000; }
+.ld2__line { height: 4px; background: #000; } .ld2__line i { inset: 1px; background: #fff200; }
+.ld2__cap { top: calc(100% + 18px) !important; }

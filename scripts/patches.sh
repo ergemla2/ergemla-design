@@ -6,9 +6,7 @@ cd public
 
 # 2026-11-30 · Works colour fills the screen when the mobile toolbar hides
 grep -q 'works-lvh-fix' v3.css || cat ../patches/works-lvh.css >> v3.css
-sed -i 's/const st = worksScene\.style;/const st = worksSticky.style;/; s/worksScene\.style\.setProperty("--cover"/worksSticky.style.setProperty("--cover"/' v3.js
-grep -q 'const st = worksSticky.style;' v3.js
-grep -q 'worksSticky.style.setProperty("--cover"' v3.js
+# (v3.js is in the repo since 2026-12-25; Works has its own works2.css/js)
 
 # 2026-11-30 · hero belt: upper end blurs like the lower end (node script, idempotent)
 (cd .. && node patches/belt-blur.js)

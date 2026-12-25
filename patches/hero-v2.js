@@ -31,6 +31,10 @@ const MENU = `<div class="mn" id="menu" role="dialog" aria-modal="true" aria-lab
     </div>
   </div>
 </div>
+<div class="hbar">
+  <a class="hbar__logo" href="#top" aria-label="ergemla.design, back to top"><span>ergemla.design <b>©</b></span></a>
+  <button class="hb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div>
 
 `;
 const swap = (name, a, b, html) => {
@@ -41,10 +45,6 @@ const swap = (name, a, b, html) => {
 const belt = s.match(/<div class="belt" id="belt"[\s\S]*?<\/div>\s*<\/div>(?=\s*<(?:p|ul))/);
 if (!belt) { console.error("hero-v2: belt not found"); process.exit(1); }
 const HERO = `<section class="hero h2" id="top" data-tone="light" aria-label="Intro">
-    <div class="hbar">
-      <a class="hbar__logo" href="#top" aria-label="ergemla.design, back to top"><span>ergemla.design <b>©</b></span></a>
-      <button class="hb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
-    </div>
     <div class="canvas">
       ${belt[0]}
       <ul class="sk" aria-label="What I do"><li>Product design</li><li>Design systems</li><li>iGaming</li><li>Front-end development</li><li>Brand identity</li><li>Logo design</li></ul>

@@ -1,0 +1,73 @@
+/* Works on the home page. Figma "Works New section" 2167:23495: a title, a yellow label,
+   and four full-width cards that open one after another as you scroll. */
+.awards { margin-top: 0 !important; }
+.wk { --w: calc(100vw / 1600); position: relative; z-index: 2; margin-top: -100vh; background: #d4d4d4; color: #000; }
+.wk a { color: inherit; text-decoration: none; }
+.wk__head { position: relative; height: calc(573 * var(--w)); }
+.wk__t { position: absolute; left: calc(50 * var(--w)); top: calc(404 * var(--w)); margin: 0; display: flex; overflow: hidden; padding: 0.06em 0.04em 0.04em 0; font: 700 calc(100 * var(--w))/0.8 var(--font-head); letter-spacing: -0.04em; }
+.wk__t .ch { display: inline-block; text-align: center; transform: translate3d(0, 130%, 0); transition: transform 1s var(--expo) calc(var(--k) * 70ms); }
+.wk__t.on .ch { transform: none; }
+
+/* label: hangs from its top edge, draws its frame, fills with yellow, then swings with the scroll */
+.lbl { --z: var(--w); position: absolute; left: calc(1436 * var(--w)); top: calc(328 * var(--w)); width: calc(114 * var(--z)); padding: calc(12 * var(--z)); color: #372700; transform-origin: 50% 0; transform: rotate(var(--a, 0deg)); will-change: transform; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.lbl:active { cursor: grabbing; }
+.lbl__bg { position: absolute; inset: 0; background: #fff200; clip-path: inset(100% 0 0 0); transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.55s; }
+.lbl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.lbl rect { fill: none; stroke: #000; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease 1.4s; }
+.lbl__big { position: relative; writing-mode: vertical-rl; height: calc(168 * var(--z)); width: calc(90 * var(--z)); margin: 0; font: 700 calc(32 * var(--z))/0.93 var(--font-head); letter-spacing: -0.02em; white-space: nowrap; }
+.lbl__big > span { display: block; overflow: hidden; }
+.lbl__big b { display: block; font-weight: inherit; transform: translate3d(0, -105%, 0); transition: transform 0.9s var(--expo) calc(0.95s + var(--i) * 0.1s); }
+.lbl__big em { display: inline-block; font-style: normal; transform: rotate(var(--s, 0deg)); }
+.lbl__sm { position: relative; margin: calc(12 * var(--z)) 0 0; font: 400 calc(14 * var(--z))/1 var(--font-head); letter-spacing: -0.04em; }
+.lbl__sm i { display: inline-block; font-style: normal; opacity: 0; translate: 0 0.5em; transition: opacity 0.4s ease, translate 0.6s var(--expo); transition-delay: calc(1.35s + var(--k) * 0.06s); }
+.lbl.on .lbl__bg { clip-path: inset(0); }
+.lbl.on rect { stroke-dashoffset: 0; opacity: 0; }
+.lbl.on .lbl__big b { transform: none; }
+.lbl.on .lbl__sm i { opacity: 1; translate: 0 0; }
+
+/* cards: a plain stack without scripting, one pinned moving stack with it */
+.wk__stack { margin: 0; padding: 0; list-style: none; }
+.wc { --e: min(77.8svh, 52vw); position: relative; display: block; height: var(--e); overflow: hidden; background: var(--c); color: #fff; }
+.wc__txt { position: absolute; left: calc(80 * var(--w)); bottom: calc(80 * var(--w)); z-index: 2; display: grid; gap: calc(16 * var(--w)); white-space: nowrap; color: #fff; will-change: transform; }
+.wc__txt b { font: 700 max(28px, calc(48 * var(--w)))/0.8 var(--font-head); letter-spacing: -0.04em; }
+.wc__txt small { font: 400 max(13px, calc(16 * var(--w)))/1 var(--font-head); opacity: 0.8; }
+.wc__br { position: absolute; left: calc(500 * var(--w)); top: calc(50 * var(--w)); width: calc(1314 * var(--w)); bottom: 0; overflow: hidden; border-radius: 10px 10px 0 0; background: #191c1f; transition: translate 0.7s var(--expo); }
+@media (hover: hover) { .wc:hover .wc__br { translate: 0 calc(-10 * var(--w)); } }
+.wc__bar { position: relative; z-index: 1; display: flex; align-items: center; height: max(34px, calc(53 * var(--w))); padding: 0 max(12px, calc(21 * var(--w))); background: #191c1f; border-radius: 10px 10px 0 0; }
+.wc__bar i { width: max(8px, calc(12 * var(--w))); height: max(8px, calc(12 * var(--w))); margin-right: max(6px, calc(8 * var(--w))); border-radius: 50%; background: #ec6a5e; } .wc__bar i:nth-child(2) { background: #f4bf4f; } .wc__bar i:nth-child(3) { background: #61c554; }
+.wc__bar svg { height: 34%; margin-left: calc(20 * var(--w)); stroke: #8b9096; fill: none; stroke-width: 1.5; }
+.wc__url { position: absolute; left: 29.8%; right: 29.8%; top: 50%; height: 53%; translate: 0 -50%; display: grid; place-items: center; border-radius: 6px; background: #0c0f12; color: #fff; font: 400 max(11px, calc(13 * var(--w)))/1 var(--font-head); }
+.wc__vw { display: block; overflow: hidden; height: calc(100% - max(34px, 53 * var(--w))); }
+.wc__scr { display: block; will-change: transform; } .wc__scr img { display: block; width: 100%; height: auto; }
+.wc:focus-visible { outline: none; } .wc:focus-visible .wc__br { box-shadow: 0 0 0 3px #fff200; }
+
+.wk.is-live .wk__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
+.wk.is-live .wk__stack { position: absolute; inset: 0; }
+.wk.is-live .wk__stack li { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
+
+/* tablets: title above, the browser across the width */
+html.is-port .wk { --w: calc(100vw / 1000); }
+html.is-port .wk__head { height: calc(420 * var(--w)); }
+html.is-port .wk__t { left: max(24px, 4vw); top: auto; bottom: calc(60 * var(--w)); font-size: calc(130 * var(--w)); }
+html.is-port .lbl { left: auto; right: max(24px, 4vw); top: calc(110 * var(--w)); }
+html.is-port .wc__txt { left: max(24px, 4vw); right: 20px; top: 32px; bottom: auto; gap: 12px; will-change: auto; }
+html.is-port .wc__br { left: max(24px, 4vw); width: calc(100vw - max(24px, 4vw)); top: 118px; border-radius: 10px 0 0 0; }
+html.is-port .wc__bar { border-radius: 10px 0 0 0; } html.is-port .wc__bar svg { display: none; }
+html.is-port .wc__url { left: 25%; right: 25%; }
+/* phones: the mobile site inside the frame */
+@media (max-width: 639px) {
+  html.is-port .wk { --w: calc(100vw / 390); }
+  html.is-port .wk__head { height: max(300px, calc(330 * var(--w))); }
+  html.is-port .wk__t { left: 20px; bottom: 44px; font-size: calc(68 * var(--w)); }
+  html.is-port .lbl { --z: calc(0.86 * var(--w)); right: 20px; top: calc(56 * var(--w)); }
+  html.is-port .wc { --e: 78svh; }
+  html.is-port .wc__txt { left: 20px; top: 24px; gap: 10px; } html.is-port .wc__txt b { font-size: 30px; }
+  html.is-port .wc__br { left: 20px; right: 20px; width: auto; top: 96px; border-radius: 12px 12px 0 0; } html.is-port .wc__bar { border-radius: 12px 12px 0 0; }
+  html.is-port .wc__url { left: 27%; right: 27%; }
+}
+@media (prefers-reduced-motion: reduce) { .wk__t .ch, .lbl__bg, .lbl rect, .lbl__big b, .lbl__sm i { transition: none !important; } }
+/* phones on their side: one line of text, the frame right under it */
+@media (max-height: 519px) {
+  html.is-port .wc__txt { top: 18px; display: flex; align-items: baseline; gap: 16px; } html.is-port .wc__txt b { font-size: 26px; }
+  html.is-port .wc__br { top: 58px; }
+}

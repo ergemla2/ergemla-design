@@ -24,25 +24,7 @@ const awards = `<section class="awards" id="awards" data-tone="light" aria-label
     </div>
   </section>`;
 
-// home · Works list: only projects with a case study, Rollpop included (2026-12-06)
-const HOME_WORKS = [
-  ["pine", "pine/cover.webp"],
-  ["modohouz", "assets/modohouz.png"],
-  ["almasika", "assets/work-almasika.png"],
-  ["rollpop", "rollpop/home.webp"],
-];
-const wlist = `<ol class="wlist">\n${HOME_WORKS.map(([n]) => `            <li><a href="#works">${n}</a></li>`).join("\n")}\n          </ol>`;
-const wthumbs = `<div class="wthumbs" aria-hidden="true">\n${HOME_WORKS.map(([, im]) => `            <img src="${im}" alt="">`).join("\n")}\n          </div>`;
-const wprev = `<div class="wprev" aria-hidden="true">\n${HOME_WORKS.map(([, im]) => `          <img src="${im}" alt="">`).join("\n")}\n          <span class="wprev__n">01 / ${String(HOME_WORKS.length).padStart(2, "0")}</span>`;
-// the pinned stretch is one 45vh step per project (+0.6 hold), so it shrinks with the list
-const wheight = `<section class="works" id="works"$1><style>.works { height: calc(100vh + ${HOME_WORKS.length - 1 + 1.6} * 45vh + 100vh); }</style>`;
-
 const edits = [
-  ["public/index.html", /<ol class="wlist">[\s\S]*?<\/ol>/, () => wlist],
-  ["public/index.html", /<div class="wthumbs" aria-hidden="true">[\s\S]*?<\/div>/, () => wthumbs],
-  ["public/index.html", /<div class="wprev" aria-hidden="true">[\s\S]*?<span class="wprev__n">[^<]*<\/span>/, () => wprev],
-  ["public/index.html", /<section class="works" id="works"([^>]*)>(<style>\.works \{ height:[^<]*<\/style>)?/, (m, attrs) => wheight.replace("$1", attrs)],
-  ["public/v3.js", /const CASES = \{[^}]*\};/, () => 'const CASES = { almasika: "almasika.html", modohouz: "modohouz.html", pine: "pine.html", rollpop: "rollpop.html" };'],
   ["public/index.html", /<section class="awards"[\s\S]*?<\/section>/, () => awards],
   // the big counter beside the title runs up to six
   ["public/v3.js", /awN\.textContent = "\d+"; return;/, () => 'awN.textContent = "6"; return;'],

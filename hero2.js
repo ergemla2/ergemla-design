@@ -83,10 +83,6 @@
     track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
     if (!reduce && t0 != null) skT += dt;
     drawSkills(range(k, 200, 1200) * (1 - range(e, 0.05, 0.4)));
-    // the page behind is warmer: grey in the hero, back to the site's cream as it leaves
-    const g = smooth(range(k, 0, 1200)) * (1 - smooth(range(e, 0.35, 0.95))), mix = (a, b) => Math.round(lerp(a, b, g));
-    hero.style.background = `rgb(${mix(220, 212)}, ${mix(220, 212)}, ${mix(208, 212)})`;
-    bar.style.translate = `0 ${(-Math.min(scrollY, 200)).toFixed(1)}px`;
     mq.style.translate = `0 ${(-out * innerHeight * 0.32).toFixed(1)}px`; mq.style.opacity = 1 - range(e, 0.12, 0.42);
     [rule, meta].forEach((el) => { el.style.translate = `0 ${(-smooth(out) * innerHeight * 0.4).toFixed(1)}px`; el.style.opacity = 1 - range(e, 0.05, 0.35); });
   }
@@ -94,9 +90,9 @@
   fonts.then(measure); document.fonts?.ready.then(measure);
   let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(measure, 120); });
   (window.__loader || Promise.resolve()).then(() => fonts).then(() => {
-    measure(); t0 = performance.now(); hero.classList.add("on");
+    measure(); t0 = performance.now(); hero.classList.add("on"); root.classList.add("h2-on");
     $$("span", meta).forEach((el, i) => decode(el, 900 + i * 200));
-    setTimeout(() => hero.classList.add("ready"), 1900);
+    setTimeout(() => { hero.classList.add("ready"); root.classList.add("h2-ready"); }, 1900);
   });
   requestAnimationFrame(frame);
 
@@ -171,9 +167,9 @@
   });
   if (!fine) hint.dataset.t = hint.textContent = "[ Tap to copy ]";
 
-  // the sheet grows out of whatever opened it: the white bar in the hero, the corner button further down
+  // the sheet grows out of whatever opened it: the white bar
   const clip = () => {
-    const s = sheet.getBoundingClientRect(), b = bar.getBoundingClientRect(), o = b.bottom > 0 && scrollY < innerHeight ? b : toggle.getBoundingClientRect();
+    const s = sheet.getBoundingClientRect(), b = bar.getBoundingClientRect(), o = b;
     const c = o.width ? o : { top: s.top, bottom: s.top, left: innerWidth / 2, right: innerWidth / 2 };
     return `inset(${Math.max(0, c.top - s.top)}px ${Math.max(0, s.right - c.right)}px ${Math.max(0, s.bottom - c.bottom)}px ${Math.max(0, c.left - s.left)}px round 4px)`;
   };
@@ -193,7 +189,7 @@
       menu.classList.remove("is-in");
       anim = sheet.animate([{ clipPath: full }, { clipPath: small }], { duration: reduce ? 1 : 700, delay: reduce ? 0 : 140, easing: "cubic-bezier(0.76, 0, 0.24, 1)", fill: "both" });
       anim.finished.then(() => { menu.classList.remove("is-shown"); anim.cancel(); }).catch(() => {});
-      if (scrollY < innerHeight) setTimeout(() => hb.focus({ preventScroll: true, focusVisible: false }), 0);
+      setTimeout(() => hb.focus({ preventScroll: true, focusVisible: false }), 0);
     }
   }).observe(menu, { attributes: true, attributeFilter: ["class"] });
   // pictures are fetched once the page has settled, so the first open never waits
