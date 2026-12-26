@@ -51,19 +51,25 @@ html.is-port .sk { left: var(--gx); top: calc(105px + env(safe-area-inset-top, 0
 @media (prefers-reduced-motion: reduce) { .h2 *, .h2 *::before { transition-duration: 0.01s !important; transition-delay: 0s !important; animation: none !important; } }
 .h2 .intro { text-wrap: balance; }
 /* the portrait fills the screen, the bar floats over it */
-.about { height: 370vh; }
+.about { height: 400vh; }
 .about .canvas { width: 100%; height: 100%; }
 .about .about__frame, html.is-port .about__frame { left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; }
-html:not(.is-port) .about__copy { left: max(20px, calc(50 * 100vw / 1600)); top: auto; bottom: max(28px, calc(50 * 100vw / 1600)); width: calc(880 * var(--u)); gap: calc(36 * var(--u)); }
-html:not(.is-port) .about__title { font-size: calc(76 * var(--u)); max-width: 7.9em; }
+.about__frame { transform-origin: 50% 50%; }
+/* the words belong to the picture and scale with it: 79 px here is the 45 px of the first card in Figma */
+html:not(.is-port) .about__copy { left: max(20px, calc(50 * 100vw / 1600)); top: auto; bottom: calc(75 * 100vh / 900); width: calc(925 * var(--u)); gap: calc(44 * var(--u)); }
+html:not(.is-port) .about__title { font-size: calc(79 * var(--u)); }
+.about__btn, .about__btn * { font-family: var(--font-head) !important; }
+/* bars behind the card */
+.bars { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(380 * 100vw / 1600); display: block; pointer-events: none; }
+html.is-port .bars { height: max(calc(380 * 100vw / 1600), 34svh); }
+/* Works keeps its own clip so the browser always redraws the picture under it */
+.wk { clip-path: inset(-100vh 0 0 0); }
 /* phones: as tall as the screen gets once the address bar slides away, with the copy kept above it */
 html.is-port .about__sticky { height: 100lvh; }
 html.is-port .about__copy { left: max(16px, 4vw); right: max(16px, 4vw); bottom: calc(100lvh - 100svh + max(24px, 4vw) + env(safe-area-inset-bottom, 0px)); }
 @media (max-height: 519px) { html.is-port .about__title { font-size: 30px; max-width: 7.9em; } html.is-port .about__copy { gap: 12px; } }
-html:not(.is-port) .awards__inner { padding-left: max(20px, calc(var(--ox) + 50 * var(--u))) !important; }
-/* loader in the hero's colours: grey ground, black type, the yellow fills a black line */
-.ld2__w i.dot, .ld2__num::after { color: #000; }
-.ld2__w, .ld2__num, .ld2__c b, .ld2__tl > span:first-child, .ld2__tr > span:first-child { color: #000; }
-.ld2__line { height: 4px; background: #000; } .ld2__line i { inset: 1px; background: #fff200; }
-.ld2__cap { top: calc(100% + 18px) !important; }
-html.is-port .ld2__r { margin-top: 30px; }
+
+/* the curved top edge of Works and Awards (dome() in v3.js) */
+.arc { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 100px; display: block; pointer-events: none; transform: scaleY(0); transform-origin: 50% 100%; will-change: transform; }
+.arc path { fill: #d4d4d4; }
+.awards, .wk { will-change: transform; }

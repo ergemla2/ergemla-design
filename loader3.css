@@ -1,0 +1,17 @@
+/* Loader v3 (loader.js, patches/loader-v3.js) */
+.ld3 { position: fixed !important; inset: 0; display: block !important; padding: 0 !important; overflow: hidden; background: #d4d4d4; }
+.ld3__c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the slot the picture closes in on: the hero's cards start from exactly here */
+.ld3 .ld3__f { position: absolute; left: 50%; top: 50%; width: min(44vw, 64vh); aspect-ratio: 4 / 3; height: auto; translate: -50% -50%; margin: 0; clip-path: none; opacity: 0; transition: none; }
+.ld3__f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+html.is-port .ld3 .ld3__f { width: min(72vw, 48svh); }
+/* the count sits where the hero's moving headline will come up, in the same size */
+.ld3__n { position: absolute; left: calc(50 * 100vw / 1600); bottom: calc(40 * min(100vw / 1600, 100vh / 900)); display: flex; height: 0.8em; font: 700 calc(200 * min(100vw / 1600, 100vh / 900))/0.8 "Stack Sans Headline", system-ui, sans-serif; letter-spacing: -0.04em; color: #fff; mix-blend-mode: difference; font-variant-numeric: tabular-nums; }
+html.is-port .ld3__n { left: 16px; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); font-size: min(31vw, 17svh); }
+.ld3__n span { display: block; height: 0.8em; overflow: hidden; }
+.ld3__n i { display: block; font-style: normal; will-change: transform; }
+.ld3__n b { display: block; height: 1em; padding-top: 0.05em; box-sizing: border-box; font-weight: 700; text-align: center; }
+.ld3.is-done .ld3__n span { transform: translate3d(0, -115%, 0); clip-path: inset(0); opacity: 0; transition: transform 0.6s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.3s linear 0.3s; }
+.ld3.is-done .ld3__n span:nth-child(2) { transition-delay: 0.05s, 0.35s; } .ld3.is-done .ld3__n span:nth-child(3) { transition-delay: 0.1s, 0.4s; }
+.ld3.is-hand { background: none !important; pointer-events: none; }
+.ld3.is-hand .ld3__c { opacity: 0; }

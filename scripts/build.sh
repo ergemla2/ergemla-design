@@ -75,6 +75,10 @@ node patches/bar.js
 node patches/works-v2.js
 # 7c) about: the sharp full-screen photos
 node patches/about-full.js
+# 7d) loader v3: the work as giant pixels closing in on the hero's first card
+node patches/loader-v3.js
+# 7e) awards v2: six medals on the word
+node patches/awards.js
 # 8) one ground colour everywhere (hero grey)
 node patches/palette.js
 echo "Built $(find public -type f | wc -l) files"

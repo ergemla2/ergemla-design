@@ -48,12 +48,6 @@
   const contact = document.querySelector(".contact");
   const awards = document.querySelector(".awards");
   let awardsOn = false;
-  const awN = document.getElementById("awN");
-  function countAwards() {
-    if (reduce) { awN.textContent = "6"; return; }
-    let n = 0; const tick = () => { n++; awN.textContent = String(n); if (n < 6) setTimeout(tick, 180); };
-    setTimeout(tick, 350);
-  }
   const wordmark = contact.querySelector(".wordmark");
   const tones = [...document.querySelectorAll("[data-tone]")];
 
@@ -258,31 +252,34 @@
     const q = range(-aTop, 0, pinLen - vh);
     const exitK = range(enter, 0, 0.55);                    // hero images leave first...
     updateBelt(dt, exitK * (0.6 + 0.4 * exitK), vel);
-    intro.style.transform = `translate3d(0, ${(-innerHeight * 0.5 * ease(exitK)).toFixed(1)}px, 0)`;
+    intro.style.transform = `translate3d(0, ${(-scrollY * 1.15).toFixed(1)}px, 0)`;
     intro.style.opacity = String(1 - range(enter, 0.1, 0.45));
-    hero.style.visibility = enter >= 1 ? "hidden" : "visible";
+    hero.style.visibility = pos >= 1.95 ? "hidden" : "visible";   // headline and bars stay behind the card until it fills the screen
 
     // About -> Works numbers first: the covered scene drifts up a little and dims
     const wTop = works.getBoundingClientRect().top;
     const wEnter = ease(range(vh - wTop, 0, vh));
     aboutCanvas.style.transform = `${port ? "" : "translate(-50%, -50%) "}translate3d(0, 0, 0)`; // it rides in right under the hero, then stays put while Works covers it
 
-    // frame: a card that follows the hero up the screen, then opens to the full screen
-    const k = reduce ? 1 : ease(range(pos, 0.62, 1.5)), ins = 1 - k;
-    const fy = frame.offsetHeight * (port ? 0.09 : 0.08) * ins, fx = frame.offsetWidth * (port ? 0.09 : 0.19) * ins;
+    // frame: the whole picture, words included, as a card (Figma 2205:9219). It rides in with the scroll, stands
+    // in the middle at 863 x 514, and once pinned it grows through 1137 and 1343 to the full screen
+    const K = range(pos, 1, 1.9), k = reduce ? 1 : K * K * (3 - 2 * K) * 0.6 + K * 0.4, ins = 1 - k;
+    const tall = innerHeight > innerWidth, s0 = tall ? 0.7 : 514 / 900, low = tall ? innerHeight * 0.098 : 0;
+    const fy = 0, fx = tall ? 0 : frame.offsetWidth * 0.0275 * ins;
+    frame.style.transform = `translate3d(0, ${(low * ins).toFixed(1)}px, 0) scale(${(s0 + (1 - s0) * k).toFixed(5)})`;
     frame.style.setProperty("--ct", `${fy.toFixed(1)}px`);
     frame.style.setProperty("--cb", `${fy.toFixed(1)}px`);
     frame.style.setProperty("--cl", `${fx.toFixed(1)}px`);
     frame.style.setProperty("--cr", `${fx.toFixed(1)}px`);
     frame.style.opacity = "1";
     // light is scrubbed by scroll: down brings it up, up dims it again (lightly smoothed)
-    revealGoal = range(pos, port ? 0.3 : 0.5, 2.3);
+    revealGoal = range(pos, 1.35, 2.5);
     revealS = reduce ? 1 : lerp(revealS, revealGoal, 0.12);
     const reveal = revealS;
-    const zoom = 1 + 0.3 * ins + 0.06 * (1 - reveal) + 0.08 * wEnter;
+    const zoom = 1 + 0.03 * (1 - reveal) + 0.08 * wEnter;
     amx = lerp(amx, atx, 0.05); amy = lerp(amy, aty, 0.05);
     window.__about = { reveal, zoom, mx: amx, my: amy };
-    aboutCopy.style.transform = `translate3d(${(amx * -26).toFixed(1)}px, ${(amy * -16).toFixed(1)}px, 0)`;
+    aboutCopy.style.transform = `translate3d(${(amx * -26 + (tall ? 0 : innerWidth * 0.034 * ins)).toFixed(1)}px, ${(amy * -16 + (tall ? 0 : innerHeight * 0.05 * range(pos, 1.6, 2.2))).toFixed(1)}px, 0)`;
     const Q = range(-aTop, 0, pinLen), nl = lineEls.length;
     photo.style.setProperty("--zoom", zoom.toFixed(4));
     const w = frame.offsetWidth, h = frame.offsetHeight, maxR = Math.hypot(0.5 * w, 0.64 * h) * 1.05;
@@ -292,37 +289,33 @@
     lineEls.forEach((el, i) => {
       // each line climbs from further below than the one above it, then all keep moving with the
       // scroll: the top line leads, so the lines open up a little and never run into each other
-      const t = reduce ? 1 : ease(range(q, 0.24 + i * 0.06, 0.52 + i * 0.06));
-      const drift = reduce ? 0 : -range(Q, 0.3, 1) * (110 + (nl - 1 - i) * 20) * Math.min(1, vh / 720);
+      const t = reduce ? 1 : ease(range(pos, 0.3 + i * 0.07, 0.86 + i * 0.05));
+      const drift = reduce ? 0 : -(range(Q, 0.36, 1) * 14 + range(vh - wTop, 0, vh) * (150 + (nl - 1 - i) * 26)) * Math.min(1, vh / 720);
       el.style.transform = `translate3d(0, ${(((1 - t) * (190 + i * 60) + drift) * S()).toFixed(1)}px, 0)`;
       el.style.opacity = t.toFixed(3);
     });
 
     // Works rises with a curved edge that flattens as it arrives
-    dome(works, wEnter);
+    dome(works, range(vh - wTop, 0, vh));
 
     // Works -> Contact: same curved edge; Works drifts up and dims under it
     // Works -> Recognition rises over it with the same curved edge
     const cTop = awards.getBoundingClientRect().top;
     const cEnter = ease(range(vh - cTop, 0, vh));
-    dome(awards, cEnter);
-    if (!awardsOn && cEnter > 0.55) { awardsOn = true; awards.classList.add("is-on"); countAwards(); }
+    dome(awards, range(vh - cTop, 0, vh));
+    if (!awardsOn && cEnter > 0.55) { awardsOn = true; awards.classList.add("is-on"); }
     wordmark.style.setProperty("--p", range(scrollY, maxY - vh * 0.7, maxY - 4).toFixed(4));
   }
 
-  // curved top edge: an ellipse whose top touches the element's top; wide and flat at e = 1
-  function dome(el, e) {
-    if (reduce || e >= 0.999) { el.style.clipPath = "none"; return; }
-    const W = innerWidth, H = innerHeight;
-    if (port) {
-      // narrow screens: a tall ellipse turns into a bullet, so use a full-width
-      // panel whose top is a soft arc sized from the width, easing out to square
-      const q = 1 - e, h = W * 0.42 * q * q;
-      el.style.clipPath = `inset(0 round 50% 50% 0 0 / ${h.toFixed(1)}px ${h.toFixed(1)}px 0 0)`;
-      return;
+  // curved top edge: an arc standing on the section. Only its scale changes, following the distance left
+  // to the top of the screen, so it is already flat, with no snap, when the section arrives (t = 0..1)
+  function dome(el, t) {
+    const h = reduce ? 0 : (port ? innerWidth * 0.36 : innerHeight * 0.36) * Math.pow(1 - t, 1.5);
+    if (!el._arc) {
+      el.insertAdjacentHTML("afterbegin", '<svg class="arc" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100Q50 -100 100 100Z"/></svg>');
+      el._arc = el.firstElementChild;
     }
-    const rx = W * (0.62 + 2.4 * e * e), ry = H * (0.9 + 3.5 * e * e);
-    el.style.clipPath = `ellipse(${rx.toFixed(0)}px ${ry.toFixed(0)}px at 50% ${ry.toFixed(0)}px)`;
+    el._arc.style.transform = `scaleY(${(h / 100).toFixed(4)})`;
   }
 
   mqPort.addEventListener("change", (e) => {

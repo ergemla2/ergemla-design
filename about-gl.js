@@ -116,7 +116,7 @@
       col += vec3(0.40, 0.48, 0.60) * hz * (0.10 + 0.16 * beam) * (1.0 - 0.8 * exp(-d * d * 7.0));
 
       // vignette that relaxes as the room lights up
-      col *= mix(0.8, 1.0, clamp(smoothstep(0.9, 0.2, d) * (1.0 - p) + p, 0.0, 1.0));
+      col *= mix(0.94, 1.0, clamp(smoothstep(0.9, 0.2, d) * (1.0 - p) + p, 0.0, 1.0));
 
       // whisper of grain
       col += (hash(gl_FragCoord.xy + fract(uTime) * 91.0) - 0.5) * 0.018;
