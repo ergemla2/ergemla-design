@@ -64,7 +64,7 @@
     const el = document.getElementById(id);
     if (!el) return null;
     const top = el.getBoundingClientRect().top + scrollY;
-    return id === "about" ? top + innerHeight * 0.6 : top;
+    return id === "about" ? top + innerHeight * 0.75 : top;
   }
   // arriving with a #section (e.g. from the Playground menu): land on it
   (window.__loader || Promise.resolve()).then(() => {
@@ -144,7 +144,7 @@
       if (port) { // portrait: the line climbs through the upper half of the screen
         const W = innerWidth, H = innerHeight;
         // the first full card ends just above the intro text
-        const ch = c.offsetHeight, y0 = Math.max(H * 0.16, Math.min(intro.offsetTop, snav.offsetTop) - 24 - ch);
+        const ch = c.offsetHeight, y0 = Math.max(H * 0.16, intro.offsetTop - 24 - ch);
         x = W * 0.06 + W * 0.17 * s;
         y = y0 - H * 0.085 * s;
       } else {
@@ -197,6 +197,10 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(buildLines);
   let rsz; addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(buildLines, 150); });
   const intro = hero.querySelector(".intro");
+  // the About picture and its words answer the pointer in opposite directions
+  const aboutCopy = about.querySelector(".about__copy");
+  let amx = 0, amy = 0, atx = 0, aty = 0;
+  if (fine && !reduce) addEventListener("pointermove", (e) => { atx = e.clientX / innerWidth - 0.5; aty = e.clientY / innerHeight - 0.5; }, { passive: true });
   let revealS = 0, revealGoal = 0;
 
   /* ---------- Works: see works2.js ---------- */
@@ -261,32 +265,36 @@
     // About -> Works numbers first: the covered scene drifts up a little and dims
     const wTop = works.getBoundingClientRect().top;
     const wEnter = ease(range(vh - wTop, 0, vh));
-    aboutCanvas.style.transform = `${port ? "" : "translate(-50%, -50%) "}translate3d(0, ${(-Math.max(0, aTop)).toFixed(1)}px, 0)`; // full screen: it stays put while Works covers it
+    aboutCanvas.style.transform = `${port ? "" : "translate(-50%, -50%) "}translate3d(0, 0, 0)`; // it rides in right under the hero, then stays put while Works covers it
 
-    // frame: fades in at half size as the hero clears, then grows to the full portrait
-    const k = reduce ? 1 : ease(range(pos, 0.55, 1.25));   // ...then the portrait arrives
-    const size = 0.5 + 0.5 * k, ins = 1 - k;
-    const fy = (frame.offsetHeight / 2) * (1 - size), fx = (frame.offsetWidth / 2) * (1 - size);
+    // frame: a card that follows the hero up the screen, then opens to the full screen
+    const k = reduce ? 1 : ease(range(pos, 0.62, 1.5)), ins = 1 - k;
+    const fy = frame.offsetHeight * (port ? 0.09 : 0.08) * ins, fx = frame.offsetWidth * (port ? 0.09 : 0.19) * ins;
     frame.style.setProperty("--ct", `${fy.toFixed(1)}px`);
     frame.style.setProperty("--cb", `${fy.toFixed(1)}px`);
     frame.style.setProperty("--cl", `${fx.toFixed(1)}px`);
     frame.style.setProperty("--cr", `${fx.toFixed(1)}px`);
-    frame.style.opacity = (reduce ? +(pos > 0.6) : ease(range(pos, 0.5, 0.72))).toFixed(3);
+    frame.style.opacity = "1";
     // light is scrubbed by scroll: down brings it up, up dims it again (lightly smoothed)
-    revealGoal = range(pos, 1.15, 2.5);
+    revealGoal = range(pos, port ? 0.3 : 0.5, 2.3);
     revealS = reduce ? 1 : lerp(revealS, revealGoal, 0.12);
     const reveal = revealS;
     const zoom = 1 + 0.3 * ins + 0.06 * (1 - reveal) + 0.08 * wEnter;
-    window.__about = { reveal, zoom };
+    amx = lerp(amx, atx, 0.05); amy = lerp(amy, aty, 0.05);
+    window.__about = { reveal, zoom, mx: amx, my: amy };
+    aboutCopy.style.transform = `translate3d(${(amx * -26).toFixed(1)}px, ${(amy * -16).toFixed(1)}px, 0)`;
+    const Q = range(-aTop, 0, pinLen), nl = lineEls.length;
     photo.style.setProperty("--zoom", zoom.toFixed(4));
     const w = frame.offsetWidth, h = frame.offsetHeight, maxR = Math.hypot(0.5 * w, 0.64 * h) * 1.05;
     photo.style.setProperty("--r0", `${reveal * maxR}px`);
     photo.style.setProperty("--r1", `${reveal > 0 ? reveal * maxR + 0.16 * w * clamp(reveal * 3) : 0}px`);
     // headline lines rise from below at staggered speeds and keep drifting up (scrubbed)
     lineEls.forEach((el, i) => {
-      const t = reduce ? 1 : ease(range(q, 0.18 + i * 0.06, 0.5 + i * 0.06));
-      const drift = reduce ? 0 : -range(q, 0.5, 1) * 56 * Math.min(1, vh / 720);
-      el.style.transform = `translate3d(0, ${(((1 - t) * (150 + i * 40) + drift) * S()).toFixed(1)}px, 0)`;
+      // each line climbs from further below than the one above it, then all keep moving with the
+      // scroll: the top line leads, so the lines open up a little and never run into each other
+      const t = reduce ? 1 : ease(range(q, 0.24 + i * 0.06, 0.52 + i * 0.06));
+      const drift = reduce ? 0 : -range(Q, 0.3, 1) * (110 + (nl - 1 - i) * 20) * Math.min(1, vh / 720);
+      el.style.transform = `translate3d(0, ${(((1 - t) * (190 + i * 60) + drift) * S()).toFixed(1)}px, 0)`;
       el.style.opacity = t.toFixed(3);
     });
 

@@ -2,7 +2,7 @@
    The belt, its loader hand-off and the phone composition stay the ones from v3.css / v3.js. */
 :root { --dot: "Doto", ui-monospace, monospace; --pix: "Rubik Pixels", "Doto", monospace; --expo: cubic-bezier(0.19, 1, 0.22, 1); --quart: cubic-bezier(0.76, 0, 0.24, 1); }
 
-html:not(.is-port) .snav { display: none !important; }
+.snav { display: none !important; }
 
 .ring, .topbar { display: none !important; }
 
@@ -27,31 +27,31 @@ html:not(.is-port) .snav { display: none !important; }
 .h2.on .mq__run .bch { transform: none; }
 
 
-/* ---------- phones: the live composition (belt, intro, four big words) in the new look ---------- */
-html.is-port .mq { display: none; }
-html.is-port .snav { color: #000; font-weight: 700; }
+/* ---------- phones and tablets: the same hero, stacked. Skills under the bar, the belt climbing beside
+   them, intro + rule + meta, and the moving headline along the bottom ---------- */
+html.is-port { --gx: 20px; --mqf: min(31vw, 17svh); --base: calc(26px + env(safe-area-inset-bottom, 0px)); --words: calc(var(--mqf) * 0.9); }
 html.is-port .h2c { display: contents; }
-html.is-port { --base: calc(22px + env(safe-area-inset-bottom, 0px)); --words: calc(var(--fs) * 3.92); }
-html.is-port .h2 .meta { position: absolute; left: 20px; right: 20px; bottom: calc(var(--base) + var(--words) + 16px); font-size: 12px; line-height: 18px; justify-content: flex-end; }
-html.is-port .h2 .meta span:not(:last-child) { display: none; }
-html.is-port .sk { left: 20px; top: auto; bottom: calc(var(--base) + var(--words) + 16px); height: 18px; font-size: 12px; line-height: 18px; }
-html.is-port .h2 .rule { position: absolute; left: 20px; right: 20px; margin: 0; bottom: calc(var(--base) + var(--words) + 44px); }
-html.is-port .h2 .intro { position: absolute; left: 20px; right: 20px; bottom: calc(var(--base) + var(--words) + 58px); font-size: clamp(16px, 4.5vw, 22px); line-height: 1.35; }
+html.is-port .mq { bottom: var(--base); height: var(--words); }
+html.is-port .mq__run { font-size: var(--mqf); }
+html.is-port .h2 .meta { position: absolute; left: var(--gx); right: var(--gx); bottom: calc(var(--base) + var(--words) + 18px); font-size: 12px; line-height: 18px; justify-content: space-between; }
+html.is-port .h2 .rule { position: absolute; left: 0; right: var(--gx); margin: 0; bottom: calc(var(--base) + var(--words) + 48px); }
+html.is-port .h2 .intro { position: absolute; left: var(--gx); right: var(--gx); bottom: calc(var(--base) + var(--words) + 64px); font-size: clamp(16px, 4.5vw, 24px); line-height: 1.35; }
+html.is-port .sk { left: var(--gx); top: calc(105px + env(safe-area-inset-top, 0px)); height: calc(4 * 20px); font-size: 12px; line-height: 20px; }
+@media (max-width: 639px) { html.is-port .h2 .meta span:nth-child(2) { display: none; } }
+@media (max-width: 639px) and (max-height: 700px) { html.is-port .sk { display: none; } }
 @media (min-width: 640px) {
-  html.is-port { --base: calc(max(24px, 4vw) + env(safe-area-inset-bottom, 0px)); }
-  html.is-port .h2 .intro { left: 57%; right: max(24px, 4vw); bottom: calc(var(--base) + var(--fs) * 0.12 + 44px); font-size: clamp(15px, 2.2vw, 24px); }
-  html.is-port .h2 .rule { left: 57%; right: 0; bottom: calc(var(--base) + var(--fs) * 0.12 + 30px); }
-  html.is-port .h2 .meta { left: 57%; right: auto; bottom: calc(var(--base) + var(--fs) * 0.12); }
-  html.is-port .sk { left: max(24px, 4vw); top: calc(96px + env(safe-area-inset-top, 0px)); bottom: auto; height: calc(6 * 22px); font-size: 14px; line-height: 22px; }
+  html.is-port { --gx: max(24px, 4vw); --mqf: min(24vw, 20svh); }
+  html.is-port .h2 .intro { right: auto; width: min(76vw, 640px); }
+  html.is-port .h2 .rule { right: auto; width: calc(var(--gx) + min(76vw, 640px)); }
+  html.is-port .h2 .meta { justify-content: flex-start; gap: 24px; font-size: 14px; }
+  html.is-port .sk { height: calc(6 * 24px); font-size: 14px; line-height: 24px; }
 }
-@media (min-width: 640px) and (max-height: 520px) { html.is-port .sk { height: 66px; } }
+@media (min-width: 640px) and (max-height: 520px) { html.is-port .sk { display: none; } html.is-port .h2 .intro { width: 46vw; font-size: 15px; } html.is-port .h2 .rule { width: calc(var(--gx) + 54vw); } }
 
 @media (prefers-reduced-motion: reduce) { .h2 *, .h2 *::before { transition-duration: 0.01s !important; transition-delay: 0s !important; animation: none !important; } }
-/* the About scene is held over the hero until it opens, so it must not catch the hero's clicks */
-html:not(.is-scrolled) .about, html:not(.is-scrolled) .about * { pointer-events: none !important; }
 .h2 .intro { text-wrap: balance; }
-@media (min-width: 640px) and (max-height: 520px) { html.is-port .sk { display: none; } }
 /* the portrait fills the screen, the bar floats over it */
+.about { height: 370vh; }
 .about .canvas { width: 100%; height: 100%; }
 .about .about__frame, html.is-port .about__frame { left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; }
 html:not(.is-port) .about__copy { left: max(20px, calc(50 * 100vw / 1600)); top: auto; bottom: max(28px, calc(50 * 100vw / 1600)); width: calc(880 * var(--u)); gap: calc(36 * var(--u)); }

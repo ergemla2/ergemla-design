@@ -29,8 +29,3 @@ s = s.replace(/<script src="v3\.js[^>]*><\/script>/, (m) => `${m}\n<script src="
 if (!s.includes('src="hero2.js')) { console.error("hero-v2: v3.js tag not found"); process.exit(1); }
 fs.writeFileSync(p, s);
 console.log("hero-v2 ok");
-
-// reduced motion: the portrait used to sit over the hero from the start; it now waits until the hero has scrolled away
-const j = "public/v3.js", a = "frame.style.opacity = (reduce ? 1 :", b = "frame.style.opacity = (reduce ? +(pos > 0.6) :";
-const t = fs.readFileSync(j, "utf8");
-if (t.includes(a)) fs.writeFileSync(j, t.replace(a, b)); else if (!t.includes(b)) console.error("hero-v2: frame line not found in v3.js");

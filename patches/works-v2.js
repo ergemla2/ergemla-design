@@ -7,7 +7,7 @@ const v = (process.env.VERCEL_GIT_COMMIT_SHA || String(Date.now())).slice(0, 12)
 const W = [
   ["Modohouz", "modohouz", "#999c9f", "Brand, design system, UI/UX", "wk/m-modohouz.webp", "700/2030", "1800/1013"],
   ["Rollpop", "rollpop", "#0c0f12", "iGaming, brand, design system, UI/UX", "rollpop/m-home.webp", "390/3220", "1800/2880"],
-  ["Pine", "pine", "#4ea660", "Brand, design system, UI/UX", "wk/m-pine.webp", "692/2006", "1800/3060"],
+  ["Pine", "pine", "#4ea660", "Brand, design system, UI/UX", "wk/m-pine.webp", "692/2006", "1776/3060"],
   ["Almasika", "almasika", "#68625c", "Brand, design system, UI/UX", "wk/m-almasika.webp", "640/1376", "1800/3060"],
 ];
 const card = ([n, f, c, d, m, mr, r], k) => {

@@ -67,7 +67,7 @@
 
 /* ---------- phones and tablets: one pinned screen, the cards travel sideways with the scroll ---------- */
 html.is-port .wk { --w: calc(100vw / 390); --gx: 16px; padding: 0; }
-html.is-port .wk__s { display: flex; flex-direction: column; min-height: 100svh; padding: calc(96px + env(safe-area-inset-top, 0px)) 0 calc(20px + env(safe-area-inset-bottom, 0px)); }
+html.is-port .wk__s { display: flex; flex-direction: column; min-height: 100svh; padding: calc(106px + env(safe-area-inset-top, 0px)) 0 calc(20px + env(safe-area-inset-bottom, 0px)); }
 html.is-port .wk.is-live .wk__s { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden; overflow: clip; }
 html.is-port .wk__t { --t: min(17vw, 9.4svh); flex-direction: column; align-items: flex-start; gap: 0; height: auto; padding: 0 var(--gx); font-size: var(--t); }
 html.is-port .rl { width: 100%; height: 1.16em; margin-top: 0.02em; }
@@ -84,6 +84,6 @@ html.is-port .wc__scr { transition: none; will-change: transform; }
 @media (max-width: 639px) { html.is-port .wk__g li:nth-child(2) .wc__scr img { margin-top: -11.5%; } }
 @media (min-width: 640px) { html.is-port .wk { --gx: max(24px, 4vw); } html.is-port .wk__t { flex-direction: row; align-items: center; gap: 0.2em; --t: min(9.6vw, 13svh); } html.is-port .rl { width: 5.5em; } html.is-port .wk__p { max-width: 460px; } html.is-port .wk__g { --cw: min(66vw, 62svh); } }
 /* phones on their side: the title shares one short line, the cards take the rest */
-@media (max-height: 519px) { html.is-port .wk__s { padding-top: 80px; padding-bottom: 0; } html.is-port .wk__p { display: none; } html.is-port .wk__g { --cw: 58vw; margin-top: 6px; }
+@media (max-height: 519px) { html.is-port .wk__s { padding-top: 97px; padding-bottom: 0; } html.is-port .wk__p { display: none; } html.is-port .wk__g { --cw: 58vw; margin-top: 6px; }
   html.is-port .wc__txt { top: 18px; display: flex; align-items: baseline; } html.is-port .wc__txt b { font-size: 24px; } html.is-port .wc__br { top: 54px; } }
 @media (prefers-reduced-motion: reduce) { .wk__m .bch, .rl, .lbl__bg, .lbl rect, .lbl__big b, .lbl__sm i, .wc__br, .wc__scr { transition: none !important; } }

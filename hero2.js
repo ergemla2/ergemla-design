@@ -59,13 +59,13 @@
     vel = lerp(vel, scrollY - ly, 0.2); ly = scrollY;
     const e = scrollY / innerHeight; if (e > 1.05 && hero.dataset.off) return;
     hero.dataset.off = e > 1.05 ? "1" : "";
-    const u = innerWidth / 1600, k = t0 == null ? 0 : now - t0, out = range(e, 0, 0.55);
+    const u = Math.max(0.55, innerWidth / 1600), k = t0 == null ? 0 : now - t0, out = range(e, 0, 0.55);
     if (!reduce && k > 1400) { v = lerp(v, 112 * u + Math.min(1400 * u, Math.abs(vel) * 38 * u), 0.08); x -= v * dt; }
     if (runW) x %= runW;
     track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
     if (!reduce && t0 != null) skT += dt;
     drawSkills(range(k, 200, 1200) * (1 - range(e, 0.05, 0.4)));
-    mq.style.translate = `0 ${(-out * innerHeight * 0.32).toFixed(1)}px`; mq.style.opacity = 1 - range(e, 0.12, 0.42);
+    mq.style.translate = `0 ${(-out * innerHeight * 0.05).toFixed(1)}px`; mq.style.opacity = 1; // it leaves last, right above the About card
     [rule, meta].forEach((el) => { el.style.translate = `0 ${(-smooth(out) * innerHeight * 0.4).toFixed(1)}px`; el.style.opacity = 1 - range(e, 0.05, 0.35); });
   }
   const fonts = Promise.race([document.fonts ? Promise.all(['700 20px "Stack Sans Headline"', '900 20px "Doto"', '400 20px "Rubik Pixels"'].map((f) => document.fonts.load(f))).catch(() => {}) : 0, new Promise((r) => setTimeout(r, 1500))]);

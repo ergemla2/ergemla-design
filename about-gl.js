@@ -53,7 +53,11 @@
       vec2 uv = vec2(s.x, s.y - uShift);
       if (sa > uImgAspect) uv.y = (uv.y - 0.5) * (uImgAspect / sa) + 0.5;
       else uv.x = (uv.x - 0.5) * (sa / uImgAspect) + 0.5;
-      return FACE + (uv - FACE) / uZoom;
+      uv = FACE + (uv - FACE) / (uZoom * 1.035);
+      // depth: the wall and the back row barely move, the face more, the man in front the most
+      float dep = 0.25 + 0.5 * exp(-pow((uv.x - 0.5) / 0.19, 2.0));
+      dep = mix(dep, 1.25, smoothstep(0.66, 0.82, uv.x));
+      return uv + uMouse * dep * 0.022;
     }
 
     // a soft key light coming up on the face: no hard front, no colour fringe.
@@ -79,7 +83,7 @@
       vec2 dv = (uv - FACE) * asp;
       float d = length(dv * vec2(1.0, 0.8));
 
-      float L = p * 2.1;
+      float L = p * 2.1 + sin(uTime * 0.55) * 0.09 * p; // the key light breathes
       float k = 1.0 - smoothstep(L - 0.95, L, d);
       k = k * k * (3.0 - 2.0 * k);
 
@@ -100,6 +104,16 @@
       // warm bloom on the face while the light rises
       float breath = sin(3.14159 * p);
       col += vec3(1.0, 0.88, 0.74) * exp(-d * d * 14.0) * breath * 0.07;
+
+      // a back light that never stops: it wanders behind the crowd and picks out their edges
+      float sx = 0.5 + 0.46 * sin(uTime * 0.32) + uMouse.x * 0.5;
+      float rim = smoothstep(0.10, 0.42, dot(dark, vec3(0.33)) * 1.6);
+      float beam = exp(-pow((uv.x - sx) / 0.17, 2.0));
+      col += vec3(0.62, 0.74, 0.95) * rim * beam * 0.34 * (1.0 - 0.75 * exp(-d * d * 9.0) * p);
+      // thin haze drifting through the studio, pushed by the pointer
+      vec2 hp = uv * asp * 2.1 + vec2(uTime * 0.045, -uTime * 0.03) - uMouse * 0.55;
+      float hz = smoothstep(0.38, 0.86, fbm(hp + 0.6 * noise(hp * 1.3 - uTime * 0.05)));
+      col += vec3(0.40, 0.48, 0.60) * hz * (0.10 + 0.16 * beam) * (1.0 - 0.8 * exp(-d * d * 7.0));
 
       // vignette that relaxes as the room lights up
       col *= mix(0.8, 1.0, clamp(smoothstep(0.9, 0.2, d) * (1.0 - p) + p, 0.0, 1.0));
@@ -197,9 +211,11 @@
       const r = sticky.getBoundingClientRect();
       if (r.bottom <= 0 || r.top >= innerHeight) return; // off screen: skip drawing
       const a = window.__about || { reveal: 0, zoom: 1.12 };
-      mx += (tmx - mx) * 0.12; my += (tmy - my) * 0.12; on += (tOn - on) * 0.08;
+      on += (tOn - on) * 0.08;
       resize();
-      gl.uniform2f(U.uMouse, mx, my);
+      // pointer plus a slow sway of its own, so the scene is alive on touch screens too
+      const T = reduce ? 0 : (now - t0) / 1000;
+      gl.uniform2f(U.uMouse, (a.mx || 0) + 0.3 * Math.sin(T * 0.42), (a.my || 0) * 0.7 + 0.16 * Math.sin(T * 0.31 + 1));
       gl.uniform1f(U.uMouseOn, on * (1 - a.reveal));
       gl.uniform1f(U.uProg, a.reveal);
       gl.uniform1f(U.uZoom, a.zoom);
