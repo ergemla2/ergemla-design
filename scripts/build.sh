@@ -60,6 +60,8 @@ node patches/meta.js
 node patches/next-unify.js
 # 7) hero v2 + full menu on the home page
 node patches/hero-v2.js
+# 7a) one header on every page: white bar + full-screen menu
+node patches/bar.js
 # 7b) works section v2: title, label and the pinned cards
 node patches/works-v2.js
 # 8) one ground colour everywhere (hero grey)
