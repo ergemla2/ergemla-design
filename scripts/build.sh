@@ -49,6 +49,15 @@ fi
 ( mkdir -p /tmp/og && cd /tmp/og && npm init -y >/dev/null 2>&1 \
   && npm install sharp@0.33.5 opentype.js@1.3.4 @fontsource/stack-sans-headline@5.3.0 @fontsource/stack-sans-text@5.3.0 --no-audit --no-fund --silent >/dev/null ) \
   && NODE_PATH=/tmp/og/node_modules node scripts/og.js public /tmp/og || echo "og: share images skipped"
+# 2e) the full-screen About photos, 2560px wide: from the live site once they are there, the first time from the
+#     Figma originals; if neither answers the page keeps the small PNGs
+big() {
+  o="public/assets/$1-xl.webp"; [ -s "$o" ] && return 0
+  curl -fsSL --retry 2 -o "$o" "$SRC/assets/$1-xl.webp" 2>/dev/null && return 0; rm -f "$o"
+  curl -fsSL --retry 3 -o "/tmp/og/$1.png" "$2" && NODE_PATH=/tmp/og/node_modules node -e 'require("sharp")(process.argv[1]).resize({ width: 2560 }).webp({ quality: 84, effort: 5 }).toFile(process.argv[2]).catch((e) => { console.error(e); process.exit(1); })' "/tmp/og/$1.png" "$o" || { rm -f "$o"; echo "about: $1 large photo skipped"; }
+}
+big about-lit "https://www.figma.com/api/mcp/asset/6b2f2830-ade7-4e9a-927a-62df8b128fb4"
+big about-dark "https://www.figma.com/api/mcp/asset/11f379cc-0154-4439-811e-ef0e0d6c0e03"
 # 3) Dribbble shots listed in shots.json
 grep -o '"f": *"[^"]*"' public/shots.json | sed 's/.*"\([^"]*\)"$/\1/' | xargs -P 16 -I{} bash -c 'fetch "$@"' _ {}
 # 4) small idempotent fixes on top (scripts/patches.sh)
@@ -64,6 +73,8 @@ node patches/hero-v2.js
 node patches/bar.js
 # 7b) works section v2: title, label and the pinned cards
 node patches/works-v2.js
+# 7c) about: the sharp full-screen photos
+node patches/about-full.js
 # 8) one ground colour everywhere (hero grey)
 node patches/palette.js
 echo "Built $(find public -type f | wc -l) files"

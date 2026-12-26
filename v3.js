@@ -261,8 +261,7 @@
     // About -> Works numbers first: the covered scene drifts up a little and dims
     const wTop = works.getBoundingClientRect().top;
     const wEnter = ease(range(vh - wTop, 0, vh));
-    aboutCanvas.style.transform = `${port ? "" : "translate(-50%, -50%) "}translate3d(0, ${(-Math.max(0, aTop) - wEnter * vh * 0.18).toFixed(1)}px, 0)`;
-    aboutCanvas.style.opacity = String(1 - wEnter * 0.55);
+    aboutCanvas.style.transform = `${port ? "" : "translate(-50%, -50%) "}translate3d(0, ${(-Math.max(0, aTop)).toFixed(1)}px, 0)`; // full screen: it stays put while Works covers it
 
     // frame: fades in at half size as the hero clears, then grows to the full portrait
     const k = reduce ? 1 : ease(range(pos, 0.55, 1.25));   // ...then the portrait arrives
@@ -277,7 +276,7 @@
     revealGoal = range(pos, 1.15, 2.5);
     revealS = reduce ? 1 : lerp(revealS, revealGoal, 0.12);
     const reveal = revealS;
-    const zoom = 1 + 0.3 * ins + 0.06 * (1 - reveal);
+    const zoom = 1 + 0.3 * ins + 0.06 * (1 - reveal) + 0.08 * wEnter;
     window.__about = { reveal, zoom };
     photo.style.setProperty("--zoom", zoom.toFixed(4));
     const w = frame.offsetWidth, h = frame.offsetHeight, maxR = Math.hypot(0.5 * w, 0.64 * h) * 1.05;
@@ -286,7 +285,7 @@
     // headline lines rise from below at staggered speeds and keep drifting up (scrubbed)
     lineEls.forEach((el, i) => {
       const t = reduce ? 1 : ease(range(q, 0.18 + i * 0.06, 0.5 + i * 0.06));
-      const drift = reduce ? 0 : -range(q, 0.5, 1) * (60 + i * 14);
+      const drift = reduce ? 0 : -range(q, 0.5, 1) * 56 * Math.min(1, vh / 720);
       el.style.transform = `translate3d(0, ${(((1 - t) * (150 + i * 40) + drift) * S()).toFixed(1)}px, 0)`;
       el.style.opacity = t.toFixed(3);
     });
