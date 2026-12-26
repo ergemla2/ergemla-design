@@ -302,7 +302,6 @@
     // Works -> Recognition rises over it with the same curved edge
     const cTop = awards.getBoundingClientRect().top;
     const cEnter = ease(range(vh - cTop, 0, vh));
-    dome(awards, range(vh - cTop, 0, vh));
     if (!awardsOn && cEnter > 0.55) { awardsOn = true; awards.classList.add("is-on"); }
     wordmark.style.setProperty("--p", range(scrollY, maxY - vh * 0.7, maxY - 4).toFixed(4));
   }

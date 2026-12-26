@@ -28,7 +28,7 @@
 .lbl__bg { position: absolute; inset: 0; background: #fff200; clip-path: inset(100% 0 0 0); transition: clip-path 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.55s; }
 .lbl svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .lbl rect { fill: none; stroke: #000; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.4s ease 1.4s; }
-.lbl__big { position: relative; writing-mode: vertical-rl; height: calc(168 * var(--z)); width: calc(90 * var(--z)); margin: 0; font: 700 calc(32 * var(--z))/0.93 var(--font-head); letter-spacing: -0.02em; white-space: nowrap; }
+.lbl__big { position: relative; writing-mode: vertical-rl; height: calc(180 * var(--z)); width: calc(90 * var(--z)); margin: 0; font: 700 calc(32 * var(--z))/0.93 var(--font-head); letter-spacing: -0.02em; white-space: nowrap; }
 .lbl__big > span { display: block; overflow: hidden; }
 .lbl__big b { display: block; font-weight: inherit; transform: translate3d(0, -105%, 0); transition: transform 0.9s var(--expo) calc(0.95s + var(--i) * 0.1s); }
 .lbl__big em { display: inline-block; font-style: normal; transform: rotate(var(--s, 0deg)); }
@@ -55,7 +55,7 @@
 .wc__vw { display: block; height: calc(100% - max(24px, 36 * var(--w))); overflow: hidden; }
 .wc__scr { display: block; transition: transform 1.4s cubic-bezier(0.33, 0, 0.2, 1); } .wc__scr img { display: block; width: 100%; height: auto; }
 /* hover: the browser lifts, nothing else moves */
-@media (hover: hover) and (pointer: fine) { .wc:hover .wc__br { transform: translate3d(calc(-14 * var(--w)), calc(-26 * var(--w)), 0); } }
+@media (hover: hover) and (pointer: fine) { html:not(.is-port) .wc:hover .wc__br { transform: translate3d(calc(-14 * var(--w)), calc(-26 * var(--w)), 0); } }
 .wc:focus-visible { outline: 3px solid #fff200; outline-offset: -3px; }
 
 /* reveal: each square opens from its lower edge, the browser rises in after it */
@@ -63,7 +63,7 @@
 .wk.is-live .wc__br { transform: translate3d(0, 45%, 0); transition: transform 1.3s var(--expo) calc(var(--d, 0s) + 0.35s); }
 .wk.is-live .in .wc { clip-path: inset(0); } .wk.is-live .in .wc__br { transform: none; }
 .wk.is-live .set .wc__br { transition: transform 0.9s var(--expo); }
-@media (hover: hover) and (pointer: fine) { .wk.is-live .set .wc:hover .wc__br { transform: translate3d(calc(-14 * var(--w)), calc(-26 * var(--w)), 0); } }
+@media (hover: hover) and (pointer: fine) { html:not(.is-port) .wk.is-live .set .wc:hover .wc__br { transform: translate3d(calc(-14 * var(--w)), calc(-26 * var(--w)), 0); } }
 
 /* ---------- phones and tablets: one pinned screen, the cards travel sideways with the scroll ---------- */
 html.is-port .wk { --w: calc(100vw / 390); --gx: 16px; padding: 0; }
@@ -76,9 +76,10 @@ html.is-port .wk__g { --cw: min(82vw, 62svh); flex: 1; min-height: 0; display: f
 html.is-port .wk:not(.is-live) .wk__g { width: auto; overflow-x: auto; min-height: 380px; }
 html.is-port .wc { width: var(--cw); height: 100%; }
 html.is-port .wc__txt { left: 22px; top: 26px; gap: 12px; } html.is-port .wc__txt b { font-size: 32px; } html.is-port .wc__txt small { font-size: 13px; }
-html.is-port .wc__br { left: 22px; right: 22px; top: 96px; width: auto; bottom: 0; border-radius: 10px 10px 0 0; } html.is-port .wc__bar { --bh: 32px; padding: 0 12px; } html.is-port .wc__bar i { width: 8px; height: 8px; margin-right: 6px; } html.is-port .wc__bar svg { display: none; }
+html.is-port .wc__br { left: 22px; right: 22px; top: 96px; width: auto; bottom: -8px; border-radius: 10px 10px 0 0; } html.is-port .wc__bar { --bh: 32px; padding: 0 12px; } html.is-port .wc__bar i { width: 8px; height: 8px; margin-right: 6px; } html.is-port .wc__bar svg { display: none; }
 html.is-port .wc__url { left: 27%; right: 27%; font-size: 11px; } html.is-port .wc__vw { height: calc(100% - 32px); }
 html.is-port .wk__g li.wk__l { align-self: center; margin: 0 0 0 28px; padding-right: 12px; } html.is-port .lbl { --z: min(1.15px, 0.19svh); }
+@media (hover: hover) and (pointer: fine) { html.is-port .wk .wc:hover .wc__br { transform: translate3d(0, -6px, 0); } }
 html.is-port .wc__scr { transition: none; will-change: transform; }
 /* Rollpop's phone capture starts with a status bar; inside a browser frame it is cropped off */
 @media (max-width: 639px) { html.is-port .wk__g li:nth-child(2) .wc__scr img { margin-top: -11.5%; } }

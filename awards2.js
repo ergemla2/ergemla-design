@@ -1,6 +1,6 @@
 // Awards: six medals with weight. They fall on the word, roll (never slide), lean on each other and right
 // themselves like weighted toys; each letter is a sprung key that sinks under what stands on it.
-// The floor is the real outline of the letters, read from the font. Drag and throw, tap, or use the list.
+// The floor is the real outline of the letters, read from the font. Drag, throw or tap.
 (() => {
   const sec = document.querySelector(".aw"); if (!sec) return;
   const lot = sec.querySelector(".aw__lot"), title = sec.querySelector(".aw__t"), els = [...sec.querySelectorAll(".aw__d")], ltr = [...title.children];
@@ -24,7 +24,7 @@
     // the word runs edge to edge
     title.style.fontSize = "100px"; const a = ltr[0].getBoundingClientRect(), z = ltr[6].getBoundingClientRect(), nat = z.right - a.left + 4;
     const fs = 100 * W / nat; title.style.fontSize = `${fs.toFixed(2)}px`;
-    B = port ? Math.min(W * 0.255, innerHeight * 0.18) : Math.min(W * 0.122, innerHeight * 0.205);
+    B = port ? Math.min(W * 0.285, innerHeight * 0.18) : Math.min(W * 0.122, innerHeight * 0.205);
     const mark = document.createElement("i"); mark.style.cssText = "display:inline-block;width:0;height:0"; title.appendChild(mark);
     ltr.forEach((e) => { e.style.transform = ""; });
     const shapes = ltr.map((e) => outline(e.textContent, fs)); cap = shapes[0].rise;
@@ -92,13 +92,6 @@
     ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => d.el.addEventListener(n, drop));
   });
   function hop(d, i) { setTimeout(() => { d.vy = -Math.sqrt(2 * G * B * 0.62); d.vx += (Math.random() - 0.5) * 160; d.w += (Math.random() < 0.5 ? -1 : 1) * 7; }, i * 70); }
-  sec.querySelectorAll(".aw__list button").forEach((b) => {
-    const go = () => !reduce && D.filter((d) => d.k === b.dataset.k && d.on).forEach(hop); let last = 0;
-    const once = () => { const n = performance.now(); if (n - last > 500) { last = n; go(); } };
-    if (fine) b.addEventListener("pointerenter", once);
-    b.addEventListener("click", () => { once(); b.classList.add("tap"); setTimeout(() => b.classList.remove("tap"), 500); });
-  });
-
   let ly = scrollY, last = 0, acc = 0, ln = 0;
   function frame(now) {
     if (!live) return; requestAnimationFrame(frame);

@@ -79,6 +79,8 @@ node patches/about-full.js
 node patches/loader-v3.js
 # 7e) awards v2: six medals on the word
 node patches/awards.js
+# 7f) page transition: bars
+node patches/pt.js
 # 8) one ground colour everywhere (hero grey)
 node patches/palette.js
 echo "Built $(find public -type f | wc -l) files"

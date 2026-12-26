@@ -8,18 +8,16 @@ const ring = (id, t, r = 78, f = 15) => `<path id="${id}" d="M100,100 m0,${r} a$
 const base = `<circle class="face" cx="100" cy="100" r="100"/><circle class="line" cx="100" cy="100" r="95.5" stroke-width="5" stroke-dasharray="1.3 2.868"/>`;
 const mid = (lines, f, lh) => lines.map((t, i) => `<text class="ink" x="100" y="${(100 + f * 0.35 + (i - (lines.length - 1) / 2) * lh).toFixed(1)}" font-size="${f}" letter-spacing="${(-f * 0.045).toFixed(2)}" text-anchor="middle">${t}</text>`).join("");
 const svg = (x) => `<svg viewBox="0 0 200 200" aria-hidden="true">${base}${x}</svg>`;
-const day = (y, i) => `<div class="aw__d d" data-k="d" role="listitem" aria-label="Site of the Day, ${y}">${svg(ring("awd" + i, "SITE OF THE DAY — AWWWARDS — ", 79, 18) + `` + mid(["’" + String(y).slice(2)], 82, 0))}</div>`;
+const day = (i) => `<div class="aw__d d" data-k="d" role="listitem" aria-label="Site of the Day">${svg(ring("awd" + i, "AWWWARDS — AWWWARDS — ", 80, 17) + `` + mid(["Site", "of the", "Day"], 41, 37))}</div>`;
 const hm = `<div class="aw__d h" data-k="h" role="listitem" aria-label="Honorable Mention">${svg(mid(["Honorable", "Mention"], 33, 33))}</div>`;
 const DISCS = [
   `<div class="aw__d m" data-k="m" role="listitem" aria-label="Site of the Month">${svg(ring("awm", "AWWWARDS — AWWWARDS — AWWWARDS — ", 82, 12.5) + mid(["Site", "of the", "Month"], 40, 36))}</div>`,
-  day(2018, 1), hm, day(2019, 2), hm, day(2020, 3),
+  day(1), hm, day(2), hm, day(3),
 ].join("\n        ");
-const row = (k, n, t, y) => `<li><button type="button" data-k="${k}"><span>${n}</span><span>${t}</span><small>${y}</small></button></li>`;
 const HTML = `<section class="awards aw" id="awards" data-tone="light" aria-labelledby="awT">
     <div class="aw__in">
       <div class="aw__top">
         <p class="aw__p" data-reveal="lines">Six awards from the Awwwards jury. Every one was a team effort, and a reminder that the details nobody asks for are the ones people remember.</p>
-        <ul class="aw__list">${row("m", 1, "Site of the Month", "")}${row("d", 3, "Site of the Day", "2018, 2019, 2020")}${row("h", 2, "Honorable Mention", "")}</ul>
       </div>
       <div class="aw__lot" role="list" aria-label="Six awards">
         ${DISCS}

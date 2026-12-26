@@ -16,7 +16,7 @@ const card = ([n, f, c, d, m, mr, r], k) => {
         <li style="--d:${(k % 2) * 0.12}s"><a class="wc" href="${f}.html" data-pt="${n}" aria-label="${n}, case study" style="--c:${c};--go:${n === "Modohouz" ? 200 : 420}">
           <span class="wc__txt"><b>${n.toUpperCase()}</b><small>${d}</small></span>
           <span class="wc__br" aria-hidden="true"><span class="wc__bar"><i></i><i></i><i></i><svg viewBox="0 0 60 18"><rect x="1" y="2" width="19" height="14" rx="3"/><path d="M8 2v14M42 3l-6 6 6 6M54 3l6 6-6 6"/></svg><span class="wc__url">${f}</span></span>
-          <span class="wc__vw"><span class="wc__scr"><picture><source media="${n === "Modohouz" ? "(max-width: 639px), (max-aspect-ratio: 4/5)" : "(max-width: 639px)"}" srcset="${m}" width="${mw}" height="${mh}"><img src="wk/${f}.webp" width="${w}" height="${h}" alt=""></picture></span></span></span></a></li>`;
+          <span class="wc__vw"><span class="wc__scr"><picture><source media="${n === "Modohouz" ? "(max-width: 639px), (max-aspect-ratio: 4/5)" : "(max-width: 639px)"}" srcset="${m}?v=2" width="${mw}" height="${mh}"><img src="wk/${f}.webp?v=2" width="${w}" height="${h}" alt=""></picture></span></span></span></a></li>`;
 };
 const LABEL = `
         <li class="wk__l"><div class="lbl" role="img" aria-label="Internet resident, est. 2012. Still curious after all these years.">

@@ -1,40 +1,35 @@
-// Page transitions, shared by every page.
-// Leaving: the page sinks back and softens, an orange sheet and an ink sheet rise with an arched top,
-// and the next page's name is set letter by letter with its index above it.
-// Arriving: the name lifts away, the sheets carry on up and off the top, and the new page rises into place,
-// so the two halves read as one move across pages.
+// Page transitions, shared by every page. The bars of the home page (Figma 2205:9138) do the work:
+// Leaving: thin lines run out across the screen from where you clicked, swell until they close it, and the
+// next page's name comes up in pixels and sets solid. Arriving: the name goes, the same bars thin out to
+// lines and run off, so both halves read as one move. Projects close in their own colour.
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const N = 11, COL = { modohouz: "#8b8e92", rollpop: "#0c0f12", pine: "#4ea660", almasika: "#68625c" };
   const css = `
-.pt { position: fixed; inset: 0; z-index: 1000; pointer-events: none; }
-.pt > i { position: absolute; left: 0; right: 0; top: 0; height: 100%; will-change: transform, border-radius; }
-.pt__a { background: #e9631a; }
-.pt__b { background: #1c1c19; }
-.pt__c { position: absolute; left: 50%; top: 50vh; transform: translate(-50%, -50%); display: grid; justify-items: center; gap: 14px; color: #ebebdf; }
-.pt__n { overflow: hidden; font: 500 13px/1 "Stack Sans Text", "Sora", system-ui, sans-serif; letter-spacing: 0.12em; color: rgba(235, 235, 223, 0.6); }
-.pt__n span { display: block; transform: translateY(110%); }
-.pt__l { display: flex; overflow: hidden; padding: 0 0.04em 0.06em; font: 700 clamp(48px, 11vw, 190px)/0.9 "Stack Sans Headline", "Sora", system-ui, sans-serif; letter-spacing: -0.045em; white-space: nowrap; }
-.pt__l b { display: inline-block; font-weight: inherit; transform: translateY(110%) rotate(8deg); transform-origin: 0 100%; }
-.pt__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #e9631a; transform: scaleX(0); transform-origin: 0 50%; }
-.pt.is-busy { pointer-events: auto; cursor: progress; }`;
+.pt { position: fixed; inset: 0; z-index: 1000; pointer-events: none; overflow: hidden; visibility: hidden; --c: #000; }
+.pt.is-on { visibility: visible; } .pt.is-busy { pointer-events: auto; cursor: progress; }
+.pt__s { position: absolute; left: 0; width: 100%; height: calc(100% / ${N} + 1px); background: var(--c); will-change: transform; }
+.pt__l { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; display: flex; justify-content: center; overflow: hidden; padding: 0.06em 0 0.08em; color: #fff; font: 700 100px/0.9 "Stack Sans Headline", system-ui, sans-serif; letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; }
+.pt__l b { display: inline-block; font-weight: 700; text-align: center; will-change: transform; }
+.pt__l b.px { font-family: "Rubik Pixels", "Doto", monospace; font-weight: 400; letter-spacing: 0; }`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-  const el = document.createElement("div");
-  el.className = "pt"; el.setAttribute("aria-hidden", "true");
-  el.innerHTML = '<i class="pt__a"></i><i class="pt__b"><div class="pt__c"><div class="pt__n"><span></span></div><div class="pt__l"></div></div><span class="pt__bar"></span></i>';
+  const el = document.createElement("div"); el.className = "pt"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = [...Array(N)].map((_, i) => `<i class="pt__s" style="top:${(i * 100 / N).toFixed(4)}%"></i>`).join("") + '<div class="pt__l"></div>';
   document.body.appendChild(el);
-  const a = el.querySelector(".pt__a"), b = el.querySelector(".pt__b"), lab = el.querySelector(".pt__l"), num = el.querySelector(".pt__n span"), bar = el.querySelector(".pt__bar");
-  const EASE = "cubic-bezier(0.76, 0, 0.24, 1)", OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
-  const R = () => Math.min(innerWidth * 0.5, innerHeight * 0.38) + "px";
-  const anim = (node, kf, o) => node.animate(kf, { fill: "both", easing: EASE, ...o });
-  const hide = () => { a.style.transform = b.style.transform = "translateY(101%)"; };
+  const S = [...el.querySelectorAll(".pt__s")], lab = el.querySelector(".pt__l");
+  const IO = "cubic-bezier(0.76, 0, 0.24, 1)", OUT = "cubic-bezier(0.16, 1, 0.3, 1)", IN = "cubic-bezier(0.7, 0, 0.84, 0)";
+  const anim = (node, kf, o) => node.animate(kf, { fill: "both", easing: IO, ...o });
+  // resting thickness of a bar as a line: thick in the middle of the screen, hair-thin at the edges
+  const thin = (i) => (0.05 + 0.2 * (1 - Math.abs(i - (N - 1) / 2) / ((N - 1) / 2))).toFixed(3);
   const page = () => document.querySelector("main") || document.body;
-  const INDEX = { home: "00", about: "01", works: "02", igaming: "03", contact: "04" };
-  const setLabel = (t) => {
-    lab.innerHTML = [...t].map((c) => `<b>${c === " " ? "&nbsp;" : c}</b>`).join("");
-    const k = t.toLowerCase().replace(/[^a-z]/g, "");
-    num.textContent = INDEX[k] ? `(${INDEX[k]})` : "( — )";
-    return [...lab.children];
+  const reset = () => { el.classList.remove("is-on", "is-busy"); [...S, lab, page()].forEach((n) => n.getAnimations({ subtree: n === lab }).forEach((x) => x.cancel())); lab.innerHTML = ""; };
+  // the name fills the width of the screen, whatever its length
+  const setLabel = (t, px) => {
+    lab.style.fontSize = "100px"; lab.style.right = "auto"; lab.innerHTML = [...t].map((c) => `<b>${c === " " ? "&nbsp;" : c}</b>`).join("");
+    const w = lab.offsetWidth || 1, fs = Math.min(100 * innerWidth * 0.94 / w, innerHeight * 0.5); lab.style.right = ""; lab.style.fontSize = `${fs.toFixed(1)}px`;
+    const b = [...lab.children]; b.map((c) => c.getBoundingClientRect().width).forEach((v, i) => { b[i].style.width = `${v.toFixed(2)}px`; });
+    b.forEach((c) => c.classList.toggle("px", !!px)); return b;
   };
   // the label comes from where the link goes, not from the link's own words ("Read more" still says "About")
   const PAGES = { "": "Home", index: "Home", about: "About", igaming: "iGaming", playground: "iGaming" };
@@ -48,67 +43,57 @@
     return p.split("/").pop().replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   };
 
-  // arriving through a transition: start covered, lift the name, then the sheets, while the page rises in
-  let came = null;
-  try { came = sessionStorage.getItem("pt"); sessionStorage.removeItem("pt"); } catch (e) {}
+  // arriving: start closed, then open
+  let came = null, tone = null, cy = 0.5, cx = 0.5;
+  try { came = sessionStorage.getItem("pt"); tone = sessionStorage.getItem("ptc"); [cx, cy] = (sessionStorage.getItem("ptx") || "0.5,0.5").split(",").map(Number); ["pt", "ptc", "ptx"].forEach((k) => sessionStorage.removeItem(k)); } catch (e) {}
   if (came && !reduce) {
-    const chars = setLabel(came);
-    a.style.transform = b.style.transform = "none";
-    chars.forEach((c) => (c.style.transform = "none")); num.style.transform = "none"; bar.style.transform = "scaleX(1)";
-    root.classList.remove("pt-in");
-    const pg = page();
-    pg.style.transformOrigin = "50% 0";
+    el.style.setProperty("--c", tone || "#000"); el.classList.add("is-on");
+    const b = setLabel(came), pg = page(); root.classList.remove("pt-in");
     setTimeout(() => {
-      const r = R();
-      anim(num, [{ transform: "none" }, { transform: "translateY(-110%)" }], { duration: 500 });
-      chars.forEach((c, i) => anim(c, [{ transform: "none" }, { transform: "translateY(-110%) rotate(-6deg)" }], { duration: 650, delay: i * 22 }));
-      anim(bar, [{ transform: "scaleX(1)", transformOrigin: "100% 50%" }, { transform: "scaleX(0)", transformOrigin: "100% 50%" }], { duration: 600 });
-      anim(b, [{ transform: "none", borderRadius: "0 0 0 0" }, { transform: "translateY(-101%)", borderRadius: `0 0 50% 50% / 0 0 ${r} ${r}` }], { duration: 1050, delay: 260 });
-      anim(pg, [{ transform: "translateY(14vh) scale(0.94)", filter: "blur(6px)" }, { transform: "none", filter: "blur(0)" }], { duration: 1300, delay: 260, easing: OUT });
-      anim(a, [{ transform: "none", borderRadius: "0 0 0 0" }, { transform: "translateY(-101%)", borderRadius: `0 0 50% 50% / 0 0 ${r} ${r}` }], { duration: 1050, delay: 400 })
-        .finished.then(() => {
-          hide(); setLabel(""); bar.style.transform = "scaleX(0)";
-          [a, b, num, bar].forEach((n) => n.getAnimations().forEach((x) => x.cancel()));
-          pg.getAnimations().forEach((x) => x.cancel()); pg.style.transformOrigin = "";
-        });
-    }, 60);
-  } else { root.classList.remove("pt-in"); hide(); }
+      b.forEach((c, i) => { setTimeout(() => c.classList.add("px"), i * 26); anim(c, [{ transform: "none" }, { transform: "translate3d(0, -112%, 0)" }], { duration: 480, delay: 90 + i * 26, easing: IN }); });
+      const t0 = 260 + b.length * 14, row = cy * (N - 1);
+      anim(pg, [{ transform: "translate3d(0, 7vh, 0)" }, { transform: "none" }], { duration: 1200, delay: t0, easing: OUT });
+      Promise.all(S.map((s, i) => {
+        const d = t0 + Math.abs(i - row) * 34, side = i % 2 ? "0 50%" : "100% 50%";
+        s.style.transformOrigin = "50% 50%";
+        return anim(s, [{ transform: "none", easing: IO }, { transform: `scale3d(1, ${thin(i)}, 1)`, offset: 0.58, transformOrigin: side, easing: IN }, { transform: `scale3d(0, ${thin(i)}, 1)`, transformOrigin: side }], { duration: 980, delay: d }).finished;
+      })).then(reset, () => {});
+    }, 70);
+  } else root.classList.remove("pt-in");
 
-  function go(url, label) {
+  function go(url, label, at) {
     if (reduce) { location.href = url.href; return; }
-    el.classList.add("is-busy");
-    try { sessionStorage.setItem("pt", label); } catch (e) {}
-    const chars = setLabel(label), r = R(), pg = page();
-    // the page sinks back from the middle of the screen as the sheets come up over it
-    pg.style.transformOrigin = `50% ${scrollY + innerHeight / 2}px`;
-    anim(pg, [{ transform: "none", filter: "blur(0)" }, { transform: "translateY(-6vh) scale(0.92)", filter: "blur(5px)" }], { duration: 1000 });
-    anim(a, [{ transform: "translateY(101%)", borderRadius: `50% 50% 0 0 / ${r} ${r} 0 0` }, { transform: "none", borderRadius: "0 0 0 0" }], { duration: 900 });
-    anim(b, [{ transform: "translateY(101%)", borderRadius: `50% 50% 0 0 / ${r} ${r} 0 0` }, { transform: "none", borderRadius: "0 0 0 0" }], { duration: 900, delay: 140 });
-    anim(num, [{ transform: "translateY(110%)" }, { transform: "none" }], { duration: 600, delay: 560, easing: OUT });
-    chars.forEach((c, i) => anim(c, [{ transform: "translateY(110%) rotate(8deg)" }, { transform: "none" }], { duration: 800, delay: 600 + i * 35, easing: OUT }));
-    const done = anim(bar, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 650 + chars.length * 35, delay: 560, easing: "cubic-bezier(0.65, 0, 0.35, 1)" });
-    done.finished.then(() => setTimeout(() => { location.href = url.href; }, 60));
+    const key = url.pathname.split("/").pop().replace(/\.html$/, ""), c = COL[key] || "#000", x = at ? at[0] / innerWidth : 0.5, y = at ? at[1] / innerHeight : 0.5;
+    reset(); el.style.setProperty("--c", c); el.classList.add("is-on", "is-busy");
+    try { sessionStorage.setItem("pt", label); sessionStorage.setItem("ptc", c); sessionStorage.setItem("ptx", `${x.toFixed(3)},${y.toFixed(3)}`); } catch (e) {}
+    const b = setLabel(label, true), row = y * (N - 1), t1 = 430;
+    S.forEach((s, i) => {
+      s.style.transformOrigin = `${(x * 100).toFixed(1)}% 50%`;
+      anim(s, [{ transform: `scale3d(0, ${thin(i)}, 1)`, easing: OUT }, { transform: `scale3d(1, ${thin(i)}, 1)`, offset: 0.42, easing: IO }, { transform: "none" }], { duration: 820, delay: Math.abs(i - row) * 30 });
+    });
+    b.forEach((c, i) => { anim(c, [{ transform: "translate3d(0, 112%, 0)" }, { transform: "none" }], { duration: 620, delay: t1 + i * 26, easing: OUT }); setTimeout(() => c.classList.remove("px"), t1 + 330 + i * 40); });
+    setTimeout(() => { location.href = url.href; }, Math.max(1180, t1 + 440 + b.length * 40));
   }
   window.__pageTransition = go;
 
+  const inside = (link) => {
+    if (!link || link.target === "_blank" || link.hasAttribute("download")) return null;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return null;
+    return url.pathname.replace(/\.html$/, "") === location.pathname.replace(/\.html$/, "") ? null : url; // same page: in-page scrolling handles it
+  };
+  // fetch the next page as soon as a link is touched or pointed at
+  const got = new Set();
+  const warm = (e) => { const u = inside(e.target.closest?.("a[href]")); if (!u || got.has(u.pathname)) return; got.add(u.pathname); const l = document.createElement("link"); l.rel = "prefetch"; l.href = u.pathname; document.head.appendChild(l); };
+  ["pointerover", "touchstart", "focusin"].forEach((n) => document.addEventListener(n, warm, { passive: true }));
+
   document.addEventListener("click", (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = e.target.closest("a[href]");
-    if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
-    const url = new URL(link.href, location.href);
-    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
-    if (url.pathname === location.pathname || url.pathname.replace(/\.html$/, "") === location.pathname.replace(/\.html$/, "")) return; // same page: in-page scrolling handles it
-    e.preventDefault();
-    e.stopPropagation();
-    // close an open menu first so it doesn't flash on the way out
-    document.documentElement.classList.remove("menu-open");
-    document.getElementById("menu")?.classList.remove("is-open");
-    go(url, name(link, url));
+    const link = e.target.closest("a[href]"), url = inside(link); if (!url) return;
+    e.preventDefault(); e.stopPropagation();
+    if (el.classList.contains("is-busy")) return;
+    go(url, name(link, url), e.clientX || e.clientY ? [e.clientX, e.clientY] : null);
   }, true);
-  // back/forward cache: never come back to a covered or shrunken page
-  addEventListener("pageshow", (e) => {
-    if (!e.persisted) return;
-    el.classList.remove("is-busy"); el.getAnimations({ subtree: true }).forEach((x) => x.cancel()); hide(); setLabel("");
-    page().getAnimations().forEach((x) => x.cancel()); page().style.transformOrigin = "";
-  });
+  // back/forward cache: never come back to a covered page
+  addEventListener("pageshow", (e) => { if (e.persisted) { reset(); document.documentElement.classList.remove("menu-open"); document.getElementById("menu")?.classList.remove("is-open"); } });
 })();
