@@ -35,43 +35,28 @@
 
 <main id="top">
 
-<!-- ===== Works: four bands in the projects' own colours. Shut, a band is a slat: a name and its picture in giant
-     pixels. Scrolling opens them one after another; the picture sharpens as its band opens (works.css / works.js) ===== -->
-<section class="sl" id="works" data-tone="light" aria-labelledby="slT">
-  <div class="sl__pin">
-    <h1 class="sl__t" id="slT">Works</h1>
-    <ol class="sl__l">
-      <li class="sl__b" style="--c:#68625c"><a href="almasika.html" data-pt="Almasika" aria-label="Almasika case study: UI/UX, art direction, 2019 – 2020">
-        <img class="sl__i" src="almasika/hero.webp" alt="Almasika home page: Le Cauri Endiamanté" width="2000" height="1126" decoding="async">
-        <canvas class="sl__c" aria-hidden="true"></canvas>
-        <span class="sl__p" aria-hidden="true"><img src="almasika/m-home-s.webp" alt="" width="596" height="1348" decoding="async"></span>
-        <span class="sl__m">UI/UX, art direction<br>2019 – 2020</span><span class="sl__g" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></span>
-        <h2 class="sl__n">Almasika</h2>
-      </a></li>
-      <li class="sl__b" style="--c:#8b8e92"><a href="modohouz.html" data-pt="Modohouz" aria-label="Modohouz case study: Concept, branding, UI, 2025">
-        <img class="sl__i" src="modohouz/collage.webp" alt="Modohouz store, packaging and product pages" width="2000" height="1528" loading="eager" fetchpriority="low" decoding="async">
-        <canvas class="sl__c" aria-hidden="true"></canvas>
-        <span class="sl__p" aria-hidden="true"><img src="modohouz/m-lamp-s.webp" alt="" width="652" height="1746" decoding="async"></span>
-        <span class="sl__m">Concept, branding, UI<br>2025</span><span class="sl__g" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></span>
-        <h2 class="sl__n">Modohouz</h2>
-      </a></li>
-      <li class="sl__b" style="--c:#4ea660"><a href="pine.html" data-pt="Pine" aria-label="Pine case study: Branding, UI/UX, 2022">
-        <img class="sl__i" src="pine/cover.webp" alt="Pine booking platform on tablet and desktop" width="2000" height="1991" loading="eager" fetchpriority="low" decoding="async">
-        <canvas class="sl__c" aria-hidden="true"></canvas>
-        <span class="sl__p" aria-hidden="true"><img src="pine/m-home-s.webp" alt="" width="644" height="1465" decoding="async"></span>
-        <span class="sl__m">Branding, UI/UX<br>2022</span><span class="sl__g" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></span>
-        <h2 class="sl__n">Pine</h2>
-      </a></li>
-      <li class="sl__b" style="--c:#0c0f12"><a href="rollpop.html" data-pt="Rollpop" aria-label="Rollpop case study: Brand, design system, UI/UX, 2026">
-        <img class="sl__i" src="wk/rollpop.webp" alt="Rollpop casino lobby" width="1800" height="2880" loading="eager" fetchpriority="low" decoding="async">
-        <canvas class="sl__c" aria-hidden="true"></canvas>
-        <span class="sl__p" aria-hidden="true"><img src="rollpop/m-home.webp" alt="" width="390" height="3220" decoding="async"></span>
-        <span class="sl__m">Brand, design system, UI/UX<br>2026</span><span class="sl__g" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></span>
-        <h2 class="sl__n">Rollpop</h2>
-      </a></li>
-    </ol>
-    <a class="sl__b sl__more" href="igaming.html" data-pt="iGaming" style="--c:#2425dd"><span class="sl__n">iGaming</span><span class="sl__g" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></span></a>
-  </div>
+<!-- ===== Works: a title and four pictures (works.css) ===== -->
+<section class="wg" id="works" data-tone="light" aria-labelledby="wgT">
+  <h1 class="wg__t" id="wgT">Works</h1>
+  <ul class="wg__l">
+    <li class="wg__i wg__i--almasika"><a href="almasika.html" data-pt="Almasika">
+      <span class="wg__p"><picture><source media="(max-width: 700px)" srcset="almasika/m-home-s.webp"><img src="almasika/hero.webp" alt="Almasika home page: Le Cauri Endiamanté" width="2000" height="1126" decoding="async"></picture></span>
+      <h2 class="wg__n">Almasika</h2><span class="wg__r">UI/UX, art direction</span><span class="wg__y">2019 – 2020</span>
+    </a></li>
+    <li class="wg__i wg__i--modohouz"><a href="modohouz.html" data-pt="Modohouz">
+      <span class="wg__p"><img src="modohouz/collage.webp" alt="Modohouz store, packaging and product pages" width="2000" height="1528" decoding="async"></span>
+      <h2 class="wg__n">Modohouz</h2><span class="wg__r">Concept, branding, UI</span><span class="wg__y">2025</span>
+    </a></li>
+    <li class="wg__i wg__i--pine"><a href="pine.html" data-pt="Pine">
+      <span class="wg__p"><img src="pine/cover.webp" alt="Pine booking platform on tablet and desktop" width="2000" height="1991" decoding="async" loading="lazy"></span>
+      <h2 class="wg__n">Pine</h2><span class="wg__r">Branding, UI/UX</span><span class="wg__y">2022</span>
+    </a></li>
+    <li class="wg__i wg__i--rollpop"><a href="rollpop.html" data-pt="Rollpop">
+      <span class="wg__p"><img src="wk/rollpop.webp" alt="Rollpop casino lobby" width="1800" height="2880" decoding="async" loading="lazy"></span>
+      <h2 class="wg__n">Rollpop</h2><span class="wg__r">Brand, design system, UI/UX</span><span class="wg__y">2026</span>
+    </a></li>
+  </ul>
+  <a class="wg__more" href="igaming.html" data-pt="iGaming"><span>iGaming work</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true"><path d="M1 5h8M5.5 1.5 9 5 5.5 8.5"/></svg></a>
 </section>
 
 <!-- ===== Footer: swapped for footer v3 at build (patches/footer3-swap.js) ===== -->

@@ -1,32 +1,31 @@
-/* Works page (works.html, works.js). Without the script the bands are a plain list of full-width covers. */
+/* Works page (works.html): a title and four pictures, two to a row, one wide and one narrow. */
 body { background: #d4d4d4; }
 body::after { content: none !important; }   /* the old dark veil under the header */
-.sl { --pad: max(16px, calc(50 * 100vw / 1600)); --hd: "Stack Sans Headline", system-ui, sans-serif; position: relative; background: #d4d4d4; color: #000; font-family: var(--hd); }
-.sl *, .sl *::before { box-sizing: border-box; }
-.sl__t { margin: 0; padding: 130px var(--pad) 20px; font: 700 min(26vw, 34svh)/0.72 var(--hd); letter-spacing: -0.045em; text-transform: uppercase; }
-.sl__l { margin: 0; padding: 0; list-style: none; }
-.sl__b { position: relative; display: block; background: var(--c); color: #fff; overflow: hidden; overflow: clip; text-decoration: none; }
-.sl__b > a { display: block; color: inherit; text-decoration: none; }
-.sl__i { display: block; width: 100%; height: auto; }
-.sl__c, .sl__p, .sl__g { display: none; }
-.sl__n { margin: 0; padding: 20px var(--pad); font: 700 64px/0.72 var(--hd); letter-spacing: -0.045em; text-transform: uppercase; white-space: nowrap; }
-.sl__m { display: block; padding: 20px var(--pad) 0; font: 400 clamp(15px, 1.25vw, 24px)/1.25 var(--hd); letter-spacing: -0.03em; }
-
-/* live: one pinned screen; every band is a full panel that slides, the next one covers its lower part */
-.sl.on .sl__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; overflow: clip; }
-.sl.on .sl__t { position: absolute; left: var(--pad); top: 0; padding: 0; white-space: nowrap; will-change: transform; }
-.sl.on .sl__b { position: absolute; left: 0; top: 0; width: 100%; height: 100%; will-change: transform; }
-.sl.on .sl__b > a { position: absolute; inset: 0; }
-.sl.on .sl__i { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-.sl.on .sl__c { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.sl.on .sl__n { position: absolute; left: 0; top: 0; padding: 0; transform-origin: 0 0; will-change: transform; }
-.sl__n .bch { display: inline-block; text-align: center; }
-.sl.on .sl__m { position: absolute; left: var(--pad); top: 0; padding: 0; opacity: 0; will-change: transform, opacity; }
-.sl.on .sl__g { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: var(--gs, 72px); height: var(--gs, 72px); border-radius: 50%; background: #fff; color: #000; will-change: transform; }
-.sl__g svg { width: 34%; height: 34%; transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1); }
-@media (hover: hover) and (pointer: fine) { .sl__b:hover .sl__g svg { transform: translateX(18%); } }
-.sl.on .sl__p { display: block; position: absolute; left: 0; top: 0; overflow: hidden; border-radius: calc(26 * 100vw / 1600); border: calc(6 * 100vw / 1600) solid #000; background: #000; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35); will-change: transform; }
-.sl.on .sl__p img { display: block; width: 100%; height: auto; border-radius: calc(20 * 100vw / 1600); }
-.sl__b:nth-child(4) .sl__p img { margin-top: -11.5%; }                                /* the capture starts with a status bar */
-.sl__b a:focus-visible, .sl__more:focus-visible { outline: 3px solid #fff200; outline-offset: -3px; }
-html.sl-port .sl.on .sl__p { display: none; }
+.wg { --pad: max(16px, calc(50 * 100vw / 1600)); --gap: max(20px, calc(24 * 100vw / 1600)); --hd: "Stack Sans Headline", system-ui, sans-serif; padding: max(128px, calc(120 * 100vw / 1600)) var(--pad) clamp(72px, 9vw, 160px); background: #d4d4d4; color: #000; font-family: var(--hd); }
+.wg *, .wg *::before { box-sizing: border-box; }
+.wg__t { margin: 0 0 clamp(28px, 2.6vw, 48px) -0.05em; font: 700 clamp(88px, 12.5vw, 240px)/0.86 var(--hd); letter-spacing: -0.05em; color: #000; }
+.wg__l { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(36px, 4vw, 72px) var(--gap); margin: 0; padding: 0; list-style: none; }
+.wg__i { grid-column: span 5; }
+.wg__i--almasika, .wg__i--rollpop { grid-column: span 7; }
+.wg__i a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; align-items: baseline; color: inherit; text-decoration: none; }
+.wg__p { grid-column: 1 / -1; display: block; height: clamp(320px, 41vw, 820px); overflow: hidden; border-radius: 6px; background: #c4c4c4; }
+.wg__p img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform 0.9s cubic-bezier(0.19, 1, 0.22, 1); }
+.wg__i--pine img { object-position: 50% 50%; }
+.wg__i--modohouz img { object-position: 100% 50%; }
+.wg__i--almasika img { height: 102%; margin-top: -1%; object-position: 0 0; }   /* trims the loading line at the top of the capture */
+.wg__n { grid-column: 1 / -1; margin: 16px 0 6px; font: 600 clamp(26px, 2.3vw, 44px)/1 var(--hd); letter-spacing: -0.035em; color: #000; }
+.wg__r, .wg__y { font: 400 clamp(15px, 1.05vw, 20px)/1.3 var(--hd); letter-spacing: -0.02em; }
+.wg__more { display: flex; align-items: center; justify-content: space-between; margin-top: clamp(56px, 6vw, 112px); padding-top: clamp(18px, 1.6vw, 28px); border-top: 1px solid #000; color: #000; font: 600 clamp(26px, 2.3vw, 44px)/1 var(--hd); letter-spacing: -0.035em; text-decoration: none; }
+.wg__more svg { width: 0.8em; height: 0.8em; transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1); }
+.wg a:focus-visible { outline: 3px solid #000; outline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) {
+  .wg__i a:hover img { transform: scale(1.035); }
+  .wg__more:hover svg { transform: translateX(25%); }
+}
+@media (prefers-reduced-motion: reduce) { .wg__p img, .wg__more svg { transition: none; } }
+@media (max-width: 700px) {
+  .wg__t { font-size: 29vw; }
+  .wg__i, .wg__i--almasika, .wg__i--rollpop { grid-column: 1 / -1; }
+  .wg__p { height: auto; aspect-ratio: 1 / 1.05; }
+  .wg__i--almasika img { object-position: 50% 0; }
+}
